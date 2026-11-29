@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  PÁGINA /prova-bolsa — QUIZ DE NÍVEL E BOLSA (10 ETAPAS) + RESULTADO
+  As constantes VIDEO_VSL_SRC, TEMPO_LIBERAR_BOTAO_SEGUNDOS,
+  CHECKOUT_URL e WEBHOOK_URL estão definidas logo abaixo no <head>.
+  =====================================================================
+-->
+<html class="scroll-smooth dark" lang="pt-BR"><head>
+<script>
+  // Caminho do vídeo da mini VSL na tela de resultado
+  const VIDEO_VSL_SRC = "/assets/video/shadowing.mp4";
+
+  // Tempo (em segundos) após o vídeo começar a tocar para liberar o botão
+  const TEMPO_LIBERAR_BOTAO_SEGUNDOS = 20;
+
+  // URL do checkout da Hotmart (oferta de taxa única de R$ 29,90)
+  const CHECKOUT_URL = "https://pay.hotmart.com/B108426193W?checkoutMode=10&off=vfg2dzu1";
+
+  // URL do Webhook do n8n para envio do lead
+  const WEBHOOK_URL = "https://n8n.sedacollege.me/webhook/07fe5b79-b5b4-428e-a3f0-c68d629f1ec6";
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M2Q6K5BN');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"/>
+<meta name="robots" content="noindex"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Faça a prova de nível gratuita e descubra se você se qualifica para a bolsa do curso de inglês do Modo Nativo." name="description"/>
+<meta property="og:title" content="Modo Nativo | Prova de Nível e Bolsa de Estudo"/>
+<meta content="web_standard" name="shell-type"/>
+<title>Modo Nativo | Prova de Nível e Bolsa de Estudo</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/prova.css?v=7"/>
+<style>
+  :root {
+    --bg-section-primary: #080809;
+    --bg-section-alt: #15151A;
+    --bg-transition-band: linear-gradient(90deg, #120d0a 0%, #18110c 50%, #120d0a 100%);
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-section-primary);
+    color: #f4f4f5;
+  }
+  body {
+    overflow-x: clip;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary { list-style: none; }
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  textarea {
+    font-size: 16px !important;
+  }
+  /* Carrossel / Grid de depoimentos */
+  #depoimentos-carrossel-entrada::-webkit-scrollbar { display: none; }
+  @media (max-width: 767px) {
+    .depo-grid-entrada {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .depo-grid-entrada {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+  .pb-fade-in {
+    animation: pbFadeIn 0.25s ease-out;
+  }
+  @keyframes pbFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .preco-bolsa-destaque {
+    font-size: 64px;
+    line-height: 1;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.03em;
+  }
+  @media (min-width: 640px) {
+    .preco-bolsa-destaque {
+      font-size: 84px;
+    }
+  }
+</style>
+</head>
+<body class="bg-[#080809] font-sans text-zinc-100 antialiased selection:bg-[#ff6b00]/30 selection:text-[#ff8533] w-full">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M2Q6K5BN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="relative w-full min-h-screen flex flex-col justify-between overflow-x-clip">
+
+  <!-- ===================================================================== -->
+  <!-- HEADER FIXO COM LOGO E BARRA DE PROGRESSO NO TOPO                     -->
+  <!-- ===================================================================== -->
+  <header id="topo-header" class="w-full border-b border-[#242429] bg-[#0e0e11] sticky top-0 z-30">
+    <div class="mx-auto max-w-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+      <!-- Botão Voltar (visível nas etapas 1 a 10) -->
+      <button
+        type="button"
+        id="btn-topo-voltar"
+        onclick="voltarEtapa()"
+        aria-label="Voltar"
+        class="hidden w-10 h-10 rounded-xl bg-[#141417] border border-[#2e2e36] hover:border-[#ff6b00] text-white items-center justify-center transition-colors cursor-pointer shrink-0"
+      >
+        <span class="material-symbols-outlined text-xl">arrow_back</span>
+      </button>
+
+      <!-- Lockup de Marca -->
+      <div id="topo-lockup" class="flex items-center gap-2.5">
+        <img alt="Modo Nativo" class="h-8 sm:h-9 w-auto shrink-0" src="assets/logo-transparente.webp"/>
+        <div class="text-white font-black leading-none text-sm sm:text-base whitespace-nowrap text-left">
+          Fale inglês de verdade
+        </div>
+      </div>
+
+      <!-- Indicador "Etapa X de 10" e Porcentagem (oculto na Tela 1 e no Resultado) -->
+      <div id="topo-etapa-info" class="hidden items-center gap-2 text-right shrink-0">
+        <span id="topo-etapa-texto" class="text-xs sm:text-sm font-bold text-zinc-200">Etapa 1 de 10</span>
+        <span class="text-zinc-600">·</span>
+        <span id="topo-etapa-pct" class="text-xs sm:text-sm font-black text-[#ff8533]">10%</span>
+      </div>
+    </div>
+
+    <!-- Barra de Progresso Laranja -->
+    <div id="topo-barra-container" class="w-full h-1.5 bg-[#1a1a1f] overflow-hidden">
+      <div id="topo-barra-progresso" class="h-full bg-[#ff6b00] transition-all duration-300" style="width: 3%;"></div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- TELA 1 · ENTRADA (Sem barra de etapas, só a barra em 3%)              -->
+  <!-- ===================================================================== -->
+  <div id="tela-entrada" class="w-full flex-1">
+    <main class="w-full">
+      <section class="relative overflow-hidden pt-6 sm:pt-10 pb-12 sm:pb-16 bg-[#080809]">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[min(650px,100%)] h-[420px] bg-gradient-to-b from-[#ff6b00]/15 via-[#ff8533]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-0"></div>
+
+        <div class="mx-auto w-full max-w-2xl px-4 sm:px-6 relative z-10">
+          <!-- Card Principal de Entrada -->
+          <div class="rounded-3xl bg-[#141417] border border-[#2e2e36] p-5 sm:p-8 shadow-[0_16px_50px_rgba(0,0,0,0.6)] text-left">
+            <!-- Selo -->
+            <div class="inline-flex items-center gap-2 rounded-full bg-[#ff6b00]/15 border border-[#ff6b00]/50 px-3.5 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#ff8533]">
+              <span class="w-2 h-2 rounded-full bg-[#ff6b00]"></span>
+              <span>Bolsas de estudo abertas</span>
+            </div>
+
+            <!-- Título -->
+            <h1 class="mt-4 text-[24px] sm:text-[32px] font-black tracking-tight text-white !leading-[1.22]">
+              Faça a prova de nível gratuita e descubra se você se qualifica para a bolsa do curso de inglês
+            </h1>
+
+            <!-- Subtítulo -->
+            <p class="mt-3 text-[15px] sm:text-lg text-zinc-300 leading-relaxed">
+              Em 3 minutos você recebe seu plano de inglês personalizado.
+            </p>
+
+            <!-- 4 itens com check -->
+            <ul class="mt-5 space-y-3 w-full">
+              <li class="flex items-center gap-3 text-[15px] sm:text-base text-zinc-200 font-medium">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[#00DF63] flex items-center justify-center shrink-0">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span>Seu nível real de inglês</span>
+              </li>
+              <li class="flex items-center gap-3 text-[15px] sm:text-base text-zinc-200 font-medium">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[#00DF63] flex items-center justify-center shrink-0">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span>O erro que trava sua fala</span>
+              </li>
+              <li class="flex items-center gap-3 text-[15px] sm:text-base text-zinc-200 font-medium">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[#00DF63] flex items-center justify-center shrink-0">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span>Plano para conversar em semanas</span>
+              </li>
+              <li class="flex items-center gap-3 text-[15px] sm:text-base text-zinc-200 font-medium">
+                <span class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[#00DF63] flex items-center justify-center shrink-0">
+                  <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </span>
+                <span>Se você foi aprovado para a bolsa</span>
+              </li>
+            </ul>
+
+            <!-- Botão Começar -->
+            <button
+              type="button"
+              id="btn-comecar-prova"
+              onclick="comecarProva()"
+              class="w-full mt-7 px-6 py-4 min-h-[56px] inline-flex items-center justify-center gap-2 text-base sm:text-lg font-black text-[#080809] bg-[#ff6b00] hover:bg-[#ff8533] rounded-full shadow-lg shadow-orange-950/50 transition-all text-center tracking-tight cursor-pointer"
+            >
+              <span>Começar minha prova grátis</span>
+            </button>
+
+            <!-- Texto pequeno com cadeado -->
+            <p class="mt-3.5 flex items-center justify-center gap-1.5 text-xs sm:text-sm text-zinc-400 text-center">
+              <span class="material-symbols-outlined text-base text-[#ff8533] shrink-0">lock</span>
+              <span>A prova só pode ser feita uma vez por pessoa</span>
+            </p>
+          </div>
+
+          <!-- Seção: Quem já fez a prova (3 depoimentos reais com foto) -->
+          <div class="mt-10 sm:mt-12">
+            <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight text-center mb-6">
+              Quem já fez a prova
+            </h2>
+
+            <div class="depo-grid-entrada">
+              <!-- Card 1 · Natalia Souza -->
+              <div class="bg-white rounded-3xl p-5 sm:p-6 text-left flex flex-col justify-between shadow-lg">
+                <p class="italic text-[#1a1a1f] text-sm sm:text-base leading-relaxed" style="color: #1a1a1f;">
+                  &ldquo;Caracaaa! Não tenho palavras para agradecer vocês! Fiquei na dúvida sobre a taxa, mas paguei e recebi o curso completo, do A1 ao C2, com todos os bônus prometidos. O conteúdo é muito bom! Obrigada de coração! 🥹&rdquo;
+                </p>
+                <div class="mt-5 pt-4 border-t border-zinc-100 flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-full bg-[#ff6b00]/15 text-[#ff6b00] font-black flex items-center justify-center text-lg shrink-0 overflow-hidden select-none" style="width: 48px; height: 48px; min-width: 48px;">
+                    <img src="assets/depo-natalia.webp" alt="Natalia Souza" class="w-full h-full object-cover" loading="lazy"/>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[#1a1a1f] font-black text-sm sm:text-base leading-tight" style="color: #1a1a1f;">Natalia Souza</p>
+                    <p class="text-zinc-500 text-xs mt-0.5 leading-tight">Aluno(a) Modo Nativo</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2 · Marta Ribeiro -->
+              <div class="bg-white rounded-3xl p-5 sm:p-6 text-left flex flex-col justify-between shadow-lg">
+                <p class="italic text-[#1a1a1f] text-sm sm:text-base leading-relaxed" style="color: #1a1a1f;">
+                  &ldquo;Paguei a taxa e recebi o curso completo com os materiais. Estou adorando essa técnica de aprender inglês com repetição! Já pratiquei tanto que agora consigo reconhecer nas séries e nos filmes o que aprendi nas aulas. Estou muito feliz! 🧡🙌 Thanks!!&rdquo;
+                </p>
+                <div class="mt-5 pt-4 border-t border-zinc-100 flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-full bg-[#ff6b00]/15 text-[#ff6b00] font-black flex items-center justify-center text-lg shrink-0 overflow-hidden select-none" style="width: 48px; height: 48px; min-width: 48px;">
+                    <img src="assets/depo-marta.webp" alt="Marta Ribeiro" class="w-full h-full object-cover" loading="lazy"/>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[#1a1a1f] font-black text-sm sm:text-base leading-tight" style="color: #1a1a1f;">Marta Ribeiro</p>
+                    <p class="text-zinc-500 text-xs mt-0.5 leading-tight">Aluno(a) Modo Nativo</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3 · Leonardo Santos -->
+              <div class="bg-white rounded-3xl p-5 sm:p-6 text-left flex flex-col justify-between shadow-lg">
+                <p class="italic text-[#1a1a1f] text-sm sm:text-base leading-relaxed" style="color: #1a1a1f;">
+                  &ldquo;Fiz a matrícula e recebi todo o material. Depois de 6 meses estudando, consegui meus certificados dos níveis Beginner e Elementary e coloquei no LinkedIn. Uma das empresas para as quais eu tinha me candidatado me contratou, e o curso fez diferença nessa conquista. Gratidão! 🙏&rdquo;
+                </p>
+                <div class="mt-5 pt-4 border-t border-zinc-100 flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-full bg-[#ff6b00]/15 text-[#ff6b00] font-black flex items-center justify-center text-lg shrink-0 overflow-hidden select-none" style="width: 48px; height: 48px; min-width: 48px;">
+                    <img src="assets/depo-leonardo.webp" alt="Leonardo Santos" class="w-full h-full object-cover" loading="lazy"/>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-[#1a1a1f] font-black text-sm sm:text-base leading-tight" style="color: #1a1a1f;">Leonardo Santos</p>
+                    <p class="text-zinc-500 text-xs mt-0.5 leading-tight">Aluno(a) Modo Nativo</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TELAS DO QUIZ · ETAPAS 1 A 10 + TELA CARREGANDO                       -->
+  <!-- ===================================================================== -->
+  <div id="tela-quiz" class="hidden w-full flex-1 flex-col justify-center">
+    <main class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+      <!-- Palco das Etapas 1..4 e 6..10 -->
+      <div id="quiz-palco" class="w-full max-w-xl mx-auto"></div>
+
+      <!-- Etapa 5: Formulário de Cadastro -->
+      <div id="quiz-cadastro" class="hidden w-full max-w-xl mx-auto rounded-3xl bg-[#141417] border border-[#2e2e36] p-5 sm:p-8 shadow-[0_16px_50px_rgba(0,0,0,0.6)] text-left pb-fade-in">
+        <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
+          Ótimo. Onde enviamos seu resultado e o plano personalizado?
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-zinc-300 leading-relaxed">
+          Agora vem a parte rápida da prova: 3 frases em inglês.
+        </p>
+
+        <form id="leadCaptureForm" class="mt-6 space-y-3.5" novalidate>
+          <!-- Nome -->
+          <div>
+            <label for="lead-nome" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1">Nome</label>
+            <input
+              id="lead-nome"
+              name="nome"
+              type="text"
+              autocomplete="name"
+              placeholder="Digite seu nome"
+              class="w-full rounded-xl bg-[#0e0e11] border border-[#2e2e36] focus:border-[#ff6b00] focus:ring-1 focus:ring-[#ff6b00] px-4 py-3 text-base text-white placeholder-zinc-500 outline-none transition-colors"
+            />
+            <p id="erro-nome" class="hidden mt-1.5 text-xs font-semibold text-[#ff453a]"></p>
+          </div>
+
+          <!-- WhatsApp com DDD -->
+          <div>
+            <label for="lead-telefone" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1">WhatsApp com DDD</label>
+            <input
+              id="lead-telefone"
+              name="telefone"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel"
+              maxlength="15"
+              placeholder="(11) 90000-0000"
+              class="w-full rounded-xl bg-[#0e0e11] border border-[#2e2e36] focus:border-[#ff6b00] focus:ring-1 focus:ring-[#ff6b00] px-4 py-3 text-base text-white placeholder-zinc-500 outline-none transition-colors"
+            />
+            <p id="erro-telefone" class="hidden mt-1.5 text-xs font-semibold text-[#ff453a]"></p>
+          </div>
+
+          <!-- E-mail -->
+          <div>
+            <label for="lead-email" class="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-1">E-mail</label>
+            <input
+              id="lead-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="seuemail@exemplo.com"
+              class="w-full rounded-xl bg-[#0e0e11] border border-[#2e2e36] focus:border-[#ff6b00] focus:ring-1 focus:ring-[#ff6b00] px-4 py-3 text-base text-white placeholder-zinc-500 outline-none transition-colors"
+            />
+            <p id="erro-email" class="hidden mt-1.5 text-xs font-semibold text-[#ff453a]"></p>
+          </div>
+
+          <!-- Checkbox de aceite da Política de Privacidade igual ao da /prova -->
+          <div class="pt-1">
+            <label for="lead-aceite" class="flex items-start gap-2.5 cursor-pointer select-none">
+              <input
+                id="lead-aceite"
+                name="aceite"
+                type="checkbox"
+                class="mt-0.5 h-5 w-5 rounded border-[#2e2e36] bg-[#0e0e11] text-[#ff6b00] focus:ring-[#ff6b00] focus:ring-offset-0 cursor-pointer shrink-0"
+              />
+              <span class="text-xs sm:text-sm text-zinc-300 leading-snug">
+                Concordo com a <a href="#politica-privacidade" onclick="abrirModalPrivacidade(event)" class="text-[#ff8533] hover:text-[#ff6b00] underline font-semibold">Política de Privacidade</a> e aceito receber os dados de acesso da minha inscrição.
+              </span>
+            </label>
+            <p id="erro-aceite" class="hidden mt-1.5 text-xs font-semibold text-[#ff453a]"></p>
+          </div>
+
+          <!-- Botão Submit -->
+          <button
+            id="btn-submit-lead"
+            type="submit"
+            class="w-full mt-2 px-6 py-4 min-h-[56px] inline-flex items-center justify-center gap-2 text-base sm:text-lg font-black text-[#080809] bg-[#ff6b00] hover:bg-[#ff8533] rounded-full shadow-lg shadow-orange-950/50 transition-all text-center tracking-tight cursor-pointer"
+          >
+            <span id="btn-submit-text">Continuar para a prova</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Tela Carregando (2 segundos) -->
+      <div id="quiz-carregando" class="hidden w-full max-w-md mx-auto rounded-3xl bg-[#141417] border border-[#2e2e36] p-6 sm:p-8 text-center shadow-2xl pb-fade-in">
+        <div class="mx-auto w-16 h-16 rounded-full border-4 border-[#2e2e36] border-t-[#ff6b00] animate-spin"></div>
+        <h2 class="mt-6 text-xl sm:text-2xl font-black text-white tracking-tight">
+          Analisando suas respostas…
+        </h2>
+        <p class="mt-2 text-sm sm:text-base text-zinc-300">
+          Gerando seu plano personalizado
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TELA DE RESULTADO + VÍDEO + BOTÃO (20s) + BÔNUS + RESUMO + FAQ        -->
+  <!-- ===================================================================== -->
+  <div id="tela-resultado" class="hidden w-full flex-1">
+    <main class="w-full">
+
+      <!-- ===== SEÇÃO R1 · RESULTADO + VÍDEO + BOTÃO DE CHECKOUT ===== -->
+      <section class="relative overflow-hidden pt-8 sm:pt-12 pb-10 sm:pb-14 bg-[#080809]" id="resumo-resultado">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[min(650px,100%)] h-[380px] bg-gradient-to-b from-[#00d254]/15 via-[#ff6b00]/5 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="mx-auto w-full max-w-3xl px-4 sm:px-6 relative z-10 text-center">
+          <!-- Selo: Aprovado para a bolsa -->
+          <div class="inline-flex items-center gap-2 rounded-full bg-[#00d254]/15 border border-[#00d254]/50 px-4 py-1.5 text-xs sm:text-sm font-black uppercase tracking-widest text-[#00d254]">
+            <span class="material-symbols-outlined text-base">check_circle</span>
+            <span>Aprovado para a bolsa</span>
+          </div>
+
+          <!-- Título: Parabéns, [primeiro nome]! Seu nível é [nível] -->
+          <h1 class="mt-4 text-[26px] sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
+            Parabéns, <span id="res-primeiro-nome" class="text-[#ff6b00]">Aluno</span>! Seu nível é <span id="res-nivel-titulo" class="text-[#00d254]">A1</span>
+          </h1>
+
+          <!-- Dois cards: "Acertos: X de 3" e "Nível: [nível]" -->
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto text-center">
+            <div class="rounded-2xl bg-[#141417] border border-[#2e2e36] p-4 sm:p-5">
+              <p class="text-lg sm:text-xl font-black text-white" id="res-card-acertos">Acertos: 0 de 3</p>
+            </div>
+            <div class="rounded-2xl bg-[#141417] border border-[#00d254]/40 p-4 sm:p-5">
+              <p class="text-lg sm:text-xl font-black text-[#00d254]" id="res-card-nivel">Nível: A1</p>
+            </div>
+          </div>
+
+          <!-- Ponto de trava -->
+          <p class="mt-5 text-base sm:text-lg text-zinc-200 font-semibold leading-relaxed">
+            Seu ponto de trava: <span id="res-ponto-trava" class="text-[#ff8533] font-bold">Entendo, mas travo na hora de falar</span>.
+          </p>
+
+          <!-- Instrução para assistir ao vídeo -->
+          <p class="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed">
+            Assista ao vídeo abaixo para liberar seu plano personalizado.
+          </p>
+
+          <!-- Player de Vídeo (com "Toque para ativar o som" da /prova) -->
+          <div class="vsl-video-container relative mt-6 mx-auto w-full max-w-[360px] sm:max-w-[420px] rounded-2xl overflow-hidden bg-black border border-[#2e2e36] flex items-center justify-center shadow-2xl">
+            <video id="vsl-video" playsinline preload="metadata" class="w-full h-auto rounded-2xl block cursor-pointer"></video>
+            <button type="button" id="vsl-play-overlay" aria-label="Reproduzir vídeo" style="position:absolute; top:50%; left:50%; width:80px; height:80px; transform:translate(-50%,-50%);" class="hidden rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] flex items-center justify-center shadow-[0_0_35px_rgba(255,107,0,0.6)] transition-colors cursor-pointer z-10">
+              <span class="material-symbols-outlined text-5xl ml-1 select-none">play_arrow</span>
+            </button>
+            <button type="button" id="vsl-unmute-badge" aria-label="Ativar som do vídeo" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:max-content; max-width:90%;" class="hidden px-5 py-3 rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 shadow-[0_0_35px_rgba(255,107,0,0.6)] cursor-pointer z-20 transition-all select-none whitespace-nowrap">
+              <span class="material-symbols-outlined text-xl sm:text-2xl font-bold select-none">volume_up</span>
+              <span>Toque para ativar o som</span>
+            </button>
+          </div>
+
+          <!-- Botão liberado 20 segundos após o vídeo começar a tocar -->
+          <div id="bloco-cta-pos-video" class="hidden mt-7 max-w-md mx-auto text-center pb-fade-in">
+            <a
+              id="btn-garantir-bolsa-principal"
+              href="#"
+              class="cta-checkout-bolsa w-full px-6 sm:px-10 py-4 min-h-[56px] inline-flex items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer"
+            >
+              <span>Quero garantir minha bolsa</span>
+            </a>
+            <p class="mt-2.5 text-xs sm:text-sm text-zinc-300 font-medium">
+              Acesso imediato. Garantia de 7 dias.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SEÇÃO R2 · BÔNUS E RESUMO (RECAPITULANDO) ===== -->
+      <section class="pt-4 pb-14 sm:pb-20 bg-[var(--bg-section-primary)] relative overflow-hidden" id="ofertas-resultado">
+        <div class="mx-auto w-full max-w-5xl px-4 sm:px-6">
+
+          <!-- GRADE COM OS 6 BÔNUS DETALHADOS -->
+          <div id="grade-bonus-resultado" class="mt-4 sm:mt-6">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+              <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-[#ff8533] bg-[#ff6b00]/10 border border-[#ff6b00]/50">
+                INCLUSOS NA SUA BOLSA
+              </span>
+              <h3 class="mt-3 text-2xl sm:text-3xl font-black text-white tracking-tight">
+                Os <span class="text-[#ff6b00]">6 bônus</span> que você recebe junto com o curso
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+              <!-- BÔNUS #1 - Fluency Planner -->
+              <div class="bonus-card-res rounded-2xl bg-[#141417] border border-[#2e2e36] overflow-hidden flex flex-col">
+                <div class="w-full bg-[#0e0e11] border-b border-[#242429] p-4 flex items-center justify-center">
+                  <img alt="Bônus #1: Fluency Planner" class="w-full max-h-[210px] object-contain mx-auto block select-none" loading="lazy" src="assets/bonus-fluency-planner.png"/>
+                </div>
+                <div class="p-5 sm:p-6 flex flex-col items-start text-left flex-1">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-[#ff8533] bg-[#ff6b00]/10 border border-[#ff6b00]/50">
+                    BÔNUS #1
+                  </span>
+                  <h4 class="mt-3 text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+                    Fluency <span class="text-[#ff6b00]">Planner</span>
+                  </h4>
+                  <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
+                    O mapa completo ao lado do curso para organizar sua rotina diária e não parar no meio.
+                  </p>
+                  <ul class="mt-4 space-y-2.5 w-full text-sm text-zinc-200">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Plano diário de 15 minutos</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Metas por nível, do A1 ao C2</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Checklist das 5 etapas</span>
+                    </li>
+                  </ul>
+                  <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <s class="line-through text-[#ff6b00]">R$ 47,00</s>
+                    <span class="text-zinc-500">·</span>
+                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BÔNUS #2 - Tutor Nativo -->
+              <div class="bonus-card-res rounded-2xl bg-[#141417] border border-[#2e2e36] overflow-hidden flex flex-col">
+                <div class="w-full bg-[#0e0e11] border-b border-[#242429] p-4 flex items-center justify-center">
+                  <img alt="Bônus #2: Tutor Nativo" class="w-full max-h-[210px] object-contain mx-auto block select-none" loading="lazy" src="assets/bonus-tutor-nativo.png"/>
+                </div>
+                <div class="p-5 sm:p-6 flex flex-col items-start text-left flex-1">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-[#ff8533] bg-[#ff6b00]/10 border border-[#ff6b00]/50">
+                    BÔNUS #2
+                  </span>
+                  <h4 class="mt-3 text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+                    Tutor <span class="text-[#ff6b00]">Nativo</span>
+                  </h4>
+                  <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
+                    Tutor de inglês com IA dentro da plataforma para tirar qualquer dúvida na hora em que ela aparece.
+                  </p>
+                  <ul class="mt-4 space-y-2.5 w-full text-sm text-zinc-200">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Dúvidas respondidas na hora, 24h por dia</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Explicação simples com exemplos para repetir em voz alta</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Indica a próxima lição a treinar</span>
+                    </li>
+                  </ul>
+                  <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <s class="line-through text-[#ff6b00]">R$ 97,00</s>
+                    <span class="text-zinc-500">·</span>
+                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BÔNUS #3 - Painel de Prompts -->
+              <div class="bonus-card-res rounded-2xl bg-[#141417] border border-[#2e2e36] overflow-hidden flex flex-col">
+                <div class="w-full bg-[#0e0e11] border-b border-[#242429] p-4 flex items-center justify-center">
+                  <img alt="Bônus #3: Painel de Prompts" class="w-full max-h-[210px] object-contain mx-auto block select-none" loading="lazy" src="assets/bonus-painel-prompts-v2.webp"/>
+                </div>
+                <div class="p-5 sm:p-6 flex flex-col items-start text-left flex-1">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-[#ff8533] bg-[#ff6b00]/10 border border-[#ff6b00]/50">
+                    BÔNUS #3
+                  </span>
+                  <h4 class="mt-3 text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+                    Painel de <span class="text-[#ff6b00]">Prompts</span>
+                  </h4>
+                  <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
+                    Prompts prontos para transformar o chat que você já usa em um parceiro diário de conversação.
+                  </p>
+                  <ul class="mt-4 space-y-2.5 w-full text-sm text-zinc-200">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Prompts por situação: entrevista, viagem, reunião, restaurante</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Modo jogo com pontos, níveis e ofensiva diária</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Funciona no ChatGPT, Claude ou Gemini</span>
+                    </li>
+                  </ul>
+                  <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <s class="line-through text-[#ff6b00]">R$ 47,00</s>
+                    <span class="text-zinc-500">·</span>
+                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BÔNUS #4 - CV Bilíngue -->
+              <div class="bonus-card-res rounded-2xl bg-[#141417] border border-[#2e2e36] overflow-hidden flex flex-col">
+                <div class="w-full bg-[#0e0e11] border-b border-[#242429] p-4 flex items-center justify-center">
+                  <img alt="Bônus #4: CV Bilíngue" class="w-full max-h-[210px] object-contain mx-auto block select-none" loading="lazy" src="assets/bonus-cv-bilingue-v2.webp"/>
+                </div>
+                <div class="p-5 sm:p-6 flex flex-col items-start text-left flex-1">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-[#ff8533] bg-[#ff6b00]/10 border border-[#ff6b00]/50">
+                    BÔNUS #4
+                  </span>
+                  <h4 class="mt-3 text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+                    CV <span class="text-[#ff6b00]">Bilíngue</span>
+                  </h4>
+                  <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
+                    Preencha seus dados uma vez e gere seu currículo em português e em inglês no padrão do mercado.
+                  </p>
+                  <ul class="mt-4 space-y-2.5 w-full text-sm text-zinc-200">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Currículo em português e em inglês</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>PDF pronto para imprimir ou enviar</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Envio direto para o LinkedIn</span>
+                    </li>
+                  </ul>
+                  <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <s class="line-through text-[#ff6b00]">R$ 47,00</s>
+                    <span class="text-zinc-500">·</span>
+                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BÔNUS #5 - Modo Guiado -->
+              <div class="bonus-card-res rounded-2xl bg-[#141417] border border-[#2e2e36] overflow-hidden flex flex-col">
+                <div class="w-full bg-[#0e0e11] border-b border-[#242429] p-4 flex items-center justify-center">
+                  <img alt="Bônus #5: Modo Guiado" class="w-full max-h-[210px] object-contain mx-auto block select-none" loading="lazy" src="assets/bonus-modo-guiado-v2.webp"/>
+                </div>
+                <div class="p-5 sm:p-6 flex flex-col items-start text-left flex-1">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-[#ff8533] bg-[#ff6b00]/10 border border-[#ff6b00]/50">
+                    BÔNUS #5
+                  </span>
+                  <h4 class="mt-3 text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+                    Modo <span class="text-[#ff6b00]">Guiado</span>
+                  </h4>
+                  <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
+                    Ajuda passo a passo para quem está começando do zero: dá dica e adapta o exercício até sua boca destravar.
+                  </p>
+                  <ul class="mt-4 space-y-2.5 w-full text-sm text-zinc-200">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Um botão: liga e desliga quando quiser</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Dica na hora em que você trava</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Refaz o exercício de outras formas até encaixar</span>
+                    </li>
+                  </ul>
+                  <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <s class="line-through text-[#ff6b00]">R$ 37,00</s>
+                    <span class="text-zinc-500">·</span>
+                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BÔNUS #6 - Suporte Humanizado -->
+              <div class="bonus-card-res rounded-2xl bg-[#141417] border border-[#2e2e36] overflow-hidden flex flex-col">
+                <div class="w-full bg-[#0e0e11] border-b border-[#242429] p-4 flex items-center justify-center">
+                  <img alt="Bônus #6: Suporte Humanizado" class="w-full max-h-[210px] object-contain mx-auto block select-none" loading="lazy" src="assets/bonus-suporte-humanizado-v2.webp"/>
+                </div>
+                <div class="p-5 sm:p-6 flex flex-col items-start text-left flex-1">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-[#ff8533] bg-[#ff6b00]/10 border border-[#ff6b00]/50">
+                    BÔNUS #6
+                  </span>
+                  <h4 class="mt-3 text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+                    Suporte <span class="text-[#ff6b00]">Humanizado</span>
+                  </h4>
+                  <p class="mt-2 text-sm text-zinc-300 leading-relaxed">
+                    Acompanhamento com professor de verdade no fórum da lição ou no WhatsApp para tirar dúvidas.
+                  </p>
+                  <ul class="mt-4 space-y-2.5 w-full text-sm text-zinc-200">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Fórum dentro de cada lição</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>WhatsApp com professor de verdade</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                        <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span>Resposta em texto ou áudio corrigindo sua fala</span>
+                    </li>
+                  </ul>
+                  <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <s class="line-through text-[#ff6b00]">R$ 97,00</s>
+                    <span class="text-zinc-500">·</span>
+                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESUMO / TABELA "RECAPITULANDO" + OFERTA TAXA ÚNICA DE R$ 29,90 -->
+          <div id="recapitulando-resultado" class="mt-12 sm:mt-14 max-w-3xl mx-auto">
+            <h3 class="flex flex-col sm:flex-row sm:items-baseline sm:justify-center text-center gap-1">
+              <span class="text-[#ff6b00] font-black text-[26px] sm:text-4xl">Recapitulando…</span>
+              <span class="sm:ml-4 text-white font-semibold text-lg sm:text-2xl">Veja <strong class="text-[#ff6b00]">tudo que você vai receber</strong></span>
+            </h3>
+
+            <div class="mt-6 bg-[#141417] border border-[#2e2e36] rounded-3xl px-5 py-6 sm:px-10 sm:py-8">
+              <!-- Linha 1 -->
+              <div class="flex items-center justify-between gap-4 py-3.5 border-b border-dashed border-[#3a3a44]">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 text-left">
+                  <span class="shrink-0 text-base sm:text-xl">👉</span>
+                  <span class="text-zinc-200 text-[15px] sm:text-lg">Curso Modo Nativo: Do Zero à Conversação (18 meses de acesso)</span>
+                </div>
+                <span class="line-through text-[#ff6b00] font-extrabold whitespace-nowrap text-[15px] sm:text-lg shrink-0">R$297,00</span>
+              </div>
+              <!-- Linha 2 -->
+              <div class="flex items-center justify-between gap-4 py-3.5 border-b border-dashed border-[#3a3a44]">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 text-left">
+                  <span class="shrink-0 text-base sm:text-xl">👉</span>
+                  <span class="text-zinc-200 text-[15px] sm:text-lg">Fluency Planner</span>
+                </div>
+                <span class="line-through text-[#ff6b00] font-extrabold whitespace-nowrap text-[15px] sm:text-lg shrink-0">R$47,00</span>
+              </div>
+              <!-- Linha 3 -->
+              <div class="flex items-center justify-between gap-4 py-3.5 border-b border-dashed border-[#3a3a44]">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 text-left">
+                  <span class="shrink-0 text-base sm:text-xl">👉</span>
+                  <span class="text-zinc-200 text-[15px] sm:text-lg">Tutor Nativo</span>
+                </div>
+                <span class="line-through text-[#ff6b00] font-extrabold whitespace-nowrap text-[15px] sm:text-lg shrink-0">R$97,00</span>
+              </div>
+              <!-- Linha 4 -->
+              <div class="flex items-center justify-between gap-4 py-3.5 border-b border-dashed border-[#3a3a44]">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 text-left">
+                  <span class="shrink-0 text-base sm:text-xl">👉</span>
+                  <span class="text-zinc-200 text-[15px] sm:text-lg">Painel de Prompts</span>
+                </div>
+                <span class="line-through text-[#ff6b00] font-extrabold whitespace-nowrap text-[15px] sm:text-lg shrink-0">R$47,00</span>
+              </div>
+              <!-- Linha 5 -->
+              <div class="flex items-center justify-between gap-4 py-3.5 border-b border-dashed border-[#3a3a44]">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 text-left">
+                  <span class="shrink-0 text-base sm:text-xl">👉</span>
+                  <span class="text-zinc-200 text-[15px] sm:text-lg">CV Bilíngue</span>
+                </div>
+                <span class="line-through text-[#ff6b00] font-extrabold whitespace-nowrap text-[15px] sm:text-lg shrink-0">R$47,00</span>
+              </div>
+              <!-- Linha 6 -->
+              <div class="flex items-center justify-between gap-4 py-3.5 border-b border-dashed border-[#3a3a44]">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 text-left">
+                  <span class="shrink-0 text-base sm:text-xl">👉</span>
+                  <span class="text-zinc-200 text-[15px] sm:text-lg">Modo Guiado</span>
+                </div>
+                <span class="line-through text-[#ff6b00] font-extrabold whitespace-nowrap text-[15px] sm:text-lg shrink-0">R$37,00</span>
+              </div>
+              <!-- Linha 7 -->
+              <div class="flex items-center justify-between gap-4 py-3.5">
+                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 text-left">
+                  <span class="shrink-0 text-base sm:text-xl">👉</span>
+                  <span class="text-zinc-200 text-[15px] sm:text-lg">Suporte Humanizado</span>
+                </div>
+                <span class="line-through text-[#ff6b00] font-extrabold whitespace-nowrap text-[15px] sm:text-lg shrink-0">R$97,00</span>
+              </div>
+
+              <p class="mt-6 text-center text-white font-black text-2xl sm:text-3xl">
+                Tudo isso deveria custar <span class="line-through text-[#ff3b30]">R$669</span>
+              </p>
+
+              <!-- Taxa única de R$ 29,90 -->
+              <div class="mt-6 pt-6 border-t border-[#242429] text-center flex flex-col items-center">
+                <p class="text-zinc-300 text-base sm:text-lg">
+                  Mas, com a sua bolsa aprovada, o curso e todos os bônus são por nossa conta:
+                </p>
+                <p class="text-zinc-400 text-xs sm:text-sm mt-5">
+                  Curso de <span class="line-through">R$ 297,00</span> por R$ 0,00 · apenas a taxa única de
+                </p>
+                <div class="my-2">
+                  <span class="preco-bolsa-destaque">R$ 29,90</span>
+                </div>
+                <p class="text-zinc-200 text-base sm:text-lg mt-1 font-medium">
+                  Taxa única de matrícula · Sem mensalidade
+                </p>
+
+                <a
+                  id="btn-garantir-bolsa-recap"
+                  href="#"
+                  class="cta-checkout-bolsa w-full sm:w-auto px-8 sm:px-10 py-4 min-h-[56px] mt-6 inline-flex items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer"
+                >
+                  <span>Quero garantir minha bolsa</span>
+                </a>
+                <p class="mt-2.5 text-xs sm:text-sm text-zinc-400 font-medium">
+                  Acesso imediato. Garantia de 7 dias.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ===== SEÇÃO R3 · GARANTIA DE 7 DIAS (#garantia) ===== -->
+      <section class="py-14 sm:py-20 bg-[var(--bg-section-alt)] overflow-hidden" id="garantia">
+        <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+          <div class="max-w-4xl mx-auto p-6 sm:p-10 rounded-3xl bg-[#141417] border border-[#27272a] text-white shadow-2xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            <div class="md:col-span-4 flex flex-col items-center justify-center text-center">
+              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#00d254]/10 border-2 border-[#00d254] text-[#00d254] flex flex-col items-center justify-center shadow-[0_0_20px_rgba(0,210,84,0.2)]">
+                <span class="material-symbols-outlined text-5xl">verified_user</span>
+                <span class="text-xs font-black tracking-widest uppercase mt-0.5">7 DIAS</span>
+              </div>
+            </div>
+            <div class="md:col-span-8 text-center md:text-left">
+              <h2 class="text-[24px] sm:text-3xl font-black text-white mt-1">
+                7 dias para testar. O risco é todo nosso.
+              </h2>
+              <p class="mt-3 text-zinc-300 text-[15px] sm:text-base leading-relaxed">
+                Entre, faça o nivelamento e as primeiras lições, grave sua voz. Se não sentir que esse é o caminho, peça o reembolso em até 7 dias e devolvemos <strong class="text-white">100%</strong>, sem perguntas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SEÇÃO R4 · FAQ (#faq) ===== -->
+      <section class="py-14 sm:py-20 bg-[var(--bg-section-primary)] overflow-hidden" id="faq">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6">
+          <h2 class="text-[#ff6b00] font-black text-[28px] sm:text-5xl text-center mb-10">
+            Perguntas Frequentes
+          </h2>
+          <div class="space-y-4">
+            <div class="faq-item bg-[#141417] border border-[#2e2e36] rounded-2xl overflow-hidden">
+              <button type="button" class="faq-btn w-full flex items-center gap-3 text-left px-5 sm:px-7 py-5 sm:py-6 cursor-pointer select-none">
+                <span class="faq-icon text-[#ff6b00] text-2xl font-black shrink-0 leading-none select-none">+</span>
+                <span class="text-white font-bold text-base sm:text-xl">O que é o Curso Do Zero à Conversação?</span>
+              </button>
+              <div class="faq-content hidden text-zinc-300 text-[15px] sm:text-base leading-relaxed px-5 sm:px-7 pb-6 pl-12 sm:pl-14">
+                <p>É um curso online de inglês, do nível A1 ao C2, feito para quem entende alguma coisa mas trava na hora de falar. São 805 aulas práticas em lições de 15 minutos, em que você ouve, repete em voz alta e recebe a correção da sua fala na hora.</p>
+              </div>
+            </div>
+            <div class="faq-item bg-[#141417] border border-[#2e2e36] rounded-2xl overflow-hidden">
+              <button type="button" class="faq-btn w-full flex items-center gap-3 text-left px-5 sm:px-7 py-5 sm:py-6 cursor-pointer select-none">
+                <span class="faq-icon text-[#ff6b00] text-2xl font-black shrink-0 leading-none select-none">+</span>
+                <span class="text-white font-bold text-base sm:text-xl">Quanto tempo leva para ter resultado?</span>
+              </button>
+              <div class="faq-content hidden text-zinc-300 text-[15px] sm:text-base leading-relaxed px-5 sm:px-7 pb-6 pl-12 sm:pl-14">
+                <p>Já nas primeiras lições você percebe a diferença na hora de falar. O ritmo é seu: com 15 minutos por dia você avança nível a nível, e cada módulo termina com uma avaliação para você ver a sua evolução.</p>
+              </div>
+            </div>
+            <div class="faq-item bg-[#141417] border border-[#2e2e36] rounded-2xl overflow-hidden">
+              <button type="button" class="faq-btn w-full flex items-center gap-3 text-left px-5 sm:px-7 py-5 sm:py-6 cursor-pointer select-none">
+                <span class="faq-icon text-[#ff6b00] text-2xl font-black shrink-0 leading-none select-none">+</span>
+                <span class="text-white font-bold text-base sm:text-xl">Já tentei aprender inglês e não deu certo… por que dessa vez seria diferente?</span>
+              </button>
+              <div class="faq-content hidden text-zinc-300 text-[15px] sm:text-base leading-relaxed px-5 sm:px-7 pb-6 pl-12 sm:pl-14">
+                <p>Porque aqui você não fica só assistindo aula. Em toda lição você fala em voz alta e recebe correção na hora, e o que você erra volta para revisão no dia certo. É treino de fala de verdade, em pequenas doses, que cabe na sua rotina.</p>
+              </div>
+            </div>
+            <div class="faq-item bg-[#141417] border border-[#2e2e36] rounded-2xl overflow-hidden">
+              <button type="button" class="faq-btn w-full flex items-center gap-3 text-left px-5 sm:px-7 py-5 sm:py-6 cursor-pointer select-none">
+                <span class="faq-icon text-[#ff6b00] text-2xl font-black shrink-0 leading-none select-none">+</span>
+                <span class="text-white font-bold text-base sm:text-xl">Qual é a forma de pagamento?</span>
+              </button>
+              <div class="faq-content hidden text-zinc-300 text-[15px] sm:text-base leading-relaxed px-5 sm:px-7 pb-6 pl-12 sm:pl-14">
+                <p>Você paga apenas a taxa única de R$ 29,90, em pagamento único. O curso não tem mensalidade.</p>
+              </div>
+            </div>
+            <div class="faq-item bg-[#141417] border border-[#2e2e36] rounded-2xl overflow-hidden">
+              <button type="button" class="faq-btn w-full flex items-center gap-3 text-left px-5 sm:px-7 py-5 sm:py-6 cursor-pointer select-none">
+                <span class="faq-icon text-[#ff6b00] text-2xl font-black shrink-0 leading-none select-none">+</span>
+                <span class="text-white font-bold text-base sm:text-xl">Se a bolsa cobre o curso, por que existe uma taxa?</span>
+              </button>
+              <div class="faq-content hidden text-zinc-300 text-[15px] sm:text-base leading-relaxed px-5 sm:px-7 pb-6 pl-12 sm:pl-14">
+                <p>O valor do curso é coberto pela sua bolsa. A taxa única de R$ 29,90 ajuda a manter a equipe acadêmica, a emissão dos certificados de curso livre e o programa de bolsas aberto para mais pessoas. Não existem mensalidades.</p>
+              </div>
+            </div>
+            <div class="faq-item bg-[#141417] border border-[#2e2e36] rounded-2xl overflow-hidden">
+              <button type="button" class="faq-btn w-full flex items-center gap-3 text-left px-5 sm:px-7 py-5 sm:py-6 cursor-pointer select-none">
+                <span class="faq-icon text-[#ff6b00] text-2xl font-black shrink-0 leading-none select-none">+</span>
+                <span class="text-white font-bold text-base sm:text-xl">O pagamento é seguro?</span>
+              </button>
+              <div class="faq-content hidden text-zinc-300 text-[15px] sm:text-base leading-relaxed px-5 sm:px-7 pb-6 pl-12 sm:pl-14">
+                <p>Sim. O pagamento é processado pela Hotmart, uma das maiores plataformas de produtos digitais do Brasil, com ambiente 100% seguro.</p>
+              </div>
+            </div>
+            <div class="faq-item bg-[#141417] border border-[#2e2e36] rounded-2xl overflow-hidden">
+              <button type="button" class="faq-btn w-full flex items-center gap-3 text-left px-5 sm:px-7 py-5 sm:py-6 cursor-pointer select-none">
+                <span class="faq-icon text-[#ff6b00] text-2xl font-black shrink-0 leading-none select-none">+</span>
+                <span class="text-white font-bold text-base sm:text-xl">Como recebo o acesso ao curso?</span>
+              </button>
+              <div class="faq-content hidden text-zinc-300 text-[15px] sm:text-base leading-relaxed px-5 sm:px-7 pb-6 pl-12 sm:pl-14">
+                <p>Assim que o pagamento for confirmado, você recebe no seu e-mail o acesso à plataforma, com o curso e todos os bônus liberados. Com a sua bolsa, você recebe 18 meses de acesso (12 meses + 6 meses de bônus).</p>
+              </div>
+            </div>
+            <div class="faq-item bg-[#141417] border border-[#2e2e36] rounded-2xl overflow-hidden">
+              <button type="button" class="faq-btn w-full flex items-center gap-3 text-left px-5 sm:px-7 py-5 sm:py-6 cursor-pointer select-none">
+                <span class="faq-icon text-[#ff6b00] text-2xl font-black shrink-0 leading-none select-none">+</span>
+                <span class="text-white font-bold text-base sm:text-xl">E se eu não gostar?</span>
+              </button>
+              <div class="faq-content hidden text-zinc-300 text-[15px] sm:text-base leading-relaxed px-5 sm:px-7 pb-6 pl-12 sm:pl-14">
+                <p>Você tem 7 dias de garantia. Se não gostar, é só pedir o reembolso dentro desse prazo e devolvemos 100% do valor da taxa, sem perguntas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- RODAPÉ COM CNPJ E LINKS DOS MODAIS                                    -->
+  <!-- ===================================================================== -->
+  <style>.mn-footer{width:100%;background:#141414;border-top:1px solid rgba(255,255,255,0.06);padding:48px 20px;font-family:inherit;box-sizing:border-box}.mn-footer-inner{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}.mn-footer-brand{display:inline-flex;align-items:center;justify-content:center;gap:10px}.mn-footer-brand img{height:40px;width:auto;display:block;margin:0}.mn-footer-brand span{font-weight:700;font-size:18px;line-height:1.2;color:#ffffff}.mn-footer-copy{margin:0;font-size:14px;line-height:1.5;color:#a1a1aa}.mn-footer-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;font-size:14px;line-height:1.5;color:#71717a}.mn-footer-links a{color:#a1a1aa;text-decoration:none;transition:color 0.2s ease}.mn-footer-links a:hover{color:#ffffff}.mn-footer-dot{font-size:12px;color:#71717a;user-select:none}@media(max-width:650px){.mn-footer{padding:36px 16px}}</style>
+  <footer class="mn-footer">
+    <div class="mn-footer-inner">
+      <div class="mn-footer-brand">
+        <img src="/assets/logo-transparente.webp" alt="Modo Nativo" width="240" height="227" loading="lazy" decoding="async">
+        <span>Modo Nativo</span>
+      </div>
+      <p class="mn-footer-copy">Modo Nativo© é uma marca da empresa Modo Nativo Educação Digital, CNPJ 70.057.911/0001-30</p>
+      <div class="mn-footer-links">
+        <a href="#termos-de-uso" onclick="abrirModalTermos(event)">Termos de Uso</a>
+        <span class="mn-footer-dot" aria-hidden="true">•</span>
+        <a href="#politica-privacidade" onclick="abrirModalPrivacidade(event)">Política de Privacidade</a>
+        <span class="mn-footer-dot" aria-hidden="true">•</span>
+        <a href="/consideracoes">Considerações Importantes</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE POLÍTICA DE PRIVACIDADE -->
+  <div id="modal-privacidade" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-[#141417] border border-[#2e2e36] p-6 sm:p-8 text-left shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-[#242429]">
+        <h3 class="text-lg sm:text-xl font-black text-white">Política de Privacidade</h3>
+        <button type="button" onclick="fecharModalPrivacidade()" aria-label="Fechar" class="w-9 h-9 rounded-xl bg-[#1a1a1f] text-zinc-400 hover:text-white flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed overflow-y-auto pr-1">
+        <p><strong class="text-white">1. Coleta de Dados:</strong> Coletamos apenas seu nome, e-mail, WhatsApp e as respostas da prova de nível para registrar sua inscrição no programa de bolsas do Modo Nativo e personalizar sua recomendação de estudos.</p>
+        <p><strong class="text-white">2. Uso das Informações:</strong> Seus dados são utilizados exclusivamente pela MODO NATIVO EDUCAÇÃO DIGITAL para envio do resultado, suporte pedagógico e comunicações sobre o curso Do Zero à Conversação.</p>
+        <p><strong class="text-white">3. Compartilhamento:</strong> Não vendemos nem compartilhamos seus dados pessoais com terceiros para fins publicitários.</p>
+        <p><strong class="text-white">4. Seus Direitos (LGPD):</strong> Você pode solicitar a atualização ou exclusão dos seus dados a qualquer momento entrando em contato com nosso suporte.</p>
+      </div>
+      <div class="mt-6 pt-4 border-t border-[#242429] text-right">
+        <button type="button" onclick="fecharModalPrivacidade()" class="px-6 py-2.5 rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] font-black text-xs sm:text-sm uppercase cursor-pointer">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE TERMOS DE USO -->
+  <div id="modal-termos" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-[#141417] border border-[#2e2e36] p-6 sm:p-8 text-left shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-[#242429]">
+        <h3 class="text-lg sm:text-xl font-black text-white">Termos de Uso</h3>
+        <button type="button" onclick="fecharModalTermos()" aria-label="Fechar" class="w-9 h-9 rounded-xl bg-[#1a1a1f] text-zinc-400 hover:text-white flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-xl">close</span>
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed overflow-y-auto pr-1">
+        <p><strong class="text-white">1. Matrícula:</strong> A aprovação para a bolsa concede acesso ao curso e aos bônus, sem mensalidade, mediante o pagamento da taxa única de R$ 29,90. Em caso de desistência em até 7 dias, o valor é devolvido integralmente.</p>
+        <p><strong class="text-white">2. Uso Pessoal:</strong> A conta criada é pessoal e intransferível, destinada ao treino individual de conversação em inglês.</p>
+        <p><strong class="text-white">3. Propriedade Intelectual:</strong> Todo o material didático, áudios e exercícios da plataforma pertencem à MODO NATIVO EDUCAÇÃO DIGITAL.</p>
+      </div>
+      <div class="mt-6 pt-4 border-t border-[#242429] text-right">
+        <button type="button" onclick="fecharModalTermos()" class="px-6 py-2.5 rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] font-black text-xs sm:text-sm uppercase cursor-pointer">
+          Entendi
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================================================================== -->
+<!-- SCRIPT PRINCIPAL · QUIZ DE 10 ETAPAS + WEBHOOK + RESULTADO + VSL      -->
+<!-- ===================================================================== -->
+<script>
+  (function () {
+    // 1. Identificador único de sessão
+    var idSessao = "";
+    try {
+      idSessao = sessionStorage.getItem("mn_provabolsa_id_sessao") || "";
+      if (!idSessao) {
+        idSessao = (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function")
+          ? crypto.randomUUID()
+          : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+              var r = (Math.random() * 16) | 0;
+              var v = c === "x" ? r : (r & 0x3) | 0x8;
+              return v.toString(16);
+            });
+        sessionStorage.setItem("mn_provabolsa_id_sessao", idSessao);
+      }
+    } catch (e) {
+      idSessao = String(Date.now()) + "-" + Math.random().toString(16).slice(2);
+    }
+
+    // 2. Persistência e leitura de UTMs e parâmetros de rastreamento (mesma lógica da /inscreva-se-ja)
+    var urlParams = new URLSearchParams(window.location.search);
+    var trackingKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "xcod", "sck", "src", "gclid", "fbclid"];
+    try {
+      trackingKeys.forEach(function (k) {
+        var v = urlParams.get(k);
+        if (v) {
+          sessionStorage.setItem("track_" + k, v);
+          sessionStorage.setItem("mn_" + k, v);
+        }
+      });
+    } catch (e) {}
+
+    function getTrackingParam(k) {
+      return urlParams.get(k) || (function () {
+        try {
+          return sessionStorage.getItem("track_" + k) || sessionStorage.getItem("mn_" + k) || "";
+        } catch (e) {
+          return "";
+        }
+      })();
+    }
+
+    // 3. Modais de Termos e Privacidade
+    window.abrirModalPrivacidade = function (e) {
+      if (e) e.preventDefault();
+      var m = document.getElementById("modal-privacidade");
+      if (m) {
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      }
+    };
+    window.fecharModalPrivacidade = function () {
+      var m = document.getElementById("modal-privacidade");
+      if (m) {
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      }
+    };
+    window.abrirModalTermos = function (e) {
+      if (e) e.preventDefault();
+      var m = document.getElementById("modal-termos");
+      if (m) {
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      }
+    };
+    window.fecharModalTermos = function () {
+      var m = document.getElementById("modal-termos");
+      if (m) {
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      }
+    };
+
+    // 4. Definição das Etapas do Quiz (1 a 10)
+    var ETAPAS = {
+      1: {
+        num: 1,
+        chave: "etapa_1",
+        titulo: "Por que você quer falar inglês?",
+        opcoes: [
+          "Crescer no trabalho",
+          "Viajar sem depender de ninguém",
+          "Morar ou estudar fora",
+          "Realização pessoal"
+        ]
+      },
+      2: {
+        num: 2,
+        chave: "etapa_2",
+        titulo: "O que mais te trava hoje no inglês?",
+        opcoes: [
+          "Entendo, mas travo na hora de falar",
+          "Estudo e esqueço tudo depois",
+          "Não tenho tempo para estudar",
+          "Já comecei cursos e parei no meio"
+        ]
+      },
+      3: {
+        num: 3,
+        chave: "etapa_3",
+        titulo: "Há quanto tempo você tenta aprender inglês?",
+        opcoes: [
+          "Menos de 1 ano",
+          "De 1 a 3 anos",
+          "Mais de 3 anos",
+          "Nunca comecei de verdade"
+        ]
+      },
+      4: {
+        num: 4,
+        chave: "etapa_4",
+        titulo: "Se em poucas semanas você conseguisse manter uma conversa simples, o que mudaria pra você?",
+        opcoes: [
+          "Teria mais oportunidades no trabalho",
+          "Viajaria com muito mais confiança",
+          "Finalmente realizaria esse sonho",
+          "Tudo isso junto"
+        ]
+      },
+      // Etapa 5 é o formulário de cadastro
+      6: {
+        num: 6,
+        chave: "etapa_6",
+        titulo: 'Complete: "I ___ to the gym every day."',
+        opcoes: ["go", "goes", "going"],
+        correta: "go"
+      },
+      7: {
+        num: 7,
+        chave: "etapa_7",
+        titulo: 'Complete: "What ___ you do last weekend?"',
+        opcoes: ["do", "did", "does"],
+        correta: "did"
+      },
+      8: {
+        num: 8,
+        chave: "etapa_8",
+        titulo: 'Complete: "If I ___ more time, I would travel more."',
+        opcoes: ["have", "has", "had"],
+        correta: "had"
+      },
+      9: {
+        num: 9,
+        chave: "etapa_9",
+        titulo: "Quanto tempo por dia você consegue dedicar?",
+        subtitulo: "A maioria dos aprovados começa com 15 minutos por dia.",
+        opcoes: [
+          "10 minutos",
+          "15 a 20 minutos",
+          "30 minutos ou mais"
+        ]
+      },
+      10: {
+        num: 10,
+        chave: "etapa_10",
+        titulo: "Se você for aprovado para a bolsa, se compromete a seguir o plano por 30 dias?",
+        opcoes: [
+          "Sim, quero começar agora",
+          "Sim, mas vou precisar de ajuda para manter o ritmo"
+        ]
+      }
+    };
+
+    var etapaAtual = 0; // 0 = Tela 1 (entrada), 1..10 = Etapas, 11 = Carregando, 12 = Resultado
+    var emTransicao = false;
+    var respostas = {
+      etapa_1: "",
+      etapa_2: "",
+      etapa_3: "",
+      etapa_4: "",
+      etapa_6: "",
+      etapa_7: "",
+      etapa_8: "",
+      etapa_9: "",
+      etapa_10: ""
+    };
+
+    var leadDados = {
+      nome: "",
+      email: "",
+      telefoneDigitos: "",
+      phone: ""
+    };
+
+    function escaparHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function dispararDataLayer(obj) {
+      try {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(obj);
+      } catch (e) {}
+    }
+
+    // Atualiza a barra superior conforme a tela/etapa
+    function atualizarHeaderProgresso(etapa) {
+      var btnVoltar = document.getElementById("btn-topo-voltar");
+      var infoEtapa = document.getElementById("topo-etapa-info");
+      var txtEtapa = document.getElementById("topo-etapa-texto");
+      var pctEtapa = document.getElementById("topo-etapa-pct");
+      var barra = document.getElementById("topo-barra-progresso");
+      var barraContainer = document.getElementById("topo-barra-container");
+
+      if (etapa === 0) {
+        // Tela 1: sem barra de etapas, só a barra em 3%
+        if (btnVoltar) {
+          btnVoltar.classList.add("hidden");
+          btnVoltar.classList.remove("flex");
+        }
+        if (infoEtapa) {
+          infoEtapa.classList.add("hidden");
+          infoEtapa.classList.remove("flex");
+        }
+        if (barraContainer) barraContainer.classList.remove("hidden");
+        if (barra) barra.style.width = "3%";
+      } else if (etapa >= 1 && etapa <= 10) {
+        var pct = etapa * 10;
+        if (btnVoltar) {
+          btnVoltar.classList.remove("hidden");
+          btnVoltar.classList.add("flex");
+        }
+        if (infoEtapa) {
+          infoEtapa.classList.remove("hidden");
+          infoEtapa.classList.add("flex");
+        }
+        if (txtEtapa) txtEtapa.textContent = "Etapa " + etapa + " de 10";
+        if (pctEtapa) pctEtapa.textContent = pct + "%";
+        if (barraContainer) barraContainer.classList.remove("hidden");
+        if (barra) barra.style.width = pct + "%";
+      } else if (etapa === 11) {
+        // Carregando
+        if (btnVoltar) {
+          btnVoltar.classList.add("hidden");
+          btnVoltar.classList.remove("flex");
+        }
+        if (infoEtapa) {
+          infoEtapa.classList.add("hidden");
+          infoEtapa.classList.remove("flex");
+        }
+        if (barraContainer) barraContainer.classList.remove("hidden");
+        if (barra) barra.style.width = "100%";
+      } else {
+        // Resultado
+        if (btnVoltar) {
+          btnVoltar.classList.add("hidden");
+          btnVoltar.classList.remove("flex");
+        }
+        if (infoEtapa) {
+          infoEtapa.classList.add("hidden");
+          infoEtapa.classList.remove("flex");
+        }
+        if (barra) barra.style.width = "100%";
+      }
+    }
+
+    // Iniciar o quiz a partir da Tela 1
+    window.comecarProva = function () {
+      dispararDataLayer({
+        event: "quiz_start",
+        origem: "prova-bolsa"
+      });
+      document.getElementById("tela-entrada").classList.add("hidden");
+      var telaQuiz = document.getElementById("tela-quiz");
+      telaQuiz.classList.remove("hidden");
+      telaQuiz.classList.add("flex");
+      irParaEtapa(1);
+    };
+
+    // Botão Voltar do topo
+    window.voltarEtapa = function () {
+      if (emTransicao) return;
+      if (etapaAtual > 1 && etapaAtual <= 10) {
+        irParaEtapa(etapaAtual - 1);
+      } else if (etapaAtual === 1) {
+        etapaAtual = 0;
+        var telaQuiz = document.getElementById("tela-quiz");
+        telaQuiz.classList.add("hidden");
+        telaQuiz.classList.remove("flex");
+        document.getElementById("tela-entrada").classList.remove("hidden");
+        atualizarHeaderProgresso(0);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+    };
+
+    function irParaEtapa(num) {
+      etapaAtual = num;
+      atualizarHeaderProgresso(num);
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      dispararDataLayer({
+        event: "quiz_step",
+        step: num,
+        etapa: num,
+        quiz_step: num,
+        origem: "prova-bolsa"
+      });
+
+      var palco = document.getElementById("quiz-palco");
+      var cadastro = document.getElementById("quiz-cadastro");
+      var carregando = document.getElementById("quiz-carregando");
+
+      if (carregando) carregando.classList.add("hidden");
+
+      if (num === 5) {
+        if (palco) palco.classList.add("hidden");
+        if (cadastro) cadastro.classList.remove("hidden");
+        setTimeout(function () {
+          var nomeInput = document.getElementById("lead-nome");
+          if (nomeInput && !nomeInput.value.trim()) {
+            try { nomeInput.focus({ preventScroll: true }); } catch (e) {}
+          }
+        }, 80);
+        return;
+      }
+
+      if (cadastro) cadastro.classList.add("hidden");
+      if (palco) {
+        palco.classList.remove("hidden");
+        renderizarEtapaOpcoes(num);
+      }
+    }
+
+    function renderizarEtapaOpcoes(num) {
+      var cfg = ETAPAS[num];
+      if (!cfg) return;
+      var palco = document.getElementById("quiz-palco");
+      var valorAtual = respostas[cfg.chave] || "";
+
+      var opcoesHtml = cfg.opcoes.map(function (textoOpcao, idx) {
+        var selecionado = valorAtual === textoOpcao;
+        var borderClass = selecionado
+          ? "border-[#ff6b00] bg-[#ff6b00]/15"
+          : "border-[#242429] bg-[#141417] hover:border-[#ff6b00]/60 hover:bg-[#1a1a1f]";
+        var radioCircle = selecionado
+          ? '<span class="w-6 h-6 rounded-full bg-[#ff6b00] text-[#080809] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-base font-black">check</span></span>'
+          : '<span class="w-6 h-6 rounded-full border-2 border-zinc-600 shrink-0"></span>';
+
+        return (
+          '<button type="button" data-idx="' + idx + '" class="quiz-card-btn w-full p-4 sm:p-5 rounded-2xl border-2 ' + borderClass + ' flex items-center justify-between gap-3.5 text-left transition-all cursor-pointer">' +
+            '<div class="flex items-center gap-3.5 min-w-0">' +
+              '<span class="text-base sm:text-lg font-bold text-white leading-snug">' + escaparHtml(textoOpcao) + '</span>' +
+            '</div>' +
+            radioCircle +
+          '</button>'
+        );
+      }).join("");
+
+      var subtituloHtml = cfg.subtitulo
+        ? '<p class="mt-2 text-sm sm:text-base text-zinc-300 leading-relaxed">' + escaparHtml(cfg.subtitulo) + '</p>'
+        : '<p class="mt-1.5 text-xs sm:text-sm text-zinc-400">Toque em uma opção para avançar</p>';
+
+      palco.innerHTML =
+        '<div class="text-left pb-fade-in">' +
+          '<h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">' + escaparHtml(cfg.titulo) + '</h2>' +
+          subtituloHtml +
+          '<div class="mt-6 space-y-3">' + opcoesHtml + '</div>' +
+        '</div>';
+
+      var botoes = palco.querySelectorAll(".quiz-card-btn");
+      botoes.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (emTransicao) return;
+          emTransicao = true;
+          var idx = parseInt(this.getAttribute("data-idx"), 10);
+          var escolhida = cfg.opcoes[idx];
+          respostas[cfg.chave] = escolhida;
+
+          botoes.forEach(function (b) {
+            b.className = "quiz-card-btn w-full p-4 sm:p-5 rounded-2xl border-2 border-[#242429] bg-[#141417] flex items-center justify-between gap-3.5 text-left transition-all cursor-pointer opacity-60";
+          });
+          this.className = "quiz-card-btn w-full p-4 sm:p-5 rounded-2xl border-2 border-[#ff6b00] bg-[#ff6b00]/15 flex items-center justify-between gap-3.5 text-left transition-all cursor-pointer";
+          var ind = this.querySelector("span:last-child");
+          if (ind) {
+            ind.outerHTML = '<span class="w-6 h-6 rounded-full bg-[#ff6b00] text-[#080809] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-base font-black">check</span></span>';
+          }
+
+          setTimeout(function () {
+            emTransicao = false;
+            if (num < 10) {
+              irParaEtapa(num + 1);
+            } else {
+              iniciarCarregamentoResultado();
+            }
+          }, 260);
+        });
+      });
+    }
+
+    // 5. Máscara e Validação do Formulário na Etapa 5
+    var telInput = document.getElementById("lead-telefone");
+    var nomeInput = document.getElementById("lead-nome");
+    var emailInput = document.getElementById("lead-email");
+    var aceiteInput = document.getElementById("lead-aceite");
+
+    function aplicarMascaraTelefone(valor) {
+      var d = String(valor || "").replace(/\D/g, "");
+      if (d.indexOf("55") === 0 && (d.length === 12 || d.length === 13)) {
+        d = d.slice(2);
+      }
+      d = d.slice(0, 11);
+      if (!d.length) return "";
+      if (d.length <= 2) return "(" + d;
+      if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+      if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+      return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7, 11);
+    }
+
+    if (telInput) {
+      telInput.addEventListener("input", function () {
+        this.value = aplicarMascaraTelefone(this.value);
+        limparErroCampo("telefone");
+      });
+    }
+    if (nomeInput) nomeInput.addEventListener("input", function () { limparErroCampo("nome"); });
+    if (emailInput) emailInput.addEventListener("input", function () { limparErroCampo("email"); });
+    if (aceiteInput) aceiteInput.addEventListener("change", function () { limparErroCampo("aceite"); });
+
+    function mostrarErroCampo(campo, msg) {
+      var errEl = document.getElementById("erro-" + campo);
+      var inputEl = document.getElementById("lead-" + campo);
+      if (errEl) {
+        errEl.textContent = msg;
+        errEl.classList.remove("hidden");
+      }
+      if (inputEl && campo !== "aceite") {
+        inputEl.classList.add("border-[#ff453a]");
+      }
+    }
+
+    function limparErroCampo(campo) {
+      var errEl = document.getElementById("erro-" + campo);
+      var inputEl = document.getElementById("lead-" + campo);
+      if (errEl) {
+        errEl.textContent = "";
+        errEl.classList.add("hidden");
+      }
+      if (inputEl && campo !== "aceite") {
+        inputEl.classList.remove("border-[#ff453a]");
+      }
+    }
+
+    function enviarLeadWebhook(payload) {
+      if (!WEBHOOK_URL) return;
+      var bodyStr = JSON.stringify(payload);
+      try {
+        fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: bodyStr,
+          keepalive: true
+        }).catch(function () {
+          fetch(WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=UTF-8" },
+            body: bodyStr,
+            keepalive: true
+          }).catch(function (err) {
+            console.error("Erro no envio do webhook:", err);
+          });
+        });
+      } catch (e) {
+        try {
+          fetch(WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=UTF-8" },
+            body: bodyStr,
+            keepalive: true
+          });
+        } catch (err2) {}
+      }
+    }
+
+    var leadForm = document.getElementById("leadCaptureForm");
+    if (leadForm) {
+      leadForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        limparErroCampo("nome");
+        limparErroCampo("telefone");
+        limparErroCampo("email");
+        limparErroCampo("aceite");
+
+        var nome = (nomeInput ? nomeInput.value : "").trim();
+        var telFormatado = (telInput ? telInput.value : "").trim();
+        var telDigitos = telFormatado.replace(/\D/g, "");
+        if (telDigitos.indexOf("55") === 0 && (telDigitos.length === 12 || telDigitos.length === 13)) {
+          telDigitos = telDigitos.slice(2);
+        }
+        var email = (emailInput ? emailInput.value : "").trim();
+        var aceite = aceiteInput ? aceiteInput.checked : false;
+
+        var valido = true;
+        if (!nome || nome.length < 2) {
+          mostrarErroCampo("nome", "Digite seu nome.");
+          valido = false;
+        }
+        if (telDigitos.length < 10 || telDigitos.length > 11) {
+          mostrarErroCampo("telefone", "Digite seu WhatsApp com DDD. Ex: (11) 90000-0000.");
+          valido = false;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          mostrarErroCampo("email", "Digite um e-mail válido.");
+          valido = false;
+        }
+        if (!aceite) {
+          mostrarErroCampo("aceite", "Marque a caixa acima aceitando a Política de Privacidade.");
+          valido = false;
+        }
+
+        if (!valido) return;
+
+        var telCom55 = telDigitos.indexOf("55") === 0 && telDigitos.length >= 12
+          ? telDigitos
+          : "55" + telDigitos;
+
+        leadDados.nome = nome;
+        leadDados.email = email;
+        leadDados.telefoneDigitos = telDigitos;
+        leadDados.phone = telCom55;
+
+        var agoraIso = new Date().toISOString();
+        var payload = {
+          evento: "lead",
+          id_sessao: idSessao,
+          nome: nome,
+          email: email,
+          phone: telCom55,
+          origem: "prova-bolsa",
+          enviado_em: agoraIso,
+          pagina: window.location.pathname,
+          consentimento: true,
+          dataConsentimento: agoraIso,
+          utm_source: getTrackingParam("utm_source"),
+          utm_medium: getTrackingParam("utm_medium"),
+          utm_campaign: getTrackingParam("utm_campaign"),
+          utm_content: getTrackingParam("utm_content"),
+          utm_term: getTrackingParam("utm_term"),
+          xcod: getTrackingParam("xcod"),
+          sck: getTrackingParam("sck"),
+          src: getTrackingParam("src"),
+          gclid: getTrackingParam("gclid"),
+          fbclid: getTrackingParam("fbclid"),
+          etapa_1: respostas.etapa_1,
+          etapa_2: respostas.etapa_2,
+          etapa_3: respostas.etapa_3,
+          etapa_4: respostas.etapa_4,
+          objetivo: respostas.etapa_1,
+          trava: respostas.etapa_2,
+          tempo_tentando: respostas.etapa_3,
+          mudanca: respostas.etapa_4
+        };
+
+        try {
+          sessionStorage.setItem("mn_lead", JSON.stringify({
+            nome: payload.nome,
+            email: payload.email,
+            phone: payload.phone,
+            telefoneDigitos: telDigitos
+          }));
+        } catch (errStorage) {}
+
+        enviarLeadWebhook(payload);
+        dispararDataLayer(Object.assign({ event: "lead" }, payload));
+
+        irParaEtapa(6);
+      });
+    }
+
+    // 6. Carregando (2 segundos) -> Resultado
+    function iniciarCarregamentoResultado() {
+      etapaAtual = 11;
+      atualizarHeaderProgresso(11);
+      var palco = document.getElementById("quiz-palco");
+      var cadastro = document.getElementById("quiz-cadastro");
+      var carregando = document.getElementById("quiz-carregando");
+
+      if (palco) palco.classList.add("hidden");
+      if (cadastro) cadastro.classList.add("hidden");
+      if (carregando) carregando.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      setTimeout(function () {
+        exibirResultado();
+      }, 2000);
+    }
+
+    function calcularAcertosENivel() {
+      var acertos = 0;
+      if (respostas.etapa_6 === ETAPAS[6].correta) acertos++;
+      if (respostas.etapa_7 === ETAPAS[7].correta) acertos++;
+      if (respostas.etapa_8 === ETAPAS[8].correta) acertos++;
+
+      var nivel = "A1";
+      if (acertos === 3) nivel = "B1";
+      else if (acertos === 2) nivel = "A2";
+      else nivel = "A1";
+
+      return { acertos: acertos, nivel: nivel };
+    }
+
+    // 7. Montagem do link de Checkout da Hotmart (mesma lógica da /inscreva-se-ja)
+    function montarUrlCheckout() {
+      try {
+        var atual = new URLSearchParams(window.location.search);
+        var u = new URL(CHECKOUT_URL);
+        atual.forEach(function (v, k) {
+          if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+        });
+        ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "xcod", "sck", "src", "gclid", "fbclid"].forEach(function (k) {
+          var val = getTrackingParam(k);
+          if (val && !u.searchParams.has(k)) u.searchParams.set(k, val);
+        });
+        var src = getTrackingParam("utm_source");
+        var xcod = getTrackingParam("xcod");
+        if (src && !u.searchParams.has("src")) u.searchParams.set("src", src);
+        var sck = xcod || getTrackingParam("sck");
+        if (!sck) {
+          var SEP = "|";
+          var partes = ["utm_source", "utm_campaign", "utm_medium", "utm_content", "utm_term"].map(function (k) {
+            return getTrackingParam(k);
+          });
+          if (partes.some(Boolean)) sck = partes.join(SEP);
+        }
+        if (sck) u.searchParams.set("sck", sck);
+        if (leadDados.nome) u.searchParams.set("name", leadDados.nome);
+        if (leadDados.email) u.searchParams.set("email", leadDados.email);
+        var d = String(leadDados.phone || leadDados.telefoneDigitos || "").replace(/\D/g, "");
+        var br = (d.indexOf("55") === 0 && d.length >= 12) ? d.slice(2) : d;
+        if (br.length >= 10) {
+          u.searchParams.set("phoneac", br.slice(0, 2));
+          u.searchParams.set("phonenumber", br.slice(2));
+        }
+        return u.toString();
+      } catch (e) {
+        return CHECKOUT_URL;
+      }
+    }
+
+    function atualizarBotoesCheckout() {
+      var urlFinal = montarUrlCheckout();
+      document.querySelectorAll(".cta-checkout-bolsa").forEach(function (el) {
+        el.setAttribute("href", urlFinal);
+      });
+    }
+
+    var checkoutDisparado = false;
+    document.querySelectorAll(".cta-checkout-bolsa").forEach(function (el) {
+      el.addEventListener("click", function () {
+        atualizarBotoesCheckout();
+        if (!checkoutDisparado) {
+          checkoutDisparado = true;
+          dispararDataLayer({
+            event: "initiate_checkout",
+            origem: "prova-bolsa",
+            value: 29.90,
+            currency: "BRL"
+          });
+        }
+      });
+    });
+
+    // 8. Exibição do Resultado e Controle do Vídeo + Delay de 20s do Botão
+    var vslVideo = document.getElementById("vsl-video");
+    var vslOverlay = document.getElementById("vsl-play-overlay");
+    var unmuteBadge = document.getElementById("vsl-unmute-badge");
+    var blocoCtaPosVideo = document.getElementById("bloco-cta-pos-video");
+    var botaoLiberado = false;
+    var timerLiberacaoBotao = null;
+
+    if (vslVideo && typeof VIDEO_VSL_SRC === "string") {
+      vslVideo.src = VIDEO_VSL_SRC;
+    }
+
+    function liberarBotaoPosVideo() {
+      if (botaoLiberado) return;
+      botaoLiberado = true;
+      if (timerLiberacaoBotao) {
+        clearTimeout(timerLiberacaoBotao);
+        timerLiberacaoBotao = null;
+      }
+      if (blocoCtaPosVideo) {
+        blocoCtaPosVideo.classList.remove("hidden");
+      }
+    }
+
+    function agendarLiberacaoBotaoAoTocar() {
+      if (botaoLiberado || timerLiberacaoBotao) return;
+      var ms = (typeof TEMPO_LIBERAR_BOTAO_SEGUNDOS === "number" ? TEMPO_LIBERAR_BOTAO_SEGUNDOS : 20) * 1000;
+      timerLiberacaoBotao = setTimeout(function () {
+        liberarBotaoPosVideo();
+      }, ms);
+    }
+
+    function exibirResultado() {
+      etapaAtual = 12;
+      atualizarHeaderProgresso(12);
+
+      var telaQuiz = document.getElementById("tela-quiz");
+      telaQuiz.classList.add("hidden");
+      telaQuiz.classList.remove("flex");
+
+      var res = calcularAcertosENivel();
+      var primeiroNome = (leadDados.nome || "Aluno").trim().split(/\s+/)[0] || "Aluno";
+      primeiroNome = primeiroNome.charAt(0).toUpperCase() + primeiroNome.slice(1);
+
+      var elNome = document.getElementById("res-primeiro-nome");
+      var elNivelTitulo = document.getElementById("res-nivel-titulo");
+      var elCardAcertos = document.getElementById("res-card-acertos");
+      var elCardNivel = document.getElementById("res-card-nivel");
+      var elTrava = document.getElementById("res-ponto-trava");
+
+      if (elNome) elNome.textContent = primeiroNome;
+      if (elNivelTitulo) elNivelTitulo.textContent = res.nivel;
+      if (elCardAcertos) elCardAcertos.textContent = "Acertos: " + res.acertos + " de 3";
+      if (elCardNivel) elCardNivel.textContent = "Nível: " + res.nivel;
+      if (elTrava) elTrava.textContent = respostas.etapa_2 || "Entendo, mas travo na hora de falar";
+
+      atualizarBotoesCheckout();
+
+      document.getElementById("tela-resultado").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      iniciarAutoplayVsl();
+    }
+
+    function iniciarAutoplayVsl() {
+      if (!vslVideo) return;
+      if (vslOverlay) vslOverlay.classList.add("hidden");
+      if (unmuteBadge) unmuteBadge.classList.add("hidden");
+
+      vslVideo.muted = false;
+      try {
+        var p = vslVideo.play();
+        if (p !== undefined) {
+          p.then(function () {
+            agendarLiberacaoBotaoAoTocar();
+          }).catch(function () {
+            ativarPlanoBMudo();
+          });
+        }
+      } catch (err) {
+        ativarPlanoBMudo();
+      }
+    }
+
+    function ativarPlanoBMudo() {
+      if (!vslVideo) return;
+      vslVideo.muted = true;
+      try {
+        var p = vslVideo.play();
+        if (p !== undefined) {
+          p.then(function () {
+            agendarLiberacaoBotaoAoTocar();
+          }).catch(function () {
+            if (vslOverlay) vslOverlay.classList.remove("hidden");
+          });
+        }
+      } catch (e) {}
+
+      if (unmuteBadge) unmuteBadge.classList.remove("hidden");
+      if (vslOverlay) vslOverlay.classList.add("hidden");
+    }
+
+    function ativarSomEReiniciar() {
+      if (unmuteBadge) unmuteBadge.classList.add("hidden");
+      if (vslOverlay) vslOverlay.classList.add("hidden");
+      if (!vslVideo) return;
+
+      vslVideo.muted = false;
+      try {
+        vslVideo.currentTime = 0;
+      } catch (e) {}
+      try {
+        var p = vslVideo.play();
+        if (p !== undefined) {
+          p.then(function () {
+            agendarLiberacaoBotaoAoTocar();
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    }
+
+    if (unmuteBadge) {
+      unmuteBadge.addEventListener("click", function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        ativarSomEReiniciar();
+      });
+    }
+
+    if (vslOverlay && vslVideo) {
+      vslOverlay.addEventListener("click", function () {
+        vslOverlay.classList.add("hidden");
+        if (unmuteBadge) unmuteBadge.classList.add("hidden");
+        try {
+          var p = vslVideo.play();
+          if (p !== undefined) {
+            p.then(function () {
+              agendarLiberacaoBotaoAoTocar();
+            }).catch(function () {});
+          }
+        } catch (e) {}
+      });
+    }
+
+    if (vslVideo) {
+      vslVideo.addEventListener("click", function () {
+        if (unmuteBadge && !unmuteBadge.classList.contains("hidden")) {
+          ativarSomEReiniciar();
+          return;
+        }
+        if (!vslVideo.paused) {
+          try { vslVideo.pause(); } catch (e) {}
+          if (vslOverlay) vslOverlay.classList.remove("hidden");
+        } else {
+          if (vslOverlay) vslOverlay.classList.add("hidden");
+          try {
+            var p = vslVideo.play();
+            if (p !== undefined) {
+              p.then(function () {
+                agendarLiberacaoBotaoAoTocar();
+              }).catch(function () {});
+            }
+          } catch (e) {}
+        }
+      });
+
+      vslVideo.addEventListener("play", function () {
+        if (vslOverlay) vslOverlay.classList.add("hidden");
+        agendarLiberacaoBotaoAoTocar();
+      });
+
+      vslVideo.addEventListener("pause", function () {
+        var telaRes = document.getElementById("tela-resultado");
+        if (telaRes && !telaRes.classList.contains("hidden")) {
+          if (unmuteBadge && !unmuteBadge.classList.contains("hidden")) {
+            return;
+          }
+          if (vslOverlay) vslOverlay.classList.remove("hidden");
+        }
+      });
+
+      vslVideo.addEventListener("ended", function () {
+        if (unmuteBadge) unmuteBadge.classList.add("hidden");
+        if (vslOverlay) vslOverlay.classList.remove("hidden");
+        liberarBotaoPosVideo();
+      });
+
+      vslVideo.addEventListener("timeupdate", function () {
+        var limite = typeof TEMPO_LIBERAR_BOTAO_SEGUNDOS === "number" ? TEMPO_LIBERAR_BOTAO_SEGUNDOS : 20;
+        if (vslVideo.currentTime >= limite) {
+          liberarBotaoPosVideo();
+        }
+      });
+
+      vslVideo.addEventListener("error", function () {
+        liberarBotaoPosVideo();
+        if (vslOverlay) vslOverlay.classList.remove("hidden");
+        if (unmuteBadge) unmuteBadge.classList.add("hidden");
+      });
+    }
+  })();
+</script>
+
+<!-- Script do Accordion de Perguntas Frequentes (FAQ) -->
+<script>
+  (function () {
+    var faqItems = document.querySelectorAll(".faq-item");
+    faqItems.forEach(function (item) {
+      var btn = item.querySelector(".faq-btn");
+      var content = item.querySelector(".faq-content");
+      var icon = item.querySelector(".faq-icon");
+      if (!btn || !content || !icon) return;
+
+      btn.addEventListener("click", function () {
+        var isOpen = !content.classList.contains("hidden");
+
+        faqItems.forEach(function (other) {
+          var otherContent = other.querySelector(".faq-content");
+          var otherIcon = other.querySelector(".faq-icon");
+          if (otherContent) otherContent.classList.add("hidden");
+          if (otherIcon) otherIcon.textContent = "+";
+        });
+
+        if (!isOpen) {
+          content.classList.remove("hidden");
+          icon.textContent = "–";
+        }
+      });
+    });
+  })();
+</script>
+</body></html>
