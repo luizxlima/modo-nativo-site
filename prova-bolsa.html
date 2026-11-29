@@ -1,23 +1,23 @@
 <!DOCTYPE html>
 <!--
   =====================================================================
-  PÁGINA /prova-bolsa — QUIZ DE NÍVEL E BOLSA (10 ETAPAS) + RESULTADO
+  PÁGINA /prova-bolsa — QUIZ DE 21 PERGUNTAS + VÍDEO + PLANO DE ESTUDOS
   As constantes VIDEO_VSL_SRC, TEMPO_LIBERAR_BOTAO_SEGUNDOS,
   CHECKOUT_URL e WEBHOOK_URL estão definidas logo abaixo no <head>.
   =====================================================================
 -->
 <html class="scroll-smooth dark" lang="pt-BR"><head>
 <script>
-  // Caminho do vídeo da mini VSL na tela de resultado
+  // Caminho do vídeo exibido antes do resultado
   const VIDEO_VSL_SRC = "/assets/video/shadowing.mp4";
 
-  // Tempo (em segundos) após o vídeo começar a tocar para liberar o botão
+  // Tempo de fallback (em segundos) caso o vídeo não carregue
   const TEMPO_LIBERAR_BOTAO_SEGUNDOS = 20;
 
   // URL do checkout da Hotmart (oferta de taxa única de R$ 29,90)
   const CHECKOUT_URL = "https://pay.hotmart.com/B108426193W?checkoutMode=10&off=vfg2dzu1";
 
-  // URL do Webhook do n8n para envio do lead
+  // URL do Webhook do n8n para envio do lead e respostas do quiz
   const WEBHOOK_URL = "https://n8n.sedacollege.me/webhook/07fe5b79-b5b4-428e-a3f0-c68d629f1ec6";
 </script>
 <!-- Google Tag Manager -->
@@ -30,10 +30,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="utf-8"/>
 <meta name="robots" content="noindex"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="Faça a prova de nível gratuita e descubra se você se qualifica para a bolsa do curso de inglês do Modo Nativo." name="description"/>
-<meta property="og:title" content="Modo Nativo | Prova de Nível e Bolsa de Estudo"/>
+<meta content="Receba gratuitamente um plano de estudos personalizado para aprender inglês em 15 minutos por dia com o Modo Nativo." name="description"/>
+<meta property="og:title" content="Modo Nativo | Plano de Estudos Personalizado"/>
 <meta content="web_standard" name="shell-type"/>
-<title>Modo Nativo | Prova de Nível e Bolsa de Estudo</title>
+<title>Modo Nativo | Plano de Estudos Personalizado</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
@@ -62,8 +62,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   textarea {
     font-size: 16px !important;
   }
-  /* Carrossel / Grid de depoimentos */
-  #depoimentos-carrossel-entrada::-webkit-scrollbar { display: none; }
   @media (max-width: 767px) {
     .depo-grid-entrada {
       display: flex;
@@ -79,13 +77,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     }
   }
   .pb-fade-in {
-    animation: pbFadeIn 0.25s ease-out;
+    animation: pbFadeIn 0.24s ease-out;
   }
   @keyframes pbFadeIn {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .preco-bolsa-destaque {
+  .preco-plano-destaque {
     font-size: 64px;
     line-height: 1;
     font-weight: 900;
@@ -93,9 +91,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     letter-spacing: -0.03em;
   }
   @media (min-width: 640px) {
-    .preco-bolsa-destaque {
+    .preco-plano-destaque {
       font-size: 84px;
     }
+  }
+  .btn-continuar-multi:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
   }
 </style>
 </head>
@@ -112,7 +115,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ===================================================================== -->
   <header id="topo-header" class="w-full border-b border-[#242429] bg-[#0e0e11] sticky top-0 z-30">
     <div class="mx-auto max-w-2xl px-4 py-3.5 flex items-center justify-between gap-3">
-      <!-- Botão Voltar (visível nas etapas 1 a 10) -->
+      <!-- Botão Voltar (visível nas perguntas 1 a 21 e no cadastro) -->
       <button
         type="button"
         id="btn-topo-voltar"
@@ -131,22 +134,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
 
-      <!-- Indicador "Etapa X de 10" e Porcentagem (oculto na Tela 1 e no Resultado) -->
+      <!-- Indicador "Etapa X de 21" e Porcentagem (oculto na Tela de Entrada) -->
       <div id="topo-etapa-info" class="hidden items-center gap-2 text-right shrink-0">
-        <span id="topo-etapa-texto" class="text-xs sm:text-sm font-bold text-zinc-200">Etapa 1 de 10</span>
+        <span id="topo-etapa-texto" class="text-xs sm:text-sm font-bold text-zinc-200">Etapa 1 de 21</span>
         <span class="text-zinc-600">·</span>
-        <span id="topo-etapa-pct" class="text-xs sm:text-sm font-black text-[#ff8533]">10%</span>
+        <span id="topo-etapa-pct" class="text-xs sm:text-sm font-black text-[#ff8533]">5%</span>
       </div>
     </div>
 
     <!-- Barra de Progresso Laranja -->
     <div id="topo-barra-container" class="w-full h-1.5 bg-[#1a1a1f] overflow-hidden">
-      <div id="topo-barra-progresso" class="h-full bg-[#ff6b00] transition-all duration-300" style="width: 3%;"></div>
+      <div id="topo-barra-progresso" class="h-full bg-[#ff6b00] transition-all duration-300" style="width: 4%;"></div>
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- TELA 1 · ENTRADA (Sem barra de etapas, só a barra em 3%)              -->
+  <!-- 1) TELA DE ENTRADA (Só a barra em 4%, sem texto de etapas)            -->
   <!-- ===================================================================== -->
   <div id="tela-entrada" class="w-full flex-1">
     <main class="w-full">
@@ -159,68 +162,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <!-- Selo -->
             <div class="inline-flex items-center gap-2 rounded-full bg-[#ff6b00]/15 border border-[#ff6b00]/50 px-3.5 py-1 text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#ff8533]">
               <span class="w-2 h-2 rounded-full bg-[#ff6b00]"></span>
-              <span>Bolsas de estudo abertas</span>
+              <span>Quiz gratuito · 3 minutos</span>
             </div>
 
-            <!-- Título -->
+            <!-- Título (com a palavra "personalizado" na cor laranja da marca) -->
             <h1 class="mt-4 text-[24px] sm:text-[32px] font-black tracking-tight text-white !leading-[1.22]">
-              Faça a prova de nível gratuita e descubra se você se qualifica para a bolsa do curso de inglês
+              Receba gratuitamente um plano de estudos <span class="text-[#ff6b00]">personalizado</span> para aprender inglês
             </h1>
 
-            <!-- Subtítulo -->
+            <!-- Texto -->
             <p class="mt-3 text-[15px] sm:text-lg text-zinc-300 leading-relaxed">
-              Em 3 minutos você recebe seu plano de inglês personalizado.
+              Responda o quiz de 3 minutos e, no final, você descobre:
             </p>
 
-            <!-- 4 itens com check -->
+            <!-- 4 itens com ícone de check laranja -->
             <ul class="mt-5 space-y-3 w-full">
               <li class="flex items-center gap-3 text-[15px] sm:text-base text-zinc-200 font-medium">
-                <span class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[#00DF63] flex items-center justify-center shrink-0">
+                <span class="w-6 h-6 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
                   <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </span>
                 <span>Seu nível real de inglês</span>
               </li>
               <li class="flex items-center gap-3 text-[15px] sm:text-base text-zinc-200 font-medium">
-                <span class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[#00DF63] flex items-center justify-center shrink-0">
+                <span class="w-6 h-6 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
                   <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </span>
                 <span>O erro que trava sua fala</span>
               </li>
               <li class="flex items-center gap-3 text-[15px] sm:text-base text-zinc-200 font-medium">
-                <span class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[#00DF63] flex items-center justify-center shrink-0">
+                <span class="w-6 h-6 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
                   <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </span>
-                <span>Plano para conversar em semanas</span>
+                <span>Por que o que você tentou até hoje não funcionou</span>
               </li>
               <li class="flex items-center gap-3 text-[15px] sm:text-base text-zinc-200 font-medium">
-                <span class="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[#00DF63] flex items-center justify-center shrink-0">
+                <span class="w-6 h-6 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
                   <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </span>
-                <span>Se você foi aprovado para a bolsa</span>
+                <span>Seu plano de 15 minutos por dia, feito para você</span>
               </li>
             </ul>
 
             <!-- Botão Começar -->
             <button
               type="button"
-              id="btn-comecar-prova"
-              onclick="comecarProva()"
+              id="btn-comecar-quiz"
+              onclick="comecarQuiz()"
               class="w-full mt-7 px-6 py-4 min-h-[56px] inline-flex items-center justify-center gap-2 text-base sm:text-lg font-black text-[#080809] bg-[#ff6b00] hover:bg-[#ff8533] rounded-full shadow-lg shadow-orange-950/50 transition-all text-center tracking-tight cursor-pointer"
             >
-              <span>Começar minha prova grátis</span>
+              <span>Começar meu quiz grátis</span>
             </button>
 
-            <!-- Texto pequeno com cadeado -->
+            <!-- Abaixo do botão, texto pequeno com cadeado -->
             <p class="mt-3.5 flex items-center justify-center gap-1.5 text-xs sm:text-sm text-zinc-400 text-center">
               <span class="material-symbols-outlined text-base text-[#ff8533] shrink-0">lock</span>
-              <span>A prova só pode ser feita uma vez por pessoa</span>
+              <span>Este quiz só pode ser feito uma vez por pessoa</span>
             </p>
           </div>
 
-          <!-- Seção: Quem já fez a prova (3 depoimentos reais com foto) -->
+          <!-- Título pequeno "Quem já fez o quiz" e os 3 depoimentos reais com foto -->
           <div class="mt-10 sm:mt-12">
-            <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight text-center mb-6">
-              Quem já fez a prova
+            <h2 class="text-base sm:text-lg font-bold text-zinc-300 tracking-tight text-center mb-5">
+              Quem já fez o quiz
             </h2>
 
             <div class="depo-grid-entrada">
@@ -280,21 +283,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TELAS DO QUIZ · ETAPAS 1 A 10 + TELA CARREGANDO                       -->
+  <!-- 2) PERGUNTAS (1 A 21) + 3) CADASTRO + 4) TELA DO VÍDEO                -->
   <!-- ===================================================================== -->
   <div id="tela-quiz" class="hidden w-full flex-1 flex-col justify-center">
     <main class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
-      <!-- Palco das Etapas 1..4 e 6..10 -->
+      <!-- Palco das Perguntas 1 a 21 (e resposta intermediária da 15) -->
       <div id="quiz-palco" class="w-full max-w-xl mx-auto"></div>
 
-      <!-- Etapa 5: Formulário de Cadastro -->
+      <!-- 3) CADASTRO (logo depois da pergunta 21) -->
       <div id="quiz-cadastro" class="hidden w-full max-w-xl mx-auto rounded-3xl bg-[#141417] border border-[#2e2e36] p-5 sm:p-8 shadow-[0_16px_50px_rgba(0,0,0,0.6)] text-left pb-fade-in">
         <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">
-          Ótimo. Onde enviamos seu resultado e o plano personalizado?
+          Para onde enviamos seu plano de estudos?
         </h2>
-        <p class="mt-2 text-sm sm:text-base text-zinc-300 leading-relaxed">
-          Agora vem a parte rápida da prova: 3 frases em inglês.
-        </p>
 
         <form id="leadCaptureForm" class="mt-6 space-y-3.5" novalidate>
           <!-- Nome -->
@@ -341,7 +341,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p id="erro-email" class="hidden mt-1.5 text-xs font-semibold text-[#ff453a]"></p>
           </div>
 
-          <!-- Checkbox de aceite da Política de Privacidade igual ao da /prova -->
+          <!-- Checkbox de aceite da Política de Privacidade -->
           <div class="pt-1">
             <label for="lead-aceite" class="flex items-start gap-2.5 cursor-pointer select-none">
               <input
@@ -357,109 +357,294 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <p id="erro-aceite" class="hidden mt-1.5 text-xs font-semibold text-[#ff453a]"></p>
           </div>
 
-          <!-- Botão Submit -->
+          <!-- Botão: Montar meu plano -->
           <button
             id="btn-submit-lead"
             type="submit"
             class="w-full mt-2 px-6 py-4 min-h-[56px] inline-flex items-center justify-center gap-2 text-base sm:text-lg font-black text-[#080809] bg-[#ff6b00] hover:bg-[#ff8533] rounded-full shadow-lg shadow-orange-950/50 transition-all text-center tracking-tight cursor-pointer"
           >
-            <span id="btn-submit-text">Continuar para a prova</span>
+            <span id="btn-submit-text">Montar meu plano</span>
           </button>
         </form>
       </div>
 
-      <!-- Tela Carregando (2 segundos) -->
-      <div id="quiz-carregando" class="hidden w-full max-w-md mx-auto rounded-3xl bg-[#141417] border border-[#2e2e36] p-6 sm:p-8 text-center shadow-2xl pb-fade-in">
-        <div class="mx-auto w-16 h-16 rounded-full border-4 border-[#2e2e36] border-t-[#ff6b00] animate-spin"></div>
-        <h2 class="mt-6 text-xl sm:text-2xl font-black text-white tracking-tight">
-          Analisando suas respostas…
+      <!-- 4) TELA DO VÍDEO -->
+      <div id="quiz-video-tela" class="hidden w-full max-w-lg mx-auto rounded-3xl bg-[#141417] border border-[#2e2e36] p-5 sm:p-8 text-center shadow-2xl pb-fade-in">
+        <!-- Linha com ícone girando e texto "Analisando suas respostas…" -->
+        <div class="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0e0e11] border border-[#2e2e36] text-xs sm:text-sm font-bold text-[#ff8533]">
+          <span class="w-4 h-4 rounded-full border-2 border-[#2e2e36] border-t-[#ff6b00] animate-spin shrink-0"></span>
+          <span>Analisando suas respostas…</span>
+        </div>
+
+        <h2 class="mt-4 text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+          Enquanto analisamos suas respostas para montar seu plano de estudos, assista a este vídeo
         </h2>
-        <p class="mt-2 text-sm sm:text-base text-zinc-300">
-          Gerando seu plano personalizado
-        </p>
+
+        <div class="vsl-video-container relative mt-6 mx-auto w-full max-w-[360px] sm:max-w-[400px] rounded-2xl overflow-hidden bg-black border border-[#2e2e36] flex items-center justify-center shadow-2xl">
+          <video id="vsl-video" playsinline preload="metadata" class="w-full h-auto rounded-2xl block cursor-pointer"></video>
+          <button type="button" id="vsl-play-overlay" aria-label="Reproduzir vídeo" style="position:absolute; top:50%; left:50%; width:80px; height:80px; transform:translate(-50%,-50%);" class="hidden rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] flex items-center justify-center shadow-[0_0_35px_rgba(255,107,0,0.6)] transition-colors cursor-pointer z-10">
+            <span class="material-symbols-outlined text-5xl ml-1 select-none">play_arrow</span>
+          </button>
+          <button type="button" id="vsl-unmute-badge" aria-label="Ativar som do vídeo" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:max-content; max-width:90%;" class="hidden px-5 py-3 rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 shadow-[0_0_35px_rgba(255,107,0,0.6)] cursor-pointer z-20 transition-all select-none whitespace-nowrap">
+            <span class="material-symbols-outlined text-xl sm:text-2xl font-bold select-none">volume_up</span>
+            <span>Toque para ativar o som</span>
+          </button>
+        </div>
+
+        <!-- Botão "Ver meu plano de estudos" (aparece quando o vídeo termina ou no fallback) -->
+        <button
+          type="button"
+          id="btn-ver-plano"
+          onclick="abrirPaginaResultado()"
+          class="hidden w-full max-w-[360px] sm:max-w-[400px] mx-auto mt-6 px-6 sm:px-10 py-4 min-h-[56px] items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer pb-fade-in"
+        >
+          <span>Ver meu plano de estudos</span>
+        </button>
       </div>
     </main>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TELA DE RESULTADO + VÍDEO + BOTÃO (20s) + BÔNUS + RESUMO + FAQ        -->
+  <!-- 5) PÁGINA DO RESULTADO                                                -->
   <!-- ===================================================================== -->
   <div id="tela-resultado" class="hidden w-full flex-1">
     <main class="w-full">
 
-      <!-- ===== SEÇÃO R1 · RESULTADO + VÍDEO + BOTÃO DE CHECKOUT ===== -->
+      <!-- ===== SEÇÃO R1 · PLANO DE ESTUDOS PERSONALIZADO ===== -->
       <section class="relative overflow-hidden pt-8 sm:pt-12 pb-10 sm:pb-14 bg-[#080809]" id="resumo-resultado">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[min(650px,100%)] h-[380px] bg-gradient-to-b from-[#00d254]/15 via-[#ff6b00]/5 to-transparent rounded-full blur-3xl pointer-events-none"></div>
 
-        <div class="mx-auto w-full max-w-3xl px-4 sm:px-6 relative z-10 text-center">
-          <!-- Selo: Aprovado para a bolsa -->
-          <div class="inline-flex items-center gap-2 rounded-full bg-[#00d254]/15 border border-[#00d254]/50 px-4 py-1.5 text-xs sm:text-sm font-black uppercase tracking-widest text-[#00d254]">
-            <span class="material-symbols-outlined text-base">check_circle</span>
-            <span>Aprovado para a bolsa</span>
+        <div class="mx-auto w-full max-w-4xl px-4 sm:px-6 relative z-10">
+          <!-- Título -->
+          <div class="text-center">
+            <h1 class="text-[26px] sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
+              Seu plano de estudos está pronto, <span id="res-primeiro-nome" class="text-[#ff6b00]">Aluno</span>!
+            </h1>
           </div>
 
-          <!-- Título: Parabéns, [primeiro nome]! Seu nível é [nível] -->
-          <h1 class="mt-4 text-[26px] sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
-            Parabéns, <span id="res-primeiro-nome" class="text-[#ff6b00]">Aluno</span>! Seu nível é <span id="res-nivel-titulo" class="text-[#00d254]">A1</span>
-          </h1>
-
-          <!-- Dois cards: "Acertos: X de 3" e "Nível: [nível]" -->
-          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto text-center">
-            <div class="rounded-2xl bg-[#141417] border border-[#2e2e36] p-4 sm:p-5">
-              <p class="text-lg sm:text-xl font-black text-white" id="res-card-acertos">Acertos: 0 de 3</p>
+          <!-- 4 Cards: Ponto de partida, Objetivo, O que trava você hoje, Sua rotina -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+            <!-- Card 1: Seu ponto de partida -->
+            <div class="rounded-2xl bg-[#141417] border border-[#2e2e36] p-5">
+              <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#ff8533]">
+                <span class="material-symbols-outlined text-lg text-[#ff6b00]">school</span>
+                <span>Seu ponto de partida</span>
+              </div>
+              <p id="res-ponto-partida" class="mt-2 text-base sm:text-lg font-black text-white leading-snug">
+                A1, do zero
+              </p>
             </div>
-            <div class="rounded-2xl bg-[#141417] border border-[#00d254]/40 p-4 sm:p-5">
-              <p class="text-lg sm:text-xl font-black text-[#00d254]" id="res-card-nivel">Nível: A1</p>
+
+            <!-- Card 2: Seu objetivo -->
+            <div class="rounded-2xl bg-[#141417] border border-[#2e2e36] p-5">
+              <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#ff8533]">
+                <span class="material-symbols-outlined text-lg text-[#ff6b00]">flag</span>
+                <span>Seu objetivo</span>
+              </div>
+              <p id="res-objetivo" class="mt-2 text-base sm:text-lg font-black text-white leading-snug">
+                Crescer no trabalho
+              </p>
+            </div>
+
+            <!-- Card 3: O que trava você hoje -->
+            <div class="rounded-2xl bg-[#141417] border border-[#2e2e36] p-5">
+              <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#ff8533]">
+                <span class="material-symbols-outlined text-lg text-[#ff6b00]">psychology_alt</span>
+                <span>O que trava você hoje</span>
+              </div>
+              <p id="res-trava-hoje" class="mt-2 text-base sm:text-lg font-black text-white leading-snug">
+                Entendo algumas palavras, mas não consigo responder
+              </p>
+            </div>
+
+            <!-- Card 4: Sua rotina -->
+            <div class="rounded-2xl bg-[#141417] border border-[#00d254]/40 p-5">
+              <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#00d254]">
+                <span class="material-symbols-outlined text-lg text-[#00d254]">schedule</span>
+                <span>Sua rotina</span>
+              </div>
+              <p id="res-rotina" class="mt-2 text-base sm:text-lg font-black text-white leading-snug">
+                15 a 20 minutos por dia, À noite, No celular
+              </p>
             </div>
           </div>
 
-          <!-- Ponto de trava -->
-          <p class="mt-5 text-base sm:text-lg text-zinc-200 font-semibold leading-relaxed">
-            Seu ponto de trava: <span id="res-ponto-trava" class="text-[#ff8533] font-bold">Entendo, mas travo na hora de falar</span>.
-          </p>
-
-          <!-- Instrução para assistir ao vídeo -->
-          <p class="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed">
-            Assista ao vídeo abaixo para liberar seu plano personalizado.
-          </p>
-
-          <!-- Player de Vídeo (com "Toque para ativar o som" da /prova) -->
-          <div class="vsl-video-container relative mt-6 mx-auto w-full max-w-[360px] sm:max-w-[420px] rounded-2xl overflow-hidden bg-black border border-[#2e2e36] flex items-center justify-center shadow-2xl">
-            <video id="vsl-video" playsinline preload="metadata" class="w-full h-auto rounded-2xl block cursor-pointer"></video>
-            <button type="button" id="vsl-play-overlay" aria-label="Reproduzir vídeo" style="position:absolute; top:50%; left:50%; width:80px; height:80px; transform:translate(-50%,-50%);" class="hidden rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] flex items-center justify-center shadow-[0_0_35px_rgba(255,107,0,0.6)] transition-colors cursor-pointer z-10">
-              <span class="material-symbols-outlined text-5xl ml-1 select-none">play_arrow</span>
-            </button>
-            <button type="button" id="vsl-unmute-badge" aria-label="Ativar som do vídeo" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:max-content; max-width:90%;" class="hidden px-5 py-3 rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 shadow-[0_0_35px_rgba(255,107,0,0.6)] cursor-pointer z-20 transition-all select-none whitespace-nowrap">
-              <span class="material-symbols-outlined text-xl sm:text-2xl font-bold select-none">volume_up</span>
-              <span>Toque para ativar o som</span>
-            </button>
-          </div>
-
-          <!-- Botão liberado 20 segundos após o vídeo começar a tocar -->
-          <div id="bloco-cta-pos-video" class="hidden mt-7 max-w-md mx-auto text-center pb-fade-in">
-            <a
-              id="btn-garantir-bolsa-principal"
-              href="#"
-              class="cta-checkout-bolsa w-full px-6 sm:px-10 py-4 min-h-[56px] inline-flex items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer"
-            >
-              <span>Quero garantir minha bolsa</span>
-            </a>
-            <p class="mt-2.5 text-xs sm:text-sm text-zinc-300 font-medium">
-              Acesso imediato. Garantia de 7 dias.
+          <!-- Diagnóstico -->
+          <div class="mt-6 rounded-3xl bg-[#141417] border border-[#ff6b00]/40 p-5 sm:p-7 text-left">
+            <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#ff8533] mb-2">
+              <span class="material-symbols-outlined text-base text-[#ff6b00]">info</span>
+              <span>Diagnóstico</span>
+            </div>
+            <p id="res-diagnostico" class="text-base sm:text-lg text-zinc-100 leading-relaxed font-medium">
+              Você não trava por falta de capacidade. Você trava porque muita regra de gramática e pouca conversa. Se continuar estudando do mesmo jeito, vai continuar entendendo e travando na hora de falar.
             </p>
+          </div>
+
+          <!-- Seu plano para os próximos 30 dias -->
+          <div class="mt-8 rounded-3xl bg-[#141417] border border-[#2e2e36] p-5 sm:p-8 text-left">
+            <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">
+              Seu plano para os próximos 30 dias
+            </h2>
+
+            <div class="mt-5 space-y-4">
+              <!-- Semana 1 -->
+              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-[#0e0e11] border border-[#242429]">
+                <span class="px-3 py-1 rounded-full bg-[#ff6b00]/15 border border-[#ff6b00]/50 text-[#ff8533] font-black text-xs uppercase tracking-wider shrink-0 mt-0.5">
+                  Semana 1
+                </span>
+                <p class="text-sm sm:text-base text-zinc-200 leading-relaxed font-medium">
+                  ouvir e repetir frases do dia a dia com Shadowing, no nível <strong id="res-plano-nivel" class="text-white">A1, do zero</strong>
+                </p>
+              </div>
+
+              <!-- Semana 2 -->
+              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-[#0e0e11] border border-[#242429]">
+                <span class="px-3 py-1 rounded-full bg-[#ff6b00]/15 border border-[#ff6b00]/50 text-[#ff8533] font-black text-xs uppercase tracking-wider shrink-0 mt-0.5">
+                  Semana 2
+                </span>
+                <p class="text-sm sm:text-base text-zinc-200 leading-relaxed font-medium">
+                  responder perguntas simples em voz alta, sem montar a frase em português
+                </p>
+              </div>
+
+              <!-- Semana 3 -->
+              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-[#0e0e11] border border-[#242429]">
+                <span class="px-3 py-1 rounded-full bg-[#ff6b00]/15 border border-[#ff6b00]/50 text-[#ff8533] font-black text-xs uppercase tracking-wider shrink-0 mt-0.5">
+                  Semana 3
+                </span>
+                <p class="text-sm sm:text-base text-zinc-200 leading-relaxed font-medium">
+                  treinar as situações do seu objetivo (<strong id="res-plano-objetivo" class="text-white">Crescer no trabalho</strong>)
+                </p>
+              </div>
+
+              <!-- Semana 4 -->
+              <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-[#0e0e11] border border-[#00d254]/40">
+                <span class="px-3 py-1 rounded-full bg-[#00d254]/15 border border-[#00d254]/50 text-[#00d254] font-black text-xs uppercase tracking-wider shrink-0 mt-0.5">
+                  Semana 4
+                </span>
+                <p class="text-sm sm:text-base text-zinc-100 leading-relaxed font-bold">
+                  sua primeira conversa completa em inglês
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ===== SEÇÃO R2 · BÔNUS E RESUMO (RECAPITULANDO) ===== -->
-      <section class="pt-4 pb-14 sm:pb-20 bg-[var(--bg-section-primary)] relative overflow-hidden" id="ofertas-resultado">
+      <!-- ===== SEÇÃO R2 · OFERTA "PARA COMEÇAR SEU PLANO HOJE" + BÔNUS + RECAPITULANDO ===== -->
+      <section class="pt-2 pb-14 sm:pb-20 bg-[var(--bg-section-primary)] relative overflow-hidden" id="ofertas-resultado">
         <div class="mx-auto w-full max-w-5xl px-4 sm:px-6">
 
+          <!-- CARD PRINCIPAL DA OFERTA: Para começar seu plano hoje -->
+          <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-[#ff6b00]/25 via-[#141417] to-[#ff6b00]/10 border-2 border-[#ff6b00] p-6 sm:p-10 lg:p-12 shadow-[0_20px_60px_rgba(255,107,0,0.2)]">
+            <div class="text-center mb-8">
+              <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ff6b00] text-[#080809] font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg">
+                <span class="material-symbols-outlined text-base font-bold">bolt</span>
+                <span>PLANO PERSONALIZADO LIBERADO</span>
+              </span>
+              <h2 class="mt-4 text-2xl sm:text-4xl font-black text-white tracking-tight">
+                Para começar seu plano hoje
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-10 items-center">
+              <!-- Coluna da Esquerda: Descrição + Imagem + Lista Principal -->
+              <div class="flex flex-col items-start text-left">
+                <h3 class="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight leading-tight">
+                  Acesso completo 12 meses + <span class="text-[#ff6b00]">6 meses de bônus</span>
+                </h3>
+                <p class="mt-2.5 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                  Destrave todas as 805 aulas práticas do A1 ao C2, todos os recursos ilimitados e receba 6 meses de bônus gratuitamente:
+                </p>
+
+                <img alt="Curso Do Zero à Conversação e os 6 bônus" class="my-6 w-full max-w-[460px] h-auto drop-shadow-2xl mx-auto block select-none" loading="lazy" src="assets/oferta-todos-produtos-v2.webp"/>
+
+                <ul class="space-y-3 w-full text-sm sm:text-base text-zinc-200">
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                      <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span><strong class="text-white">Curso Completo Do Zero à Conversação</strong> (805 aulas práticas do A1 ao C2)</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                      <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span><strong class="text-white">Certificado de curso livre</strong> em cada nível concluído</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                      <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span><strong class="text-white">Tutor Nativo sem limite</strong> para tirar dúvidas 24h por dia</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                      <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span><strong class="text-white">Todos os 6 bônus inclusos</strong></span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="mt-0.5 w-5 h-5 rounded-full bg-[#ff6b00]/20 border border-[#ff6b00]/50 text-[#ff6b00] flex items-center justify-center shrink-0">
+                      <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </span>
+                    <span><strong class="text-[#ff8533]">+ 6 meses de bônus</strong> (18 meses de acesso no total)</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Coluna da Direita: Taxa única de R$ 29,90 -->
+              <div class="rounded-2xl bg-[#0e0e11]/90 border border-[#2e2e36] p-6 sm:p-8 text-center flex flex-col items-center">
+                <img alt="Modo Nativo" class="h-14 sm:h-16 w-auto mx-auto block select-none" src="assets/logo-transparente.webp"/>
+                <p class="text-white font-black text-base sm:text-lg mt-2 tracking-tight">Para começar seu plano hoje</p>
+
+                <p class="text-zinc-400 text-xs sm:text-sm mt-5">
+                  Curso de <span class="line-through">R$ 297,00</span> por R$ 0,00 · apenas a taxa única de
+                </p>
+
+                <div class="my-2">
+                  <span class="preco-plano-destaque">R$ 29,90</span>
+                </div>
+
+                <p class="text-zinc-200 text-base sm:text-lg mt-1 font-medium">
+                  Taxa única de matrícula · Sem mensalidade
+                </p>
+
+                <a
+                  id="btn-comecar-plano-1"
+                  href="#"
+                  class="cta-checkout-plano w-full px-5 sm:px-8 py-4 min-h-[56px] mt-6 inline-flex items-center justify-center text-[15px] sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer"
+                >
+                  <span>Quero começar meu plano agora</span>
+                </a>
+
+                <div class="mt-6 flex flex-wrap justify-center gap-4 text-zinc-200 text-xs leading-tight">
+                  <div class="flex items-center gap-1.5 text-left">
+                    <span class="material-symbols-outlined text-xl text-[#00d254] shrink-0">verified</span>
+                    <span>Compra<br/><b>Segura</b></span>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-left">
+                    <span class="material-symbols-outlined text-xl text-[#00d254] shrink-0">workspace_premium</span>
+                    <span>Garantia de<br/><b>7 dias</b></span>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-left">
+                    <span class="material-symbols-outlined text-xl text-[#00d254] shrink-0">lock</span>
+                    <span>Privacidade<br/><b>Protegida</b></span>
+                  </div>
+                </div>
+
+                <p class="text-zinc-400 text-xs sm:text-sm text-center mt-4">
+                  Por que existe uma taxa? O valor do curso completo é por nossa conta. A taxa única de R$ 29,90 ajuda a manter a equipe acadêmica, a emissão dos certificados de curso livre e a plataforma disponível para novos alunos.
+                </p>
+              </div>
+            </div>
+          </div>
+
           <!-- GRADE COM OS 6 BÔNUS DETALHADOS -->
-          <div id="grade-bonus-resultado" class="mt-4 sm:mt-6">
+          <div id="grade-bonus-resultado" class="mt-12 sm:mt-14">
             <div class="text-center max-w-3xl mx-auto mb-8">
               <span class="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-[#ff8533] bg-[#ff6b00]/10 border border-[#ff6b00]/50">
-                INCLUSOS NA SUA BOLSA
+                INCLUSOS NO SEU PLANO
               </span>
               <h3 class="mt-3 text-2xl sm:text-3xl font-black text-white tracking-tight">
                 Os <span class="text-[#ff6b00]">6 bônus</span> que você recebe junto com o curso
@@ -505,7 +690,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <s class="line-through text-[#ff6b00]">R$ 47,00</s>
                     <span class="text-zinc-500">·</span>
-                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                    <span class="text-[#00d254]">Incluído no seu plano</span>
                   </div>
                 </div>
               </div>
@@ -548,7 +733,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <s class="line-through text-[#ff6b00]">R$ 97,00</s>
                     <span class="text-zinc-500">·</span>
-                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                    <span class="text-[#00d254]">Incluído no seu plano</span>
                   </div>
                 </div>
               </div>
@@ -591,7 +776,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <s class="line-through text-[#ff6b00]">R$ 47,00</s>
                     <span class="text-zinc-500">·</span>
-                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                    <span class="text-[#00d254]">Incluído no seu plano</span>
                   </div>
                 </div>
               </div>
@@ -634,7 +819,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <s class="line-through text-[#ff6b00]">R$ 47,00</s>
                     <span class="text-zinc-500">·</span>
-                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                    <span class="text-[#00d254]">Incluído no seu plano</span>
                   </div>
                 </div>
               </div>
@@ -677,7 +862,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <s class="line-through text-[#ff6b00]">R$ 37,00</s>
                     <span class="text-zinc-500">·</span>
-                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                    <span class="text-[#00d254]">Incluído no seu plano</span>
                   </div>
                 </div>
               </div>
@@ -720,7 +905,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                   <div class="mt-auto pt-4 border-t border-[#242429] w-full text-sm font-bold flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <s class="line-through text-[#ff6b00]">R$ 97,00</s>
                     <span class="text-zinc-500">·</span>
-                    <span class="text-[#00d254]">Incluído na sua bolsa</span>
+                    <span class="text-[#00d254]">Incluído no seu plano</span>
                   </div>
                 </div>
               </div>
@@ -796,27 +981,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 Tudo isso deveria custar <span class="line-through text-[#ff3b30]">R$669</span>
               </p>
 
-              <!-- Taxa única de R$ 29,90 -->
+              <!-- Para começar seu plano hoje · Taxa única de R$ 29,90 -->
               <div class="mt-6 pt-6 border-t border-[#242429] text-center flex flex-col items-center">
-                <p class="text-zinc-300 text-base sm:text-lg">
-                  Mas, com a sua bolsa aprovada, o curso e todos os bônus são por nossa conta:
+                <p class="text-white font-black text-xl sm:text-2xl">
+                  Para começar seu plano hoje
                 </p>
-                <p class="text-zinc-400 text-xs sm:text-sm mt-5">
+                <p class="text-zinc-300 text-sm sm:text-base mt-1.5">
+                  O curso completo e todos os bônus são por nossa conta:
+                </p>
+                <p class="text-zinc-400 text-xs sm:text-sm mt-4">
                   Curso de <span class="line-through">R$ 297,00</span> por R$ 0,00 · apenas a taxa única de
                 </p>
                 <div class="my-2">
-                  <span class="preco-bolsa-destaque">R$ 29,90</span>
+                  <span class="preco-plano-destaque">R$ 29,90</span>
                 </div>
                 <p class="text-zinc-200 text-base sm:text-lg mt-1 font-medium">
                   Taxa única de matrícula · Sem mensalidade
                 </p>
 
                 <a
-                  id="btn-garantir-bolsa-recap"
+                  id="btn-comecar-plano-2"
                   href="#"
-                  class="cta-checkout-bolsa w-full sm:w-auto px-8 sm:px-10 py-4 min-h-[56px] mt-6 inline-flex items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer"
+                  class="cta-checkout-plano w-full sm:w-auto px-8 sm:px-10 py-4 min-h-[56px] mt-6 inline-flex items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer"
                 >
-                  <span>Quero garantir minha bolsa</span>
+                  <span>Quero começar meu plano agora</span>
                 </a>
                 <p class="mt-2.5 text-xs sm:text-sm text-zinc-400 font-medium">
                   Acesso imediato. Garantia de 7 dias.
@@ -843,7 +1031,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 7 dias para testar. O risco é todo nosso.
               </h2>
               <p class="mt-3 text-zinc-300 text-[15px] sm:text-base leading-relaxed">
-                Entre, faça o nivelamento e as primeiras lições, grave sua voz. Se não sentir que esse é o caminho, peça o reembolso em até 7 dias e devolvemos <strong class="text-white">100%</strong>, sem perguntas.
+                Entre, siga o seu plano de estudos, faça as primeiras lições e grave sua voz. Se não sentir que esse é o caminho, peça o reembolso em até 7 dias e devolvemos <strong class="text-white">100%</strong>, sem perguntas.
               </p>
             </div>
           </div>
@@ -896,10 +1084,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div class="faq-item bg-[#141417] border border-[#2e2e36] rounded-2xl overflow-hidden">
               <button type="button" class="faq-btn w-full flex items-center gap-3 text-left px-5 sm:px-7 py-5 sm:py-6 cursor-pointer select-none">
                 <span class="faq-icon text-[#ff6b00] text-2xl font-black shrink-0 leading-none select-none">+</span>
-                <span class="text-white font-bold text-base sm:text-xl">Se a bolsa cobre o curso, por que existe uma taxa?</span>
+                <span class="text-white font-bold text-base sm:text-xl">Se o curso é por conta de vocês, por que existe uma taxa?</span>
               </button>
               <div class="faq-content hidden text-zinc-300 text-[15px] sm:text-base leading-relaxed px-5 sm:px-7 pb-6 pl-12 sm:pl-14">
-                <p>O valor do curso é coberto pela sua bolsa. A taxa única de R$ 29,90 ajuda a manter a equipe acadêmica, a emissão dos certificados de curso livre e o programa de bolsas aberto para mais pessoas. Não existem mensalidades.</p>
+                <p>O valor do curso é por nossa conta. A taxa única de R$ 29,90 ajuda a manter a equipe acadêmica, a emissão dos certificados de curso livre e a plataforma aberta para novos alunos. Não existem mensalidades.</p>
               </div>
             </div>
             <div class="faq-item bg-[#141417] border border-[#2e2e36] rounded-2xl overflow-hidden">
@@ -917,7 +1105,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <span class="text-white font-bold text-base sm:text-xl">Como recebo o acesso ao curso?</span>
               </button>
               <div class="faq-content hidden text-zinc-300 text-[15px] sm:text-base leading-relaxed px-5 sm:px-7 pb-6 pl-12 sm:pl-14">
-                <p>Assim que o pagamento for confirmado, você recebe no seu e-mail o acesso à plataforma, com o curso e todos os bônus liberados. Com a sua bolsa, você recebe 18 meses de acesso (12 meses + 6 meses de bônus).</p>
+                <p>Assim que o pagamento for confirmado, você recebe no seu e-mail o acesso à plataforma, com o curso e todos os bônus liberados. Você recebe 18 meses de acesso (12 meses + 6 meses de bônus).</p>
               </div>
             </div>
             <div class="faq-item bg-[#141417] border border-[#2e2e36] rounded-2xl overflow-hidden">
@@ -967,8 +1155,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </button>
       </div>
       <div class="mt-4 space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed overflow-y-auto pr-1">
-        <p><strong class="text-white">1. Coleta de Dados:</strong> Coletamos apenas seu nome, e-mail, WhatsApp e as respostas da prova de nível para registrar sua inscrição no programa de bolsas do Modo Nativo e personalizar sua recomendação de estudos.</p>
-        <p><strong class="text-white">2. Uso das Informações:</strong> Seus dados são utilizados exclusivamente pela MODO NATIVO EDUCAÇÃO DIGITAL para envio do resultado, suporte pedagógico e comunicações sobre o curso Do Zero à Conversação.</p>
+        <p><strong class="text-white">1. Coleta de Dados:</strong> Coletamos apenas seu nome, e-mail, WhatsApp e as respostas do quiz para montar seu plano de estudos personalizado na plataforma Modo Nativo.</p>
+        <p><strong class="text-white">2. Uso das Informações:</strong> Seus dados são utilizados exclusivamente pela MODO NATIVO EDUCAÇÃO DIGITAL para envio do seu plano personalizado, suporte pedagógico e comunicações sobre o curso Do Zero à Conversação.</p>
         <p><strong class="text-white">3. Compartilhamento:</strong> Não vendemos nem compartilhamos seus dados pessoais com terceiros para fins publicitários.</p>
         <p><strong class="text-white">4. Seus Direitos (LGPD):</strong> Você pode solicitar a atualização ou exclusão dos seus dados a qualquer momento entrando em contato com nosso suporte.</p>
       </div>
@@ -990,7 +1178,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </button>
       </div>
       <div class="mt-4 space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed overflow-y-auto pr-1">
-        <p><strong class="text-white">1. Matrícula:</strong> A aprovação para a bolsa concede acesso ao curso e aos bônus, sem mensalidade, mediante o pagamento da taxa única de R$ 29,90. Em caso de desistência em até 7 dias, o valor é devolvido integralmente.</p>
+        <p><strong class="text-white">1. Matrícula:</strong> A matrícula concede acesso ao plano de estudos, ao curso completo e aos bônus, sem mensalidade, mediante o pagamento da taxa única de R$ 29,90. Em caso de desistência em até 7 dias, o valor é devolvido integralmente.</p>
         <p><strong class="text-white">2. Uso Pessoal:</strong> A conta criada é pessoal e intransferível, destinada ao treino individual de conversação em inglês.</p>
         <p><strong class="text-white">3. Propriedade Intelectual:</strong> Todo o material didático, áudios e exercícios da plataforma pertencem à MODO NATIVO EDUCAÇÃO DIGITAL.</p>
       </div>
@@ -1005,10 +1193,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- ===================================================================== -->
-<!-- SCRIPT PRINCIPAL · QUIZ DE 10 ETAPAS + WEBHOOK + RESULTADO + VSL      -->
+<!-- SCRIPT PRINCIPAL · QUIZ DE 21 PERGUNTAS + CADASTRO + VÍDEO + PLANO    -->
 <!-- ===================================================================== -->
 <script>
   (function () {
+    var TOTAL_ETAPAS = 21;
+
     // 1. Identificador único de sessão
     var idSessao = "";
     try {
@@ -1027,7 +1217,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       idSessao = String(Date.now()) + "-" + Math.random().toString(16).slice(2);
     }
 
-    // 2. Persistência e leitura de UTMs e parâmetros de rastreamento (mesma lógica da /inscreva-se-ja)
+    // 2. Persistência e leitura de UTMs e parâmetros de rastreamento
     var urlParams = new URLSearchParams(window.location.search);
     var trackingKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "xcod", "sck", "src", "gclid", "fbclid"];
     try {
@@ -1082,108 +1272,263 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
     };
 
-    // 4. Definição das Etapas do Quiz (1 a 10)
-    var ETAPAS = {
+    // 4. Definição das 21 Perguntas do Quiz
+    var PERGUNTAS = {
       1: {
         num: 1,
-        chave: "etapa_1",
-        titulo: "Por que você quer falar inglês?",
+        tipo: "unica",
+        titulo: "Você é:",
+        opcoes: ["Homem", "Mulher"]
+      },
+      2: {
+        num: 2,
+        tipo: "unica",
+        titulo: "Qual a sua idade?",
+        opcoes: ["18 a 24", "25 a 34", "35 a 44", "45 a 54", "55 ou mais"]
+      },
+      3: {
+        num: 3,
+        tipo: "unica",
+        titulo: "Por que você quer aprender inglês?",
         opcoes: [
           "Crescer no trabalho",
           "Viajar sem depender de ninguém",
           "Morar ou estudar fora",
-          "Realização pessoal"
-        ]
-      },
-      2: {
-        num: 2,
-        chave: "etapa_2",
-        titulo: "O que mais te trava hoje no inglês?",
-        opcoes: [
-          "Entendo, mas travo na hora de falar",
-          "Estudo e esqueço tudo depois",
-          "Não tenho tempo para estudar",
-          "Já comecei cursos e parei no meio"
-        ]
-      },
-      3: {
-        num: 3,
-        chave: "etapa_3",
-        titulo: "Há quanto tempo você tenta aprender inglês?",
-        opcoes: [
-          "Menos de 1 ano",
-          "De 1 a 3 anos",
-          "Mais de 3 anos",
-          "Nunca comecei de verdade"
+          "Entender filmes e séries",
+          "Realizar um sonho antigo"
         ]
       },
       4: {
         num: 4,
-        chave: "etapa_4",
-        titulo: "Se em poucas semanas você conseguisse manter uma conversa simples, o que mudaria pra você?",
+        tipo: "unica",
+        titulo: "Como está seu inglês hoje?",
         opcoes: [
-          "Teria mais oportunidades no trabalho",
-          "Viajaria com muito mais confiança",
-          "Finalmente realizaria esse sonho",
-          "Tudo isso junto"
+          "Nunca estudei de verdade",
+          "Sei algumas palavras soltas",
+          "Entendo um pouco, mas não consigo falar",
+          "Leio bem, mas travo na hora de falar"
         ]
       },
-      // Etapa 5 é o formulário de cadastro
+      5: {
+        num: 5,
+        tipo: "unica",
+        titulo: "Quando alguém fala inglês com você, o que acontece?",
+        opcoes: [
+          "Dá um branco e eu fico paralisado(a)",
+          "Entendo algumas palavras, mas não consigo responder",
+          "Monto a frase em português na cabeça e, quando termino, a conversa já passou",
+          'Respondo "yes" e torço para não perguntarem mais nada'
+        ]
+      },
       6: {
         num: 6,
-        chave: "etapa_6",
-        titulo: 'Complete: "I ___ to the gym every day."',
-        opcoes: ["go", "goes", "going"],
-        correta: "go"
+        tipo: "unica",
+        titulo: "Quantas vezes você já tentou aprender inglês?",
+        opcoes: [
+          "Essa é a primeira vez",
+          "Uma vez",
+          "Duas ou três vezes",
+          "Já perdi a conta"
+        ]
       },
       7: {
         num: 7,
-        chave: "etapa_7",
-        titulo: 'Complete: "What ___ you do last weekend?"',
-        opcoes: ["do", "did", "does"],
-        correta: "did"
+        tipo: "multipla",
+        titulo: "O que você já tentou?",
+        opcoes: [
+          "Escola",
+          "Cursinho",
+          "Aplicativo",
+          "Vídeos no YouTube",
+          "Professor particular",
+          "Nunca tentei de verdade"
+        ]
       },
       8: {
         num: 8,
-        chave: "etapa_8",
-        titulo: 'Complete: "If I ___ more time, I would travel more."',
-        opcoes: ["have", "has", "had"],
-        correta: "had"
+        tipo: "unica",
+        titulo: "Por que não deu certo?",
+        opcoes: [
+          "Muita regra de gramática e pouca conversa",
+          "Eu estudava e esquecia tudo",
+          "Não consegui manter a rotina",
+          "Estudava, mas na hora de falar continuava travando"
+        ]
       },
       9: {
         num: 9,
-        chave: "etapa_9",
-        titulo: "Quanto tempo por dia você consegue dedicar?",
-        subtitulo: "A maioria dos aprovados começa com 15 minutos por dia.",
+        tipo: "multipla",
+        titulo: "O que você já perdeu por não falar inglês?",
+        opcoes: [
+          "Uma vaga ou promoção",
+          "Ganhar mais",
+          "Uma viagem",
+          "Conversar com estrangeiros",
+          "Ajudar meus filhos",
+          "Ainda vou perder se não resolver"
+        ]
+      },
+      10: {
+        num: 10,
+        tipo: "unica",
+        titulo: "Como você se sente quando precisa falar inglês e não consegue?",
+        opcoes: [
+          "Envergonhado(a)",
+          "Frustrado(a)",
+          "Com a sensação de que fiquei para trás",
+          "Achando que inglês não é para mim"
+        ]
+      },
+      11: {
+        num: 11,
+        tipo: "unica",
+        titulo: "Se continuar estudando do mesmo jeito, como você estará daqui a 1 ano?",
+        opcoes: [
+          "Do mesmo jeito, entendendo, mas travando",
+          "Recomeçando do zero de novo",
+          "Com medo de desistir de vez"
+        ]
+      },
+      12: {
+        num: 12,
+        tipo: "unica",
+        titulo: "Você sabia que criança aprende a falar ouvindo e repetindo, muito antes de saber qualquer regra?",
+        opcoes: [
+          "Faz total sentido",
+          "Nunca tinha pensado nisso"
+        ]
+      },
+      13: {
+        num: 13,
+        tipo: "unica",
+        titulo: "Você concorda que quem só estuda gramática trava porque nunca treinou a fala?",
+        opcoes: [
+          "Sim, é exatamente o que acontece comigo",
+          "Sim, faz muito sentido"
+        ]
+      },
+      14: {
+        num: 14,
+        tipo: "unica",
+        titulo: "Existe uma técnica que faz o mesmo com adultos: o Shadowing. Você ouve um nativo e repete junto, na mesma hora, até a frase sair sem pensar. Você já tinha ouvido falar dela?",
+        opcoes: [
+          "Não, quero entender como funciona",
+          "Já ouvi falar, mas nunca usei do jeito certo"
+        ]
+      },
+      15: {
+        num: 15,
+        tipo: "unica_com_resposta",
+        titulo: "Qual frase mais combina com você hoje?",
+        opcoes: [
+          "Acho que já passei da idade",
+          "Acho que não tenho facilidade para idiomas",
+          "Acho que não tenho tempo",
+          "Sei que só me falta o método certo"
+        ],
+        respostasFeedback: {
+          "Acho que já passei da idade": "Idade não é barreira. Adulto aprende a falar mais rápido quando treina a fala desde o primeiro dia, e é isso que o seu plano vai fazer.",
+          "Acho que não tenho facilidade para idiomas": "Ninguém nasce com facilidade para idiomas. Você aprendeu português ouvindo e repetindo, e é o mesmo caminho que o seu plano usa.",
+          "Acho que não tenho tempo": "Seu plano foi pensado para caber em 15 minutos por dia, no celular, no horário que você escolher.",
+          "Sei que só me falta o método certo": "Exatamente. E é isso que você vai receber no final deste quiz."
+        }
+      },
+      16: {
+        num: 16,
+        tipo: "unica",
+        titulo: "Quanto tempo por dia você consegue separar?",
+        subtitulo: "A maioria começa com 15 minutos por dia.",
         opcoes: [
           "10 minutos",
           "15 a 20 minutos",
           "30 minutos ou mais"
         ]
       },
-      10: {
-        num: 10,
-        chave: "etapa_10",
-        titulo: "Se você for aprovado para a bolsa, se compromete a seguir o plano por 30 dias?",
+      17: {
+        num: 17,
+        tipo: "unica",
+        titulo: "Qual o melhor horário para você?",
         opcoes: [
-          "Sim, quero começar agora",
-          "Sim, mas vou precisar de ajuda para manter o ritmo"
+          "De manhã",
+          "No almoço",
+          "À noite",
+          "Antes de dormir"
+        ]
+      },
+      18: {
+        num: 18,
+        tipo: "unica",
+        titulo: "Onde você vai estudar?",
+        opcoes: [
+          "No celular",
+          "No computador",
+          "Nos dois"
+        ]
+      },
+      19: {
+        num: 19,
+        tipo: "unica",
+        titulo: "Como seria sua vida se em 30 dias você tivesse sua primeira conversa em inglês?",
+        opcoes: [
+          "Teria mais confiança no trabalho",
+          "Viajaria tranquilo(a)",
+          "Realizaria um sonho antigo",
+          "Tudo isso junto"
+        ]
+      },
+      20: {
+        num: 20,
+        tipo: "unica",
+        titulo: "O quanto é importante para você começar agora?",
+        opcoes: [
+          "Muito, não quero perder mais tempo",
+          "Importante, quero começar esta semana"
+        ]
+      },
+      21: {
+        num: 21,
+        tipo: "unica",
+        titulo: "Você se compromete a seguir seu plano 15 minutos por dia durante 30 dias?",
+        opcoes: [
+          "Sim, quero começar hoje",
+          "Sim, mas vou precisar de lembretes"
         ]
       }
     };
 
-    var etapaAtual = 0; // 0 = Tela 1 (entrada), 1..10 = Etapas, 11 = Carregando, 12 = Resultado
+    // Estado de navegação:
+    // 0 = Tela de entrada
+    // 1..21 = Perguntas 1 a 21
+    // 22 = Cadastro (logo após a 21)
+    // 23 = Tela do Vídeo
+    // 24 = Página do Resultado
+    var etapaAtual = 0;
+    var exibindoFeedback15 = false;
     var emTransicao = false;
+
+    // Armazena respostas de 1 a 21 (7 e 9 são arrays)
     var respostas = {
-      etapa_1: "",
-      etapa_2: "",
-      etapa_3: "",
-      etapa_4: "",
-      etapa_6: "",
-      etapa_7: "",
-      etapa_8: "",
-      etapa_9: "",
-      etapa_10: ""
+      1: "",
+      2: "",
+      3: "",
+      4: "",
+      5: "",
+      6: "",
+      7: [],
+      8: "",
+      9: [],
+      10: "",
+      11: "",
+      12: "",
+      13: "",
+      14: "",
+      15: "",
+      16: "",
+      17: "",
+      18: "",
+      19: "",
+      20: "",
+      21: ""
     };
 
     var leadDados = {
@@ -1208,8 +1553,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       } catch (e) {}
     }
 
-    // Atualiza a barra superior conforme a tela/etapa
-    function atualizarHeaderProgresso(etapa) {
+    // Atualiza barra de progresso no topo
+    function atualizarHeaderProgresso(estado) {
       var btnVoltar = document.getElementById("btn-topo-voltar");
       var infoEtapa = document.getElementById("topo-etapa-info");
       var txtEtapa = document.getElementById("topo-etapa-texto");
@@ -1217,8 +1562,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var barra = document.getElementById("topo-barra-progresso");
       var barraContainer = document.getElementById("topo-barra-container");
 
-      if (etapa === 0) {
-        // Tela 1: sem barra de etapas, só a barra em 3%
+      if (estado === 0) {
+        // Tela de entrada: só a barra em 4%, sem texto
         if (btnVoltar) {
           btnVoltar.classList.add("hidden");
           btnVoltar.classList.remove("flex");
@@ -1228,9 +1573,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           infoEtapa.classList.remove("flex");
         }
         if (barraContainer) barraContainer.classList.remove("hidden");
-        if (barra) barra.style.width = "3%";
-      } else if (etapa >= 1 && etapa <= 10) {
-        var pct = etapa * 10;
+        if (barra) barra.style.width = "4%";
+      } else if (estado >= 1 && estado <= TOTAL_ETAPAS) {
+        var pct = Math.round((estado / TOTAL_ETAPAS) * 100);
         if (btnVoltar) {
           btnVoltar.classList.remove("hidden");
           btnVoltar.classList.add("flex");
@@ -1239,15 +1584,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           infoEtapa.classList.remove("hidden");
           infoEtapa.classList.add("flex");
         }
-        if (txtEtapa) txtEtapa.textContent = "Etapa " + etapa + " de 10";
+        if (txtEtapa) txtEtapa.textContent = "Etapa " + estado + " de " + TOTAL_ETAPAS;
         if (pctEtapa) pctEtapa.textContent = pct + "%";
         if (barraContainer) barraContainer.classList.remove("hidden");
         if (barra) barra.style.width = pct + "%";
-      } else if (etapa === 11) {
-        // Carregando
+      } else if (estado === 22) {
+        // Cadastro (após a pergunta 21, mantém botão voltar ativo para não perder respostas)
         if (btnVoltar) {
-          btnVoltar.classList.add("hidden");
-          btnVoltar.classList.remove("flex");
+          btnVoltar.classList.remove("hidden");
+          btnVoltar.classList.add("flex");
         }
         if (infoEtapa) {
           infoEtapa.classList.add("hidden");
@@ -1256,7 +1601,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if (barraContainer) barraContainer.classList.remove("hidden");
         if (barra) barra.style.width = "100%";
       } else {
-        // Resultado
+        // Vídeo ou Resultado
         if (btnVoltar) {
           btnVoltar.classList.add("hidden");
           btnVoltar.classList.remove("flex");
@@ -1269,8 +1614,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
     }
 
-    // Iniciar o quiz a partir da Tela 1
-    window.comecarProva = function () {
+    // Iniciar o quiz a partir da Tela de Entrada
+    window.comecarQuiz = function () {
       dispararDataLayer({
         event: "quiz_start",
         origem: "prova-bolsa"
@@ -1279,14 +1624,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var telaQuiz = document.getElementById("tela-quiz");
       telaQuiz.classList.remove("hidden");
       telaQuiz.classList.add("flex");
-      irParaEtapa(1);
+      irParaPergunta(1);
     };
 
-    // Botão Voltar do topo
+    // Botão Voltar (tanto no topo quanto dentro de cada pergunta, sem apagar respostas)
     window.voltarEtapa = function () {
       if (emTransicao) return;
-      if (etapaAtual > 1 && etapaAtual <= 10) {
-        irParaEtapa(etapaAtual - 1);
+      if (etapaAtual === 15 && exibindoFeedback15) {
+        exibindoFeedback15 = false;
+        renderizarPergunta(15);
+        window.scrollTo({ top: 0, behavior: "instant" });
+        return;
+      }
+      if (etapaAtual === 22) {
+        irParaPergunta(21);
+        return;
+      }
+      if (etapaAtual > 1 && etapaAtual <= TOTAL_ETAPAS) {
+        irParaPergunta(etapaAtual - 1);
       } else if (etapaAtual === 1) {
         etapaAtual = 0;
         var telaQuiz = document.getElementById("tela-quiz");
@@ -1298,8 +1653,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
     };
 
-    function irParaEtapa(num) {
+    function irParaPergunta(num) {
       etapaAtual = num;
+      exibindoFeedback15 = false;
       atualizarHeaderProgresso(num);
       window.scrollTo({ top: 0, behavior: "instant" });
 
@@ -1313,36 +1669,184 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       var palco = document.getElementById("quiz-palco");
       var cadastro = document.getElementById("quiz-cadastro");
-      var carregando = document.getElementById("quiz-carregando");
+      var videoTela = document.getElementById("quiz-video-tela");
 
-      if (carregando) carregando.classList.add("hidden");
+      if (cadastro) cadastro.classList.add("hidden");
+      if (videoTela) videoTela.classList.add("hidden");
+      if (palco) {
+        palco.classList.remove("hidden");
+        renderizarPergunta(num);
+      }
+    }
 
-      if (num === 5) {
-        if (palco) palco.classList.add("hidden");
-        if (cadastro) cadastro.classList.remove("hidden");
+    function irParaCadastro() {
+      etapaAtual = 22;
+      exibindoFeedback15 = false;
+      atualizarHeaderProgresso(22);
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      var palco = document.getElementById("quiz-palco");
+      var cadastro = document.getElementById("quiz-cadastro");
+      var videoTela = document.getElementById("quiz-video-tela");
+
+      if (palco) palco.classList.add("hidden");
+      if (videoTela) videoTela.classList.add("hidden");
+      if (cadastro) {
+        cadastro.classList.remove("hidden");
         setTimeout(function () {
           var nomeInput = document.getElementById("lead-nome");
           if (nomeInput && !nomeInput.value.trim()) {
             try { nomeInput.focus({ preventScroll: true }); } catch (e) {}
           }
         }, 80);
-        return;
-      }
-
-      if (cadastro) cadastro.classList.add("hidden");
-      if (palco) {
-        palco.classList.remove("hidden");
-        renderizarEtapaOpcoes(num);
       }
     }
 
-    function renderizarEtapaOpcoes(num) {
-      var cfg = ETAPAS[num];
+    function avancarAposPergunta(num) {
+      if (num < TOTAL_ETAPAS) {
+        irParaPergunta(num + 1);
+      } else {
+        irParaCadastro();
+      }
+    }
+
+    // Renderiza a tela intermediária de resposta da pergunta 15 (sem contar como etapa)
+    function renderizarFeedback15(opcaoEscolhida) {
+      exibindoFeedback15 = true;
+      var cfg = PERGUNTAS[15];
+      var textoFeedback = (cfg.respostasFeedback && cfg.respostasFeedback[opcaoEscolhida]) || "";
+      var palco = document.getElementById("quiz-palco");
+      if (!palco) return;
+
+      palco.innerHTML =
+        '<div class="rounded-3xl bg-[#141417] border border-[#2e2e36] p-6 sm:p-8 text-left shadow-[0_16px_50px_rgba(0,0,0,0.6)] pb-fade-in">' +
+          '<div class="w-12 h-12 rounded-2xl bg-[#ff6b00]/15 border border-[#ff6b00]/40 text-[#ff6b00] flex items-center justify-center mb-5">' +
+            '<span class="material-symbols-outlined text-2xl">lightbulb</span>' +
+          '</div>' +
+          '<p class="text-lg sm:text-xl font-bold text-white leading-relaxed">' +
+            escaparHtml(textoFeedback) +
+          '</p>' +
+          '<button type="button" id="btn-feedback15-continuar" class="w-full mt-7 px-6 py-4 min-h-[56px] inline-flex items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#ff6b00] hover:bg-[#ff8533] rounded-full shadow-lg shadow-orange-950/50 transition-all text-center tracking-tight cursor-pointer">' +
+            '<span>Continuar</span>' +
+          '</button>' +
+          '<button type="button" onclick="voltarEtapa()" class="mt-4 w-full py-2 text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer">' +
+            '<span class="material-symbols-outlined text-base">arrow_back</span>' +
+            '<span>Voltar</span>' +
+          '</button>' +
+        '</div>';
+
+      var btnCont = document.getElementById("btn-feedback15-continuar");
+      if (btnCont) {
+        btnCont.addEventListener("click", function () {
+          irParaPergunta(16);
+        });
+      }
+    }
+
+    function renderizarPergunta(num) {
+      var cfg = PERGUNTAS[num];
       if (!cfg) return;
       var palco = document.getElementById("quiz-palco");
-      var valorAtual = respostas[cfg.chave] || "";
+      if (!palco) return;
 
-      var opcoesHtml = cfg.opcoes.map(function (textoOpcao, idx) {
+      var botaoVoltarRodape =
+        '<div class="mt-5 text-center">' +
+          '<button type="button" onclick="voltarEtapa()" class="py-2 px-4 text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white inline-flex items-center justify-center gap-1.5 cursor-pointer">' +
+            '<span class="material-symbols-outlined text-base">arrow_back</span>' +
+            '<span>Voltar</span>' +
+          '</button>' +
+        '</div>';
+
+      if (cfg.tipo === "multipla") {
+        var selecionadas = Array.isArray(respostas[num]) ? respostas[num].slice() : [];
+
+        var opcoesMultiHtml = cfg.opcoes.map(function (textoOpcao, idx) {
+          var marcado = selecionadas.indexOf(textoOpcao) !== -1;
+          var borderClass = marcado
+            ? "border-[#ff6b00] bg-[#ff6b00]/15"
+            : "border-[#242429] bg-[#141417] hover:border-[#ff6b00]/60 hover:bg-[#1a1a1f]";
+          var checkBoxIcon = marcado
+            ? '<span class="check-ind w-6 h-6 rounded-lg bg-[#ff6b00] text-[#080809] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-base font-black">check</span></span>'
+            : '<span class="check-ind w-6 h-6 rounded-lg border-2 border-zinc-600 shrink-0"></span>';
+
+          return (
+            '<button type="button" data-idx="' + idx + '" class="quiz-multi-btn w-full p-4 sm:p-5 rounded-2xl border-2 ' + borderClass + ' flex items-center justify-between gap-3.5 text-left transition-all cursor-pointer">' +
+              '<div class="flex items-center gap-3.5 min-w-0">' +
+                '<span class="text-base sm:text-lg font-bold text-white leading-snug">' + escaparHtml(textoOpcao) + '</span>' +
+              '</div>' +
+              checkBoxIcon +
+            '</button>'
+          );
+        }).join("");
+
+        var subtituloMulti = cfg.subtitulo
+          ? '<p class="mt-2 text-sm sm:text-base text-zinc-300 leading-relaxed">' + escaparHtml(cfg.subtitulo) + '</p>'
+          : '<p class="mt-1.5 text-xs sm:text-sm text-zinc-400">Você pode marcar uma ou mais opções</p>';
+
+        palco.innerHTML =
+          '<div class="text-left pb-fade-in">' +
+            '<h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">' + escaparHtml(cfg.titulo) + '</h2>' +
+            subtituloMulti +
+            '<div class="mt-6 space-y-3">' + opcoesMultiHtml + '</div>' +
+            '<button type="button" id="btn-multi-continuar" ' + (selecionadas.length === 0 ? "disabled" : "") + ' class="btn-continuar-multi w-full mt-6 px-6 py-4 min-h-[56px] inline-flex items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#ff6b00] hover:bg-[#ff8533] rounded-full shadow-lg shadow-orange-950/50 transition-all text-center tracking-tight cursor-pointer">' +
+              '<span>Continuar</span>' +
+            '</button>' +
+            botaoVoltarRodape +
+          '</div>';
+
+        var botoesMulti = palco.querySelectorAll(".quiz-multi-btn");
+        var btnContinuar = document.getElementById("btn-multi-continuar");
+
+        function atualizarVisualMulti() {
+          botoesMulti.forEach(function (b) {
+            var i = parseInt(b.getAttribute("data-idx"), 10);
+            var opTxt = cfg.opcoes[i];
+            var ativo = selecionadas.indexOf(opTxt) !== -1;
+            b.className = "quiz-multi-btn w-full p-4 sm:p-5 rounded-2xl border-2 " +
+              (ativo
+                ? "border-[#ff6b00] bg-[#ff6b00]/15"
+                : "border-[#242429] bg-[#141417] hover:border-[#ff6b00]/60 hover:bg-[#1a1a1f]") +
+              " flex items-center justify-between gap-3.5 text-left transition-all cursor-pointer";
+            var ind = b.querySelector(".check-ind");
+            if (ind) {
+              ind.outerHTML = ativo
+                ? '<span class="check-ind w-6 h-6 rounded-lg bg-[#ff6b00] text-[#080809] flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-base font-black">check</span></span>'
+                : '<span class="check-ind w-6 h-6 rounded-lg border-2 border-zinc-600 shrink-0"></span>';
+            }
+          });
+          respostas[num] = selecionadas.slice();
+          if (btnContinuar) {
+            btnContinuar.disabled = selecionadas.length === 0;
+          }
+        }
+
+        botoesMulti.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var idx = parseInt(this.getAttribute("data-idx"), 10);
+            var escolhida = cfg.opcoes[idx];
+            var pos = selecionadas.indexOf(escolhida);
+            if (pos === -1) {
+              selecionadas.push(escolhida);
+            } else {
+              selecionadas.splice(pos, 1);
+            }
+            atualizarVisualMulti();
+          });
+        });
+
+        if (btnContinuar) {
+          btnContinuar.addEventListener("click", function () {
+            if (selecionadas.length === 0) return;
+            respostas[num] = selecionadas.slice();
+            avancarAposPergunta(num);
+          });
+        }
+        return;
+      }
+
+      // Escolha única (ou unica_com_resposta na 15)
+      var valorAtual = respostas[num] || "";
+      var opcoesUnicaHtml = cfg.opcoes.map(function (textoOpcao, idx) {
         var selecionado = valorAtual === textoOpcao;
         var borderClass = selecionado
           ? "border-[#ff6b00] bg-[#ff6b00]/15"
@@ -1369,7 +1873,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '<div class="text-left pb-fade-in">' +
           '<h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-snug">' + escaparHtml(cfg.titulo) + '</h2>' +
           subtituloHtml +
-          '<div class="mt-6 space-y-3">' + opcoesHtml + '</div>' +
+          '<div class="mt-6 space-y-3">' + opcoesUnicaHtml + '</div>' +
+          botaoVoltarRodape +
         '</div>';
 
       var botoes = palco.querySelectorAll(".quiz-card-btn");
@@ -1379,7 +1884,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           emTransicao = true;
           var idx = parseInt(this.getAttribute("data-idx"), 10);
           var escolhida = cfg.opcoes[idx];
-          respostas[cfg.chave] = escolhida;
+          respostas[num] = escolhida;
 
           botoes.forEach(function (b) {
             b.className = "quiz-card-btn w-full p-4 sm:p-5 rounded-2xl border-2 border-[#242429] bg-[#141417] flex items-center justify-between gap-3.5 text-left transition-all cursor-pointer opacity-60";
@@ -1392,17 +1897,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           setTimeout(function () {
             emTransicao = false;
-            if (num < 10) {
-              irParaEtapa(num + 1);
+            if (cfg.tipo === "unica_com_resposta") {
+              renderizarFeedback15(escolhida);
             } else {
-              iniciarCarregamentoResultado();
+              avancarAposPergunta(num);
             }
-          }, 260);
+          }, 240);
         });
       });
     }
 
-    // 5. Máscara e Validação do Formulário na Etapa 5
+    // 5. Máscara e Validação do Cadastro (após a pergunta 21)
     var telInput = document.getElementById("lead-telefone");
     var nomeInput = document.getElementById("lead-nome");
     var emailInput = document.getElementById("lead-email");
@@ -1557,14 +2062,52 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           src: getTrackingParam("src"),
           gclid: getTrackingParam("gclid"),
           fbclid: getTrackingParam("fbclid"),
-          etapa_1: respostas.etapa_1,
-          etapa_2: respostas.etapa_2,
-          etapa_3: respostas.etapa_3,
-          etapa_4: respostas.etapa_4,
-          objetivo: respostas.etapa_1,
-          trava: respostas.etapa_2,
-          tempo_tentando: respostas.etapa_3,
-          mudanca: respostas.etapa_4
+          genero: respostas[1],
+          faixa_idade: respostas[2],
+          pergunta_1: respostas[1],
+          pergunta_2: respostas[2],
+          pergunta_3: respostas[3],
+          pergunta_4: respostas[4],
+          pergunta_5: respostas[5],
+          pergunta_6: respostas[6],
+          pergunta_7: Array.isArray(respostas[7]) ? respostas[7] : [],
+          pergunta_8: respostas[8],
+          pergunta_9: Array.isArray(respostas[9]) ? respostas[9] : [],
+          pergunta_10: respostas[10],
+          pergunta_11: respostas[11],
+          pergunta_12: respostas[12],
+          pergunta_13: respostas[13],
+          pergunta_14: respostas[14],
+          pergunta_15: respostas[15],
+          pergunta_16: respostas[16],
+          pergunta_17: respostas[17],
+          pergunta_18: respostas[18],
+          pergunta_19: respostas[19],
+          pergunta_20: respostas[20],
+          pergunta_21: respostas[21],
+          respostas: {
+            1: respostas[1],
+            2: respostas[2],
+            3: respostas[3],
+            4: respostas[4],
+            5: respostas[5],
+            6: respostas[6],
+            7: Array.isArray(respostas[7]) ? respostas[7] : [],
+            8: respostas[8],
+            9: Array.isArray(respostas[9]) ? respostas[9] : [],
+            10: respostas[10],
+            11: respostas[11],
+            12: respostas[12],
+            13: respostas[13],
+            14: respostas[14],
+            15: respostas[15],
+            16: respostas[16],
+            17: respostas[17],
+            18: respostas[18],
+            19: respostas[19],
+            20: respostas[20],
+            21: respostas[21]
+          }
         };
 
         try {
@@ -1579,43 +2122,289 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         enviarLeadWebhook(payload);
         dispararDataLayer(Object.assign({ event: "lead" }, payload));
 
-        irParaEtapa(6);
+        abrirTelaVideo();
       });
     }
 
-    // 6. Carregando (2 segundos) -> Resultado
-    function iniciarCarregamentoResultado() {
-      etapaAtual = 11;
-      atualizarHeaderProgresso(11);
+    // 6. Tela do Vídeo (antes do Resultado)
+    var vslVideo = document.getElementById("vsl-video");
+    var vslOverlay = document.getElementById("vsl-play-overlay");
+    var unmuteBadge = document.getElementById("vsl-unmute-badge");
+    var btnVerPlano = document.getElementById("btn-ver-plano");
+    var botaoPlanoExibido = false;
+    var videoStartDisparado = false;
+    var videoEndDisparado = false;
+    var videoCarregou = false;
+    var timerFallbackVideo = null;
+
+    if (vslVideo && typeof VIDEO_VSL_SRC === "string") {
+      vslVideo.src = VIDEO_VSL_SRC;
+    }
+
+    function exibirBotaoVerPlano() {
+      if (botaoPlanoExibido) return;
+      botaoPlanoExibido = true;
+      if (timerFallbackVideo) {
+        clearTimeout(timerFallbackVideo);
+        timerFallbackVideo = null;
+      }
+      if (btnVerPlano) {
+        btnVerPlano.classList.remove("hidden");
+        btnVerPlano.classList.add("inline-flex");
+      }
+    }
+
+    function iniciarFallbackSeNaoCarregar() {
+      if (timerFallbackVideo || botaoPlanoExibido) return;
+      var ms = (typeof TEMPO_LIBERAR_BOTAO_SEGUNDOS === "number" ? TEMPO_LIBERAR_BOTAO_SEGUNDOS : 20) * 1000;
+      timerFallbackVideo = setTimeout(function () {
+        if (!videoCarregou || !vslVideo || vslVideo.readyState < 2 || vslVideo.error) {
+          exibirBotaoVerPlano();
+        }
+      }, ms);
+    }
+
+    function abrirTelaVideo() {
+      etapaAtual = 23;
+      atualizarHeaderProgresso(23);
+
       var palco = document.getElementById("quiz-palco");
       var cadastro = document.getElementById("quiz-cadastro");
-      var carregando = document.getElementById("quiz-carregando");
+      var videoTela = document.getElementById("quiz-video-tela");
 
       if (palco) palco.classList.add("hidden");
       if (cadastro) cadastro.classList.add("hidden");
-      if (carregando) carregando.classList.remove("hidden");
+      if (videoTela) videoTela.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "instant" });
 
-      setTimeout(function () {
-        exibirResultado();
-      }, 2000);
+      iniciarFallbackSeNaoCarregar();
+      iniciarAutoplayVsl();
     }
 
-    function calcularAcertosENivel() {
-      var acertos = 0;
-      if (respostas.etapa_6 === ETAPAS[6].correta) acertos++;
-      if (respostas.etapa_7 === ETAPAS[7].correta) acertos++;
-      if (respostas.etapa_8 === ETAPAS[8].correta) acertos++;
-
-      var nivel = "A1";
-      if (acertos === 3) nivel = "B1";
-      else if (acertos === 2) nivel = "A2";
-      else nivel = "A1";
-
-      return { acertos: acertos, nivel: nivel };
+    function registrarVideoStart() {
+      if (!videoStartDisparado) {
+        videoStartDisparado = true;
+        dispararDataLayer({
+          event: "video_start",
+          origem: "prova-bolsa"
+        });
+      }
     }
 
-    // 7. Montagem do link de Checkout da Hotmart (mesma lógica da /inscreva-se-ja)
+    function iniciarAutoplayVsl() {
+      if (!vslVideo) return;
+      if (vslOverlay) vslOverlay.classList.add("hidden");
+      if (unmuteBadge) unmuteBadge.classList.add("hidden");
+
+      vslVideo.muted = false;
+      try {
+        var p = vslVideo.play();
+        if (p !== undefined) {
+          p.then(function () {
+            registrarVideoStart();
+          }).catch(function () {
+            ativarPlanoBMudo();
+          });
+        }
+      } catch (err) {
+        ativarPlanoBMudo();
+      }
+    }
+
+    function ativarPlanoBMudo() {
+      if (!vslVideo) return;
+      vslVideo.muted = true;
+      try {
+        var p = vslVideo.play();
+        if (p !== undefined) {
+          p.then(function () {
+            registrarVideoStart();
+          }).catch(function () {
+            if (vslOverlay) vslOverlay.classList.remove("hidden");
+          });
+        }
+      } catch (e) {}
+
+      if (unmuteBadge) unmuteBadge.classList.remove("hidden");
+      if (vslOverlay) vslOverlay.classList.add("hidden");
+    }
+
+    function ativarSomEReiniciar() {
+      if (unmuteBadge) unmuteBadge.classList.add("hidden");
+      if (vslOverlay) vslOverlay.classList.add("hidden");
+      if (!vslVideo) return;
+
+      vslVideo.muted = false;
+      try {
+        vslVideo.currentTime = 0;
+      } catch (e) {}
+      try {
+        var p = vslVideo.play();
+        if (p !== undefined) {
+          p.then(function () {
+            registrarVideoStart();
+          }).catch(function () {});
+        }
+      } catch (e) {}
+    }
+
+    if (unmuteBadge) {
+      unmuteBadge.addEventListener("click", function (e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        ativarSomEReiniciar();
+      });
+    }
+
+    if (vslOverlay && vslVideo) {
+      vslOverlay.addEventListener("click", function () {
+        vslOverlay.classList.add("hidden");
+        if (unmuteBadge) unmuteBadge.classList.add("hidden");
+        try {
+          var p = vslVideo.play();
+          if (p !== undefined) {
+            p.then(function () {
+              registrarVideoStart();
+            }).catch(function () {});
+          }
+        } catch (e) {}
+      });
+    }
+
+    if (vslVideo) {
+      vslVideo.addEventListener("loadeddata", function () {
+        videoCarregou = true;
+      });
+
+      vslVideo.addEventListener("click", function () {
+        if (unmuteBadge && !unmuteBadge.classList.contains("hidden")) {
+          ativarSomEReiniciar();
+          return;
+        }
+        if (!vslVideo.paused) {
+          try { vslVideo.pause(); } catch (e) {}
+          if (vslOverlay) vslOverlay.classList.remove("hidden");
+        } else {
+          if (vslOverlay) vslOverlay.classList.add("hidden");
+          try {
+            var p = vslVideo.play();
+            if (p !== undefined) {
+              p.then(function () {
+                registrarVideoStart();
+              }).catch(function () {});
+            }
+          } catch (e) {}
+        }
+      });
+
+      vslVideo.addEventListener("play", function () {
+        videoCarregou = true;
+        if (vslOverlay) vslOverlay.classList.add("hidden");
+        registrarVideoStart();
+      });
+
+      vslVideo.addEventListener("pause", function () {
+        var videoTela = document.getElementById("quiz-video-tela");
+        if (videoTela && !videoTela.classList.contains("hidden")) {
+          if (unmuteBadge && !unmuteBadge.classList.contains("hidden")) {
+            return;
+          }
+          if (vslOverlay) vslOverlay.classList.remove("hidden");
+        }
+      });
+
+      vslVideo.addEventListener("ended", function () {
+        if (unmuteBadge) unmuteBadge.classList.add("hidden");
+        if (vslOverlay) vslOverlay.classList.remove("hidden");
+        if (!videoEndDisparado) {
+          videoEndDisparado = true;
+          dispararDataLayer({
+            event: "video_end",
+            origem: "prova-bolsa"
+          });
+        }
+        exibirBotaoVerPlano();
+      });
+
+      vslVideo.addEventListener("error", function () {
+        videoCarregou = false;
+        iniciarFallbackSeNaoCarregar();
+        if (vslOverlay) vslOverlay.classList.remove("hidden");
+        if (unmuteBadge) unmuteBadge.classList.add("hidden");
+      });
+    }
+
+    // 7. Página do Resultado e Montagem do Plano Personalizado
+    function calcularPontoPartida(resp4) {
+      if (resp4 === "Entendo um pouco, mas não consigo falar") return "A2";
+      if (resp4 === "Leio bem, mas travo na hora de falar") return "B1";
+      return "A1, do zero";
+    }
+
+    function minusculaPrimeiraLetra(str) {
+      var s = String(str || "").trim();
+      if (!s) return "muita regra de gramática e pouca conversa";
+      return s.charAt(0).toLowerCase() + s.slice(1);
+    }
+
+    window.abrirPaginaResultado = function () {
+      if (vslVideo) {
+        try { vslVideo.pause(); } catch (e) {}
+      }
+      etapaAtual = 24;
+      atualizarHeaderProgresso(24);
+
+      var telaQuiz = document.getElementById("tela-quiz");
+      telaQuiz.classList.add("hidden");
+      telaQuiz.classList.remove("flex");
+
+      var primeiroNome = (leadDados.nome || "Aluno").trim().split(/\s+/)[0] || "Aluno";
+      primeiroNome = primeiroNome.charAt(0).toUpperCase() + primeiroNome.slice(1);
+
+      var nivel = calcularPontoPartida(respostas[4]);
+      var objetivo = respostas[3] || "Crescer no trabalho";
+      var trava = respostas[5] || "Entendo algumas palavras, mas não consigo responder";
+      var r16 = respostas[16] || "15 a 20 minutos";
+      var r17 = respostas[17] || "À noite";
+      var r18 = respostas[18] || "No celular";
+      var rotina = r16 + " por dia, " + r17 + ", " + r18;
+      var motivo8 = minusculaPrimeiraLetra(respostas[8]);
+      var diagnostico =
+        "Você não trava por falta de capacidade. Você trava porque " +
+        motivo8 +
+        ". Se continuar estudando do mesmo jeito, vai continuar entendendo e travando na hora de falar.";
+
+      var elNome = document.getElementById("res-primeiro-nome");
+      var elPontoPartida = document.getElementById("res-ponto-partida");
+      var elObjetivo = document.getElementById("res-objetivo");
+      var elTravaHoje = document.getElementById("res-trava-hoje");
+      var elRotina = document.getElementById("res-rotina");
+      var elDiagnostico = document.getElementById("res-diagnostico");
+      var elPlanoNivel = document.getElementById("res-plano-nivel");
+      var elPlanoObjetivo = document.getElementById("res-plano-objetivo");
+
+      if (elNome) elNome.textContent = primeiroNome;
+      if (elPontoPartida) elPontoPartida.textContent = nivel;
+      if (elObjetivo) elObjetivo.textContent = objetivo;
+      if (elTravaHoje) elTravaHoje.textContent = trava;
+      if (elRotina) elRotina.textContent = rotina;
+      if (elDiagnostico) elDiagnostico.textContent = diagnostico;
+      if (elPlanoNivel) elPlanoNivel.textContent = nivel;
+      if (elPlanoObjetivo) elPlanoObjetivo.textContent = objetivo;
+
+      atualizarBotoesCheckout();
+
+      document.getElementById("tela-resultado").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      dispararDataLayer({
+        event: "view_result",
+        origem: "prova-bolsa",
+        nivel: nivel,
+        objetivo: objetivo
+      });
+    };
+
+    // 8. Montagem do link de Checkout da Hotmart
     function montarUrlCheckout() {
       try {
         var atual = new URLSearchParams(window.location.search);
@@ -1655,13 +2444,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     function atualizarBotoesCheckout() {
       var urlFinal = montarUrlCheckout();
-      document.querySelectorAll(".cta-checkout-bolsa").forEach(function (el) {
+      document.querySelectorAll(".cta-checkout-plano").forEach(function (el) {
         el.setAttribute("href", urlFinal);
       });
     }
 
     var checkoutDisparado = false;
-    document.querySelectorAll(".cta-checkout-bolsa").forEach(function (el) {
+    document.querySelectorAll(".cta-checkout-plano").forEach(function (el) {
       el.addEventListener("click", function () {
         atualizarBotoesCheckout();
         if (!checkoutDisparado) {
@@ -1675,206 +2464,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
       });
     });
-
-    // 8. Exibição do Resultado e Controle do Vídeo + Delay de 20s do Botão
-    var vslVideo = document.getElementById("vsl-video");
-    var vslOverlay = document.getElementById("vsl-play-overlay");
-    var unmuteBadge = document.getElementById("vsl-unmute-badge");
-    var blocoCtaPosVideo = document.getElementById("bloco-cta-pos-video");
-    var botaoLiberado = false;
-    var timerLiberacaoBotao = null;
-
-    if (vslVideo && typeof VIDEO_VSL_SRC === "string") {
-      vslVideo.src = VIDEO_VSL_SRC;
-    }
-
-    function liberarBotaoPosVideo() {
-      if (botaoLiberado) return;
-      botaoLiberado = true;
-      if (timerLiberacaoBotao) {
-        clearTimeout(timerLiberacaoBotao);
-        timerLiberacaoBotao = null;
-      }
-      if (blocoCtaPosVideo) {
-        blocoCtaPosVideo.classList.remove("hidden");
-      }
-    }
-
-    function agendarLiberacaoBotaoAoTocar() {
-      if (botaoLiberado || timerLiberacaoBotao) return;
-      var ms = (typeof TEMPO_LIBERAR_BOTAO_SEGUNDOS === "number" ? TEMPO_LIBERAR_BOTAO_SEGUNDOS : 20) * 1000;
-      timerLiberacaoBotao = setTimeout(function () {
-        liberarBotaoPosVideo();
-      }, ms);
-    }
-
-    function exibirResultado() {
-      etapaAtual = 12;
-      atualizarHeaderProgresso(12);
-
-      var telaQuiz = document.getElementById("tela-quiz");
-      telaQuiz.classList.add("hidden");
-      telaQuiz.classList.remove("flex");
-
-      var res = calcularAcertosENivel();
-      var primeiroNome = (leadDados.nome || "Aluno").trim().split(/\s+/)[0] || "Aluno";
-      primeiroNome = primeiroNome.charAt(0).toUpperCase() + primeiroNome.slice(1);
-
-      var elNome = document.getElementById("res-primeiro-nome");
-      var elNivelTitulo = document.getElementById("res-nivel-titulo");
-      var elCardAcertos = document.getElementById("res-card-acertos");
-      var elCardNivel = document.getElementById("res-card-nivel");
-      var elTrava = document.getElementById("res-ponto-trava");
-
-      if (elNome) elNome.textContent = primeiroNome;
-      if (elNivelTitulo) elNivelTitulo.textContent = res.nivel;
-      if (elCardAcertos) elCardAcertos.textContent = "Acertos: " + res.acertos + " de 3";
-      if (elCardNivel) elCardNivel.textContent = "Nível: " + res.nivel;
-      if (elTrava) elTrava.textContent = respostas.etapa_2 || "Entendo, mas travo na hora de falar";
-
-      atualizarBotoesCheckout();
-
-      document.getElementById("tela-resultado").classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "instant" });
-
-      iniciarAutoplayVsl();
-    }
-
-    function iniciarAutoplayVsl() {
-      if (!vslVideo) return;
-      if (vslOverlay) vslOverlay.classList.add("hidden");
-      if (unmuteBadge) unmuteBadge.classList.add("hidden");
-
-      vslVideo.muted = false;
-      try {
-        var p = vslVideo.play();
-        if (p !== undefined) {
-          p.then(function () {
-            agendarLiberacaoBotaoAoTocar();
-          }).catch(function () {
-            ativarPlanoBMudo();
-          });
-        }
-      } catch (err) {
-        ativarPlanoBMudo();
-      }
-    }
-
-    function ativarPlanoBMudo() {
-      if (!vslVideo) return;
-      vslVideo.muted = true;
-      try {
-        var p = vslVideo.play();
-        if (p !== undefined) {
-          p.then(function () {
-            agendarLiberacaoBotaoAoTocar();
-          }).catch(function () {
-            if (vslOverlay) vslOverlay.classList.remove("hidden");
-          });
-        }
-      } catch (e) {}
-
-      if (unmuteBadge) unmuteBadge.classList.remove("hidden");
-      if (vslOverlay) vslOverlay.classList.add("hidden");
-    }
-
-    function ativarSomEReiniciar() {
-      if (unmuteBadge) unmuteBadge.classList.add("hidden");
-      if (vslOverlay) vslOverlay.classList.add("hidden");
-      if (!vslVideo) return;
-
-      vslVideo.muted = false;
-      try {
-        vslVideo.currentTime = 0;
-      } catch (e) {}
-      try {
-        var p = vslVideo.play();
-        if (p !== undefined) {
-          p.then(function () {
-            agendarLiberacaoBotaoAoTocar();
-          }).catch(function () {});
-        }
-      } catch (e) {}
-    }
-
-    if (unmuteBadge) {
-      unmuteBadge.addEventListener("click", function (e) {
-        if (e && e.stopPropagation) e.stopPropagation();
-        ativarSomEReiniciar();
-      });
-    }
-
-    if (vslOverlay && vslVideo) {
-      vslOverlay.addEventListener("click", function () {
-        vslOverlay.classList.add("hidden");
-        if (unmuteBadge) unmuteBadge.classList.add("hidden");
-        try {
-          var p = vslVideo.play();
-          if (p !== undefined) {
-            p.then(function () {
-              agendarLiberacaoBotaoAoTocar();
-            }).catch(function () {});
-          }
-        } catch (e) {}
-      });
-    }
-
-    if (vslVideo) {
-      vslVideo.addEventListener("click", function () {
-        if (unmuteBadge && !unmuteBadge.classList.contains("hidden")) {
-          ativarSomEReiniciar();
-          return;
-        }
-        if (!vslVideo.paused) {
-          try { vslVideo.pause(); } catch (e) {}
-          if (vslOverlay) vslOverlay.classList.remove("hidden");
-        } else {
-          if (vslOverlay) vslOverlay.classList.add("hidden");
-          try {
-            var p = vslVideo.play();
-            if (p !== undefined) {
-              p.then(function () {
-                agendarLiberacaoBotaoAoTocar();
-              }).catch(function () {});
-            }
-          } catch (e) {}
-        }
-      });
-
-      vslVideo.addEventListener("play", function () {
-        if (vslOverlay) vslOverlay.classList.add("hidden");
-        agendarLiberacaoBotaoAoTocar();
-      });
-
-      vslVideo.addEventListener("pause", function () {
-        var telaRes = document.getElementById("tela-resultado");
-        if (telaRes && !telaRes.classList.contains("hidden")) {
-          if (unmuteBadge && !unmuteBadge.classList.contains("hidden")) {
-            return;
-          }
-          if (vslOverlay) vslOverlay.classList.remove("hidden");
-        }
-      });
-
-      vslVideo.addEventListener("ended", function () {
-        if (unmuteBadge) unmuteBadge.classList.add("hidden");
-        if (vslOverlay) vslOverlay.classList.remove("hidden");
-        liberarBotaoPosVideo();
-      });
-
-      vslVideo.addEventListener("timeupdate", function () {
-        var limite = typeof TEMPO_LIBERAR_BOTAO_SEGUNDOS === "number" ? TEMPO_LIBERAR_BOTAO_SEGUNDOS : 20;
-        if (vslVideo.currentTime >= limite) {
-          liberarBotaoPosVideo();
-        }
-      });
-
-      vslVideo.addEventListener("error", function () {
-        liberarBotaoPosVideo();
-        if (vslOverlay) vslOverlay.classList.remove("hidden");
-        if (unmuteBadge) unmuteBadge.classList.add("hidden");
-      });
-    }
   })();
 </script>
 
