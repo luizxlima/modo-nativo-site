@@ -8,6 +8,9 @@
 -->
 <html class="scroll-smooth dark" lang="pt-BR"><head>
 <script>
+  // Define se exibe o vídeo VSL (true) ou a tela rápida de carregamento de 4s (false)
+  const MOSTRAR_VIDEO = false;
+
   // Caminho do vídeo exibido antes das telas de confirmação e resultado
   const VIDEO_VSL_SRC = "/assets/video/shadowing.mp4";
 
@@ -368,38 +371,61 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </form>
       </div>
 
-      <!-- 4) TELA DO VÍDEO -->
-      <div id="quiz-video-tela" class="hidden w-full max-w-lg mx-auto rounded-3xl bg-[#141417] border border-[#2e2e36] p-5 sm:p-8 text-center shadow-2xl pb-fade-in">
-        <!-- Linha com ícone girando e texto "Analisando suas respostas…" -->
-        <div class="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0e0e11] border border-[#2e2e36] text-xs sm:text-sm font-bold text-[#ff8533]">
-          <span class="w-4 h-4 rounded-full border-2 border-[#2e2e36] border-t-[#ff6b00] animate-spin shrink-0"></span>
-          <span>Analisando suas respostas…</span>
+      <!-- 4) TELA DO VÍDEO / CARREGAMENTO DO PLANO -->
+      <div id="quiz-video-tela" class="hidden w-full max-w-lg mx-auto rounded-3xl bg-[#141417] border border-[#2e2e36] p-6 sm:p-8 text-center shadow-2xl pb-fade-in">
+        <!-- Modo Carregamento (MOSTRAR_VIDEO = false) -->
+        <div id="bloco-carregamento-plano" class="py-4">
+          <div class="w-14 h-14 mx-auto rounded-full border-4 border-[#2e2e36] border-t-[#ff6b00] animate-spin"></div>
+
+          <h2 class="mt-6 text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+            Analisando suas respostas para montar seu plano de estudos…
+          </h2>
+
+          <div class="mt-7 w-full bg-[#1a1a1f] border border-[#2e2e36] rounded-full h-3.5 overflow-hidden p-0.5">
+            <div id="loading-plan-bar" class="h-full bg-[#ff6b00] rounded-full transition-all duration-100 ease-linear" style="width: 0%;"></div>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between gap-2 text-xs sm:text-sm">
+            <p id="loading-plan-status" class="font-bold text-zinc-200 text-left">
+              Analisando seu nível…
+            </p>
+            <span id="loading-plan-pct" class="font-black text-[#ff8533] shrink-0">0%</span>
+          </div>
         </div>
 
-        <h2 class="mt-4 text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
-          Enquanto analisamos suas respostas para montar seu plano de estudos, assista a este vídeo
-        </h2>
+        <!-- Modo Vídeo (MOSTRAR_VIDEO = true) -->
+        <div id="bloco-player-video" class="hidden">
+          <!-- Linha com ícone girando e texto "Analisando suas respostas…" -->
+          <div class="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-full bg-[#0e0e11] border border-[#2e2e36] text-xs sm:text-sm font-bold text-[#ff8533]">
+            <span class="w-4 h-4 rounded-full border-2 border-[#2e2e36] border-t-[#ff6b00] animate-spin shrink-0"></span>
+            <span>Analisando suas respostas…</span>
+          </div>
 
-        <div class="vsl-video-container relative mt-6 mx-auto w-full max-w-[360px] sm:max-w-[400px] rounded-2xl overflow-hidden bg-black border border-[#2e2e36] flex items-center justify-center shadow-2xl">
-          <video id="vsl-video" playsinline preload="metadata" class="w-full h-auto rounded-2xl block cursor-pointer"></video>
-          <button type="button" id="vsl-play-overlay" aria-label="Reproduzir vídeo" style="position:absolute; top:50%; left:50%; width:80px; height:80px; transform:translate(-50%,-50%);" class="hidden rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] flex items-center justify-center shadow-[0_0_35px_rgba(255,107,0,0.6)] transition-colors cursor-pointer z-10">
-            <span class="material-symbols-outlined text-5xl ml-1 select-none">play_arrow</span>
-          </button>
-          <button type="button" id="vsl-unmute-badge" aria-label="Ativar som do vídeo" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:max-content; max-width:90%;" class="hidden px-5 py-3 rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 shadow-[0_0_35px_rgba(255,107,0,0.6)] cursor-pointer z-20 transition-all select-none whitespace-nowrap">
-            <span class="material-symbols-outlined text-xl sm:text-2xl font-bold select-none">volume_up</span>
-            <span>Toque para ativar o som</span>
+          <h2 class="mt-4 text-xl sm:text-2xl font-black text-white tracking-tight leading-snug">
+            Enquanto analisamos suas respostas para montar seu plano de estudos, assista a este vídeo
+          </h2>
+
+          <div class="vsl-video-container relative mt-6 mx-auto w-full max-w-[360px] sm:max-w-[400px] rounded-2xl overflow-hidden bg-black border border-[#2e2e36] flex items-center justify-center shadow-2xl">
+            <video id="vsl-video" playsinline preload="metadata" class="w-full h-auto rounded-2xl block cursor-pointer"></video>
+            <button type="button" id="vsl-play-overlay" aria-label="Reproduzir vídeo" style="position:absolute; top:50%; left:50%; width:80px; height:80px; transform:translate(-50%,-50%);" class="hidden rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] flex items-center justify-center shadow-[0_0_35px_rgba(255,107,0,0.6)] transition-colors cursor-pointer z-10">
+              <span class="material-symbols-outlined text-5xl ml-1 select-none">play_arrow</span>
+            </button>
+            <button type="button" id="vsl-unmute-badge" aria-label="Ativar som do vídeo" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:max-content; max-width:90%;" class="hidden px-5 py-3 rounded-full bg-[#ff6b00] hover:bg-[#ff8533] text-[#080809] font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 shadow-[0_0_35px_rgba(255,107,0,0.6)] cursor-pointer z-20 transition-all select-none whitespace-nowrap">
+              <span class="material-symbols-outlined text-xl sm:text-2xl font-bold select-none">volume_up</span>
+              <span>Toque para ativar o som</span>
+            </button>
+          </div>
+
+          <!-- Botão "Ver meu plano de estudos" (aparece quando o vídeo termina ou no fallback, e leva para a Tela Sim 1) -->
+          <button
+            type="button"
+            id="btn-ver-plano"
+            onclick="iniciarTelasConfirmacao()"
+            class="hidden w-full max-w-[360px] sm:max-w-[400px] mx-auto mt-6 px-6 sm:px-10 py-4 min-h-[56px] items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer pb-fade-in"
+          >
+            <span>Ver meu plano de estudos</span>
           </button>
         </div>
-
-        <!-- Botão "Ver meu plano de estudos" (aparece quando o vídeo termina ou no fallback, e leva para a Tela Sim 1) -->
-        <button
-          type="button"
-          id="btn-ver-plano"
-          onclick="iniciarTelasConfirmacao()"
-          class="hidden w-full max-w-[360px] sm:max-w-[400px] mx-auto mt-6 px-6 sm:px-10 py-4 min-h-[56px] items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer pb-fade-in"
-        >
-          <span>Ver meu plano de estudos</span>
-        </button>
       </div>
 
       <!-- 4 TELAS CURTAS DE CONFIRMAÇÃO (TELA SIM 1 A 4) -->
@@ -2237,7 +2263,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     }
 
-    // 6. Tela do Vídeo (antes das 4 telas de confirmação)
+    // 6. Tela do Vídeo / Carregamento do Plano (antes das 4 telas de confirmação)
     var vslVideo = document.getElementById("vsl-video");
     var vslOverlay = document.getElementById("vsl-play-overlay");
     var unmuteBadge = document.getElementById("vsl-unmute-badge");
@@ -2247,8 +2273,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var videoEndDisparado = false;
     var videoCarregou = false;
     var timerFallbackVideo = null;
+    var timerCarregamentoPlano = null;
 
-    if (vslVideo && typeof VIDEO_VSL_SRC === "string") {
+    if (typeof MOSTRAR_VIDEO !== "undefined" && MOSTRAR_VIDEO && vslVideo && typeof VIDEO_VSL_SRC === "string") {
       vslVideo.src = VIDEO_VSL_SRC;
     }
 
@@ -2275,6 +2302,58 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }, ms);
     }
 
+    function iniciarCarregamentoPlano() {
+      dispararDataLayer({
+        event: "loading_plan",
+        origem: "prova-bolsa"
+      });
+
+      var barEl = document.getElementById("loading-plan-bar");
+      var pctEl = document.getElementById("loading-plan-pct");
+      var statusEl = document.getElementById("loading-plan-status");
+      var mensagens = [
+        "Analisando seu nível…",
+        "Identificando o que trava sua fala…",
+        "Montando seu plano personalizado…"
+      ];
+
+      if (barEl) barEl.style.width = "0%";
+      if (pctEl) pctEl.textContent = "0%";
+      if (statusEl) statusEl.textContent = mensagens[0];
+
+      if (timerCarregamentoPlano) {
+        clearInterval(timerCarregamentoPlano);
+        timerCarregamentoPlano = null;
+      }
+
+      var duracaoMs = 4000;
+      var inicio = Date.now();
+
+      timerCarregamentoPlano = setInterval(function () {
+        var decorrido = Date.now() - inicio;
+        var pct = Math.min(100, Math.round((decorrido / duracaoMs) * 100));
+
+        if (barEl) barEl.style.width = pct + "%";
+        if (pctEl) pctEl.textContent = pct + "%";
+
+        if (statusEl) {
+          if (pct < 34) {
+            statusEl.textContent = mensagens[0];
+          } else if (pct < 67) {
+            statusEl.textContent = mensagens[1];
+          } else {
+            statusEl.textContent = mensagens[2];
+          }
+        }
+
+        if (decorrido >= duracaoMs) {
+          clearInterval(timerCarregamentoPlano);
+          timerCarregamentoPlano = null;
+          iniciarTelasConfirmacao();
+        }
+      }, 50);
+    }
+
     function abrirTelaVideo() {
       etapaAtual = 25;
       atualizarHeaderProgresso(25);
@@ -2289,6 +2368,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (confirmPalco) confirmPalco.classList.add("hidden");
       if (videoTela) videoTela.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "instant" });
+
+      var blocoCarregamento = document.getElementById("bloco-carregamento-plano");
+      var blocoPlayer = document.getElementById("bloco-player-video");
+
+      if (typeof MOSTRAR_VIDEO === "undefined" || !MOSTRAR_VIDEO) {
+        if (blocoPlayer) blocoPlayer.classList.add("hidden");
+        if (blocoCarregamento) blocoCarregamento.classList.remove("hidden");
+        iniciarCarregamentoPlano();
+        return;
+      }
+
+      if (blocoCarregamento) blocoCarregamento.classList.add("hidden");
+      if (blocoPlayer) blocoPlayer.classList.remove("hidden");
+      if (vslVideo && typeof VIDEO_VSL_SRC === "string" && !vslVideo.getAttribute("src")) {
+        vslVideo.src = VIDEO_VSL_SRC;
+      }
 
       iniciarFallbackSeNaoCarregar();
       iniciarAutoplayVsl();
