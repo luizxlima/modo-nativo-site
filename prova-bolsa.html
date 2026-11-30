@@ -130,30 +130,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ===================================================================== -->
   <header id="topo-header" class="w-full border-b border-[#242429] bg-[#0e0e11] sticky top-0 z-30">
     <div class="mx-auto max-w-2xl px-4 py-3.5 flex items-center justify-between gap-3">
-      <!-- Botão Voltar (visível nas perguntas 1 a 23 e no cadastro) -->
-      <button
-        type="button"
-        id="btn-topo-voltar"
-        onclick="voltarEtapa()"
-        aria-label="Voltar"
-        class="hidden w-10 h-10 rounded-xl bg-[#141417] border border-[#2e2e36] hover:border-[#ff6b00] text-white items-center justify-center transition-colors cursor-pointer shrink-0"
-      >
-        <span class="material-symbols-outlined text-xl">arrow_back</span>
-      </button>
+      <!-- Grupo Esquerdo: Botão Voltar + Logo (+ Slogan somente na página de resultado) -->
+      <div class="flex items-center gap-2.5 shrink-0 min-w-0">
+        <!-- Botão Voltar (visível nas perguntas 1 a 23 e no cadastro) -->
+        <button
+          type="button"
+          id="btn-topo-voltar"
+          onclick="voltarEtapa()"
+          aria-label="Voltar"
+          class="hidden w-10 h-10 rounded-xl bg-[#141417] border border-[#2e2e36] hover:border-[#ff6b00] text-white items-center justify-center transition-colors cursor-pointer shrink-0"
+        >
+          <span class="material-symbols-outlined text-xl">arrow_back</span>
+        </button>
 
-      <!-- Lockup de Marca -->
-      <div id="topo-lockup" class="flex items-center gap-2.5">
-        <img alt="Modo Nativo" class="h-8 sm:h-9 w-auto shrink-0" src="assets/logo-transparente.webp"/>
-        <div class="text-white font-black leading-none text-sm sm:text-base whitespace-nowrap text-left">
-          Do Zero à Conversação
+        <!-- Lockup de Marca -->
+        <div id="topo-lockup" class="flex items-center gap-2.5 shrink-0">
+          <img alt="Modo Nativo" class="h-8 sm:h-9 w-auto shrink-0" src="assets/logo-transparente.webp"/>
+          <div id="topo-slogan" class="hidden text-white font-black leading-none text-sm sm:text-base whitespace-nowrap text-left">
+            Do Zero à Conversação
+          </div>
         </div>
       </div>
 
-      <!-- Indicador "Etapa X de 23" e Porcentagem (oculto na Tela de Entrada e pós-vídeo) -->
-      <div id="topo-etapa-info" class="hidden items-center gap-2 text-right shrink-0">
-        <span id="topo-etapa-texto" class="text-xs sm:text-sm font-bold text-zinc-200">Etapa 1 de 23</span>
+      <!-- Indicador "Etapa X de 23" e Porcentagem (alinhado à direita, sem quebra de linha) -->
+      <div id="topo-etapa-info" class="hidden items-center justify-end gap-2 text-right shrink-0 whitespace-nowrap ml-auto">
+        <span id="topo-etapa-texto" class="text-xs sm:text-sm font-bold text-zinc-200 whitespace-nowrap">Etapa 1 de 23</span>
         <span class="text-zinc-600">·</span>
-        <span id="topo-etapa-pct" class="text-xs sm:text-sm font-black text-[#ff8533]">4%</span>
+        <span id="topo-etapa-pct" class="text-xs sm:text-sm font-black text-[#ff8533] whitespace-nowrap">4%</span>
       </div>
     </div>
 
@@ -1621,11 +1624,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // Atualiza barra de progresso no topo
     function atualizarHeaderProgresso(estado) {
       var btnVoltar = document.getElementById("btn-topo-voltar");
+      var sloganTopo = document.getElementById("topo-slogan");
       var infoEtapa = document.getElementById("topo-etapa-info");
       var txtEtapa = document.getElementById("topo-etapa-texto");
       var pctEtapa = document.getElementById("topo-etapa-pct");
       var barra = document.getElementById("topo-barra-progresso");
       var barraContainer = document.getElementById("topo-barra-container");
+
+      // "Do Zero à Conversação" só aparece na página de resultado (estado === 27)
+      if (sloganTopo) {
+        if (estado === 27) {
+          sloganTopo.classList.remove("hidden");
+        } else {
+          sloganTopo.classList.add("hidden");
+        }
+      }
 
       if (estado === 0) {
         // Tela de entrada: só a barra em 4%, sem texto
