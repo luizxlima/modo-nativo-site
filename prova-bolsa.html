@@ -103,6 +103,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     cursor: not-allowed;
     box-shadow: none;
   }
+  .quiz-tela-min-h {
+    min-height: calc(100vh - 67px);
+    min-height: calc(100svh - 67px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  @media (min-width: 769px) {
+    .quiz-tela-min-h {
+      justify-content: center;
+    }
+  }
 </style>
 </head>
 <body class="bg-[#080809] font-sans text-zinc-100 antialiased selection:bg-[#ff6b00]/30 selection:text-[#ff8533] w-full">
@@ -156,7 +168,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ===================================================================== -->
   <div id="tela-entrada" class="w-full flex-1">
     <main class="w-full">
-      <section class="relative overflow-hidden pt-6 sm:pt-10 pb-12 sm:pb-16 bg-[#080809]">
+      <section class="quiz-tela-min-h relative overflow-hidden pt-6 sm:pt-10 pb-12 sm:pb-16 bg-[#080809]">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[min(650px,100%)] h-[420px] bg-gradient-to-b from-[#ff6b00]/15 via-[#ff8533]/5 to-transparent rounded-full blur-3xl pointer-events-none -z-0"></div>
 
         <div class="mx-auto w-full max-w-2xl px-4 sm:px-6 relative z-10">
@@ -231,8 +243,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- ===================================================================== -->
   <!-- 2) PERGUNTAS (1 A 23) + 3) CADASTRO + 4) VÍDEO + 4 TELAS DE CONFIRMAÇÃO -->
   <!-- ===================================================================== -->
-  <div id="tela-quiz" class="hidden w-full flex-1 flex-col justify-center">
-    <main class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+  <div id="tela-quiz" class="hidden w-full flex-1 flex-col">
+    <main class="quiz-tela-min-h w-full px-4 py-8 sm:py-12">
       <!-- Palco das Perguntas 1 a 23 (e resposta intermediária da 17) -->
       <div id="quiz-palco" class="w-full max-w-xl mx-auto"></div>
 
