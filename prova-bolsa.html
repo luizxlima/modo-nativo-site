@@ -1260,27 +1260,88 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
 
     // 2. Persistência e leitura de UTMs e parâmetros de rastreamento
-    var urlParams = new URLSearchParams(window.location.search);
-    var trackingKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "xcod", "sck", "src", "gclid", "fbclid"];
-    try {
+    var STORAGE_TRACKING_KEY = "mn_tracking";
+    var trackingKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "fbclid", "gclid", "sck", "xcod", "src"];
+    var trackingData = {};
+
+    (function inicializarTracking() {
+      var urlParamsAtual = new URLSearchParams(window.location.search);
+      var salvo = {};
+      try {
+        var raw = sessionStorage.getItem(STORAGE_TRACKING_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") salvo = parsed;
+        }
+      } catch (e) {}
+
       trackingKeys.forEach(function (k) {
-        var v = urlParams.get(k);
-        if (v) {
-          sessionStorage.setItem("track_" + k, v);
-          sessionStorage.setItem("mn_" + k, v);
+        var vUrl = urlParamsAtual.get(k);
+        var vSalvo = salvo[k] || "";
+        if (!vSalvo) {
+          try {
+            vSalvo = sessionStorage.getItem("track_" + k) || sessionStorage.getItem("mn_" + k) || "";
+          } catch (e) {}
+        }
+        var valorFinal = vUrl || vSalvo || "";
+        if (valorFinal) {
+          trackingData[k] = valorFinal;
+          try {
+            sessionStorage.setItem("track_" + k, valorFinal);
+            sessionStorage.setItem("mn_" + k, valorFinal);
+          } catch (e) {}
         }
       });
-    } catch (e) {}
+
+      try {
+        sessionStorage.setItem(STORAGE_TRACKING_KEY, JSON.stringify(trackingData));
+      } catch (e) {}
+    })();
 
     function getTrackingParam(k) {
-      return urlParams.get(k) || (function () {
-        try {
-          return sessionStorage.getItem("track_" + k) || sessionStorage.getItem("mn_" + k) || "";
-        } catch (e) {
-          return "";
+      try {
+        var urlParamsAtual = new URLSearchParams(window.location.search);
+        var vUrl = urlParamsAtual.get(k);
+        if (vUrl) return vUrl;
+      } catch (e) {}
+      if (trackingData[k]) return trackingData[k];
+      try {
+        var raw = sessionStorage.getItem(STORAGE_TRACKING_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed[k]) return parsed[k];
         }
-      })();
+        return sessionStorage.getItem("track_" + k) || sessionStorage.getItem("mn_" + k) || "";
+      } catch (e) {
+        return "";
+      }
     }
+
+    function getAllTrackingParams() {
+      var obj = {};
+      trackingKeys.forEach(function (k) {
+        obj[k] = getTrackingParam(k);
+      });
+      return obj;
+    }
+
+    function atualizarUrlComEtapa(etapaValor) {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        trackingKeys.forEach(function (k) {
+          var val = getTrackingParam(k);
+          if (val) params.set(k, val);
+        });
+        if (etapaValor !== undefined && etapaValor !== null && etapaValor !== "") {
+          params.set("etapa", String(etapaValor));
+        }
+        var qs = params.toString();
+        var novaUrl = window.location.pathname + (qs ? "?" + qs : "") + window.location.hash;
+        window.history.replaceState(null, "", novaUrl);
+      } catch (e) {}
+    }
+
+    atualizarUrlComEtapa();
 
     // 3. Modais de Termos e Privacidade
     window.abrirModalPrivacidade = function (e) {
@@ -1623,6 +1684,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     // Atualiza barra de progresso no topo
     function atualizarHeaderProgresso(estado) {
+      atualizarUrlComEtapa(estado);
       var btnVoltar = document.getElementById("btn-topo-voltar");
       var sloganTopo = document.getElementById("topo-slogan");
       var infoEtapa = document.getElementById("topo-etapa-info");
@@ -1796,6 +1858,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // Renderiza a tela intermediária de resposta da pergunta 17 (sem contar como etapa)
     function renderizarFeedback17(opcaoEscolhida) {
       exibindoFeedback17 = true;
+      atualizarUrlComEtapa(17);
       var cfg = PERGUNTAS[17];
       var textoFeedback = (cfg.respostasFeedback && cfg.respostasFeedback[opcaoEscolhida]) || "";
       var palco = document.getElementById("quiz-palco");
@@ -2061,7 +2124,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     function enviarLeadWebhook(payload) {
       if (!WEBHOOK_URL) return;
-      var bodyStr = JSON.stringify(payload);
+      var enrichedPayload = Object.assign({}, payload, getAllTrackingParams(), { origem: "prova-bolsa" });
+      var bodyStr = JSON.stringify(enrichedPayload);
       try {
         fetch(WEBHOOK_URL, {
           method: "POST",
@@ -2156,6 +2220,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           utm_campaign: getTrackingParam("utm_campaign"),
           utm_content: getTrackingParam("utm_content"),
           utm_term: getTrackingParam("utm_term"),
+          utm_id: getTrackingParam("utm_id"),
           xcod: getTrackingParam("xcod"),
           sck: getTrackingParam("sck"),
           src: getTrackingParam("src"),
@@ -2553,6 +2618,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     function renderizarTelaSim(numSim) {
       var confirmPalco = document.getElementById("quiz-confirmacao-palco");
       if (!confirmPalco) return;
+      atualizarUrlComEtapa(26);
       window.scrollTo({ top: 0, behavior: "instant" });
 
       if (numSim === 1) {
@@ -2774,9 +2840,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var atual = new URLSearchParams(window.location.search);
         var u = new URL(CHECKOUT_URL);
         atual.forEach(function (v, k) {
-          if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+          if (k !== "etapa" && !u.searchParams.has(k)) u.searchParams.set(k, v);
         });
-        ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "xcod", "sck", "src", "gclid", "fbclid"].forEach(function (k) {
+        trackingKeys.forEach(function (k) {
           var val = getTrackingParam(k);
           if (val && !u.searchParams.has(k)) u.searchParams.set(k, val);
         });
@@ -2791,7 +2857,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           });
           if (partes.some(Boolean)) sck = partes.join(SEP);
         }
-        if (sck) u.searchParams.set("sck", sck);
+        if (sck && !u.searchParams.has("sck")) u.searchParams.set("sck", sck);
         if (leadDados.nome) u.searchParams.set("name", leadDados.nome);
         if (leadDados.email) u.searchParams.set("email", leadDados.email);
         var d = String(leadDados.phone || leadDados.telefoneDigitos || "").replace(/\D/g, "");
