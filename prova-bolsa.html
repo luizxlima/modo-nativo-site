@@ -2156,6 +2156,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
     }
 
+    var leadQuizEnviado = false;
     var leadForm = document.getElementById("leadCaptureForm");
     if (leadForm) {
       leadForm.addEventListener("submit", function (e) {
@@ -2290,7 +2291,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         } catch (errStorage) {}
 
         enviarLeadWebhook(payload);
-        dispararDataLayer(Object.assign({ event: "lead" }, payload));
+
+        var jaEnviouLead = leadQuizEnviado;
+        try {
+          if (sessionStorage.getItem("mn_lead_quiz_enviado") === "1") {
+            jaEnviouLead = true;
+          }
+        } catch (errLeadFlagRead) {}
+
+        if (!jaEnviouLead) {
+          leadQuizEnviado = true;
+          try {
+            sessionStorage.setItem("mn_lead_quiz_enviado", "1");
+          } catch (errLeadFlagWrite) {}
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: "lead",
+            origem: "prova-bolsa",
+            pagina: "/prova-bolsa",
+            id_sessao: idSessao
+          });
+          if (typeof window.fbq === "function") {
+            window.fbq("track", "Lead", { content_name: "prova-bolsa" }, { eventID: idSessao });
+          }
+        }
 
         abrirTelaVideo();
       });
