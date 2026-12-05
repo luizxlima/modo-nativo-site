@@ -417,7 +417,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.5.0/build/js/intlTelInput.min.js"></script>
   <script>
-    const FORM_ENDPOINT = 'https://n8n.sedacollege.me/webhook/07fe5b79-b5b4-428e-a3f0-c68d629f1ec6';
+    const FORM_ENDPOINT = '';
     const SUCCESS_URL = '';
 
     // Sessão e parâmetros para acompanhamento do funil
@@ -896,7 +896,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function(){
   const CHECKOUT_URL = 'https://pay.hotmart.com/B108426193W?off=3ebxizbw&checkoutMode=10';
-  const FUNIL_URL = 'https://n8n.sedacollege.me/webhook/diagnostico-funil';
+  const FUNIL_URL = '';
 
   const PERFIL = [
     {id:'objetivo', q:'Qual é o seu principal objetivo com o inglês hoje?', a:['Crescer na carreira ou conquistar uma vaga melhor','Viajar, morar fora ou conversar com segurança','Consumir conteúdos, estudos e filmes sem legenda','Começar do zero e destravar a fala no dia a dia']},
@@ -925,6 +925,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const b = {evento, session_id:(lead.id_sessao||''), etapa, tela, resposta:resposta||'', origem:'inscreva-se-agora',
       utm_source:param('utm_source'), utm_campaign:param('utm_campaign'), utm_medium:param('utm_medium'), utm_content:param('utm_content'), utm_term:param('utm_term'),
       dispositivo: /Mobi|Android/i.test(navigator.userAgent)?'mobile':'desktop', nome:lead.nome||'', email:lead.email||'', whatsapp:lead.phone||''};
+    if(!FUNIL_URL) return;
     try{fetch(FUNIL_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(b),keepalive:true});}catch(e){}
   }
   function fire(ev,data){window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:ev},data||{}));}
