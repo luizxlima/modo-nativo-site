@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modo Nativo | Teste gratuito de inglês</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/700.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:#FAF8F3;font-family:Inter,system-ui,sans-serif;color:#0b0b0b;min-height:100vh}
+.wrap{max-width:540px;margin:0 auto;padding:18px 18px 70px;min-height:100vh;display:flex;flex-direction:column}
+.logo{height:110px;display:flex;align-items:center;justify-content:center}
+.logo img{height:88px;width:auto;display:block}
+.logo i{font-style:normal;background:#d6334d;color:#fff;font-size:10px;padding:3px 5px;border-radius:4px;margin-left:2px;vertical-align:top}
+.barrow{display:flex;align-items:center;gap:10px;margin:8px 0 0;padding-left:34px}.back{position:fixed;top:18px;left:22px;border:0;background:none;cursor:pointer;padding:6px;color:#1a1a1a;z-index:5;line-height:0}.bar{flex:1;height:8px;background:#F5EADB;border-radius:9px;overflow:hidden}
+.bar b{display:block;height:100%;background:#ED742E;border-radius:9px;transition:width .4s}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0}
+.body.top{justify-content:flex-start}
+h1{font:800 26px/1.2 Inter;text-align:center;letter-spacing:-.5px}
+h2{font:800 24px/1.25 Inter;text-align:center;letter-spacing:-.4px}
+.sub{color:#6b6b6b;text-align:center;font-size:16px;margin-top:10px;line-height:1.45}
+.sub.it{font-style:italic}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.opt{display:flex;align-items:center;gap:14px;background:#FDFCF9;border:1px solid #EFE8D6;border-radius:16px;padding:18px 18px;cursor:pointer;font-size:17px;line-height:1.35;box-shadow:0 2px 6px rgba(120,100,60,.08);transition:.15s;text-align:left}
+.opt:hover{border-color:#ED742E}
+.opt .em{font-size:32px;line-height:1;width:38px;text-align:center;flex:none}
+.opt .tx{flex:1}
+.chev{width:30px;height:30px;border-radius:50%;background:#F4E6D6;display:flex;align-items:center;justify-content:center;flex:none;color:#555;font-size:15px}
+.rad{width:30px;height:30px;border-radius:50%;border:1.5px solid #c9c4b6;flex:none}
+.chk{width:30px;height:30px;border-radius:7px;border:1.5px solid #c9c4b6;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px}
+.opt.sel{background:#ED742E;color:#fff;border-color:#ED742E}
+.opt.sel .chk{background:#fff;color:#ED742E;border-color:#fff}
+.opt.sel .rad{border:8px solid #fff}
+.opt.pick{border-color:#ED742E}
+.btn{display:block;width:100%;background:#ED742E;color:#fff;border:0;border-radius:16px;padding:22px;font:500 19px Inter;margin-top:30px;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:default}
+.foot{padding:18px 0;text-align:center;font-size:12px;color:#666}
+.cover h1{font:700 44px/1.05 Poppins;letter-spacing:-1px}
+.cover h3{font:700 30px/1.25 Poppins;text-align:center;margin-top:24px}
+.cover p{font:400 22px/1.35 Poppins;text-align:center;margin-top:14px}
+.cover small{display:block;text-align:center;font-size:16px;margin-top:18px}
+.cover img{display:block;width:100%;max-width:500px;margin:26px auto 0;}
+.pic{width:100%;border-radius:18px;display:block;margin-top:22px}
+.hl{background:#F7D867;font-size:26px;line-height:1.3;text-align:center;display:inline;padding:0 2px}
+.hlw{text-align:center;margin-top:12px}
+.audio{background:#F3EEE6;border-radius:16px;padding:24px 16px 24px 22px;margin-top:24px}
+
+.wa-play{background:none;border:0;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;width:28px;height:32px}
+.play{display:block;width:0;height:0;border-left:19px solid #8696A0;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.play.pause{border:0;width:15px;height:22px;border-left:5px solid #8696A0;border-right:5px solid #8696A0}
+.wave .pr{position:absolute;left:0;top:50%;width:13px;height:13px;margin-top:-6.5px;transform:translateX(-50%);border-radius:50%;background:#8EC5E0;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.22)}
+
+.video{background:#000;border-radius:18px;aspect-ratio:16/9;margin-top:22px;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.video video{width:100%;height:100%;display:block;object-fit:cover;cursor:pointer}
+.video .pb{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:#ED742E;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);z-index:2;padding:0;transition:opacity .15s,transform .12s}
+.video .pb:hover{transform:translate(-50%,-50%) scale(1.04)}
+.video.playing .pb{opacity:0;pointer-events:none}
+.video .vbar{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,.36) 60%,transparent 100%);display:flex;flex-direction:column;gap:6px;z-index:3}
+.video .vprog{position:relative;height:18px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.video .vtrack{position:relative;width:100%;height:4px;background:rgba(255,255,255,.32);border-radius:99px}
+.video .vfill{height:100%;width:0%;background:#ED742E;border-radius:99px}
+.video .vthumb{position:absolute;top:50%;left:0%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:#ED742E;box-shadow:0 0 0 2px #fff;pointer-events:none}
+.video .vctl{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.video .vctl-l{display:flex;align-items:center;gap:10px}
+.video .vbtn{background:transparent;border:0;color:#fff;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.inp{width:100%;border:1px solid #d9d2bf;background:#FDFCF9;border-radius:16px;padding:20px;font:17px Inter;margin-top:24px}
+.inp::placeholder{font-style:italic;color:#aaa}
+.load{text-align:left;margin-top:auto;margin-bottom:auto}
+.load .row{display:flex;justify-content:space-between;font-weight:600;font-size:16px}
+.load .row span:last-child{color:#888}
+.load .tr{height:14px;background:#F5EADB;border-radius:9px;margin-top:10px;overflow:hidden}
+.load .tr b{display:block;height:100%;width:0;background:#ED742E;border-radius:9px}
+.load img{display:block;width:240px;margin:0 auto 40px;mix-blend-mode:multiply}
+.box{background:#F3EEE6;border-radius:18px;padding:22px;text-align:center;font:800 19px/1.35 Inter}
+.chart{margin-top:30px}
+.chart .lbl{font-weight:600;font-size:16px;margin-bottom:8px}
+.warn{background:#F9E3CF;border-radius:18px;padding:22px;text-align:center;margin-top:34px;color:#8a1f1f}
+.warn b{display:block;font-size:18px;margin-bottom:6px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.card{background:#FDFCF9;border:1px solid #EFE8D6;border-radius:18px;padding:22px 12px;text-align:center}
+.card .ic{font-size:54px}
+.card h4{font:800 16px/1.3 Inter;margin-top:10px}
+.card p{color:#777;font-size:13px;margin-top:8px;font-weight:600}
+.ctit{font-weight:800;text-align:center;margin-top:40px;font-size:16px}
+.dep{background:#FDFCF9;border:1px solid #EFE8D6;border-radius:18px;padding:18px;margin-top:12px}
+.dep .st{color:#F4C430;font-size:14px;letter-spacing:1px}
+.dep h5{font:800 17px Inter;margin-top:4px}
+.dep small{color:#666;font-size:13px}
+.dep p{color:#666;font-size:16px;line-height:1.45;margin-top:10px}
+.tag{display:inline-block;background:#ffe3a3;color:#7a4b00;font-size:11px;border-radius:6px;padding:2px 6px;margin-top:6px}
+.bubble{background:#FFFEF6;border-radius:0 14px 14px 14px;padding:12px 10px 8px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.07);position:relative}
+.bubble:before{content:"";position:absolute;left:-10px;top:0;border-top:12px solid #FFFEF6;border-left:10px solid transparent}
+.bubble .col{flex:1;min-width:0}
+.bubble .wv2{display:flex;align-items:center;gap:8px}
+.wave{width:100%;display:flex;align-items:center;gap:2px;height:34px;position:relative;cursor:pointer;touch-action:none;user-select:none}
+.wave s{flex:1;min-width:2px;background:#D8CFC0;border-radius:3px;transition:background-color .06s}
+.wave s.on{background:#8EC5E0}
+.bubble .tm{font-size:12.5px;color:#777;margin:3px 0 0 0;font-variant-numeric:tabular-nums}
+.avw{position:relative;flex:none;width:54px;height:54px;margin-left:-3px}
+.av{width:54px;height:54px;border-radius:50%;object-fit:contain;background:#fff;padding:5px;border:1px solid #eee;display:block}
+.avw .mic{position:absolute;left:-7px;bottom:-2px;width:20px;height:26px;filter:drop-shadow(0 0 2px #FFFEF6)}
+</style></head><body>
+<div class="wrap"><div id="head"></div><div id="app" class="body"></div><div class="foot">© 2026 · Modo Nativo</div></div>
+<script>
+const LOGO="/assets/quiz-interativo/img/logo-modo-nativo.webp";
+const AUD={"a1": "/assets/quiz-interativo/audio/audio-1.mp3", "a2": "/assets/quiz-interativo/audio/audio-2.mp3", "a3": "/assets/quiz-interativo/audio/audio-3.mp3", "serie": "/assets/quiz-interativo/audio/audio-serie.mp3"};
+const VID_SERIE="/assets/quiz-interativo/video/serie.mp4";
+const POSTER="/assets/quiz-interativo/img/foto-nativa.jpg";
+const IM={"mockup": "/assets/quiz-interativo/img/mockup.jpg", "ex1": "/assets/quiz-interativo/img/ex1.jpg", "ex2": "/assets/quiz-interativo/img/ex2.jpg", "ex3": "/assets/quiz-interativo/img/ex3.jpg", "cerebro": "/assets/quiz-interativo/img/cerebro.jpg", "icone": "/assets/quiz-interativo/img/icone.jpg"};
+let nome="";
+const N=()=>nome||"Você";
+const S=[
+{t:"cover"},
+{t:"single",logo:1,q:"Qual nível de inglês?",o:[["","<b>Super Iniciante</b>: Não consigo entender nada em inglês."],["","<b>Iniciante</b>: Entendo algumas palavras e frases básicas, mas tenho dificuldade em formar sentenças."],["","<b>Intermediário</b>: Consigo manter conversas simples e entender a maioria dos textos comuns, mas ainda luto com vocabulário avançado."],["","<b>Avançado</b>: Falo e entendo inglês fluentemente, sem barreiras na comunicação."]]},
+{t:"single",logo:1,q:"Você já tentou aprender inglês?",o:[["😐","Nunca tentei"],["😬","Tentei uma vez"],["😥","Tentei algumas vezes"]]},
+{t:"radio",logo:1,q:"Qual é seu nível de dificuldade para memorizar vocabulário em inglês?",s:"Selecione uma ou mais opções para avançar",o:[["😣","Muito difícil, tenho muita dificuldade"],["😕","Difícil, mas consigo com esforço"],["😐","Moderado, às vezes tenho dificuldades"],["🙂","Relativamente fácil, memorizo bem"],["😃","Muito fácil, não tenho dificuldades"]]},
+{t:"multi",logo:1,q:"Temos 3 canais de aprendizagem: Visual, auditivo e cinestésico.",s:"Vamos identificar com quais você aprende mais fácil, me fale quais alternativas fazem mais sentido para você.",o:[["📖","Quando leio tenho mais facilidade de memorizar"],["🎧","Quando ouço tenho mais facilidade em absorver vocabulário"],["🗣️","Quando estou envolvido de forma prática (falando) aprendo melhor"],["📊","Aprendo melhor quanto meus 3 canais de aprendizagem estão envolvidos."]],w:1},
+{t:"img",img:"ex1",o:["A woman is driving a car.","A cat is sitting on a motorcycle.","A man is driving a car.","A dog is riding a bicycle."]},
+{t:"img",img:"ex2",o:["A man is cooking dinner.","A dog is watching TV.","A woman is reading a book.","A cat is playing with a toy."]},
+{t:"img",img:"ex3",o:["A girl is drawing a picture.","A cat is sleeping on a bed.","A boy is riding a bicycle.","A dog is barking at a tree."]},
+{t:"tr",hl:"The cat is sleeping on the sofa.",o:["O gato está dormindo no sofá.","O gato está comendo no sofá.","O cachorro está dormindo na cama.","O gato está brincando no chão."]},
+{t:"tr",hl:"The girl is reading a book near the window",o:["A menina está lendo um livro perto da porta.","A menina está lendo um livro perto da janela.","A menina está escrevendo um livro perto da janela.","A garota está olhando pela janela."]},
+{t:"tr",hl:"He decided to travel abroad to improve his language skills and learn about new cultures.",o:["Ele decidiu estudar no exterior para melhorar suas habilidades e conhecer novas pessoas.","Ele decidiu viajar para o exterior para melhorar suas habilidades de linguagem e aprender sobre novas culturas.","Ele decidiu viajar para outro estado para melhorar suas habilidades de linguagem e aprender novas habilidades.","Ele pensou em viajar para o exterior para aperfeiçoar suas habilidades e conhecer outras tradições."]},
+{t:"au",aud:"a1",o:["Bom dia, como você está?","Bom dia, prazer em conhecê-lo.","Boa tarde, como vai você?","Olá, tudo bem com você?"]},
+{t:"au",aud:"a2",o:["Que horas a loja fecha hoje?","A que horas a loja abre amanhã?","A que horas a loja abre todos os dias?","Quando a loja estará aberta?"]},
+{t:"au",aud:"a3",o:["Se eu soubesse do evento, eu poderia ter ido.","Se eu soubesse sobre o evento antes, teria feito planos para ir.","Eu sabia do evento e planejei participar.","Se eu soubesse do evento, teria ido mais cedo."]},
+{t:"vid",o:["She thinks she did poorly in the interview because she accidentally spilled coffee on the interviewer.","She believes the interview went badly because she tripped and fell on her way out of the office.","She feels she might not have done well because she misunderstood the interviewer's gesture, thinking he was going for a cheek kiss when he was opening the door.","She worries she didn't make a good impression because she arrived late for the interview."]},
+{t:"name",logo:1},
+{t:"single",logo:1,q:()=>N()+", você concorda com a seguinte afirmação?",s:"“Falar inglês tem o poder de levar a minha vida para o próximo nível...”",it:1,o:[["","Discordo totalmente"],["","Discordo um pouco"],["","Concordo um pouco"],["","Concordo plenamente"]]},
+{t:"single",logo:1,q:()=>N()+", qual é o nível de importância que falar inglês tem para você?",o:[["","Pouco importante"],["","Importante"],["","Fundamental"]]},
+{t:"single",logo:1,q:()=>N()+", por qual motivo você precisa falar inglês?",o:[["💼","Questões profissionais"],["✈️","Viagem"],["🏆","Orgulho pessoal"]]},
+{t:"multi",logo:1,q:()=>N()+", porque você acredita que ainda não está falando inglês?",s:"Selecione uma ou mais opções para avançar",o:[["","Nunca achei um método que gostasse"],["","Os cursos são muito caros"],["","Os cursos são muito lentos"],["","Os cursos que tentei eram monótonos"],["","Me falta motivação"],["","Acho falar inglês muito difícil"]]},
+{t:"single",logo:1,q:()=>N()+", há quanto tempo NÃO falar inglês tem sido um problema?",o:[["","Apenas nos últimos meses"],["","Há alguns anos"],["","Toda a minha vida"],["","Não tenho certeza"]]},
+{t:"multi",logo:1,q:"Por não falar inglês, quais são, na sua opinião, as consequências negativas?",s:"Selecione uma ou mais opções para avançar",o:[["📉","Limitação na carreira"],["✈️","Dificuldades em viagens"],["📚","Acesso restrito a informações"],["🌐","Networking prejudicado"],["🎬","Entretenimento limitado"],["💻","Desvantagem em tecnologia"],["🆘","Perda de autonomia"],["😞","Baixa autoestima e confiança"]]},
+{t:"single",logo:1,q:"Quantos dias na semana você pode dedicar 30 minutos para estudar?",o:[["","5 dias na semana"],["","4 dias na semana"],["","3 dias na semana"],["","2 dias na semana"],["","1 dias na semana"]]},
+{t:"multi",logo:1,q:"Quais aspectos você não abre mão na hora de aprender inglês?",s:"Selecione uma ou mais opções para avançar",o:[["🚀","Velocidade no aprendizado"],["🎉","Me divertir durante o processo"],["📈","Método eficiente e comprovado"],["🕒","Flexibilidade de horários"],["📚","Materiais de estudo de alta qualidade"],["🆕","Acesso a conteúdos atualizados"],["🔍","Resultados rápidos e visíveis"]]},
+{t:"multi",logo:1,q:"Em quais momentos do dia você consegue se dedicar para estudar?",s:"Selecione uma ou mais opções para avançar",o:[["🌅","Antes de ir para o trabalho"],["🍽️","No almoço do trabalho"],["🌙","Antes de dormir"],["🚌","Durante o trajeto para o trabalho/escola"],["📅","Nos finais de semana"],["🕰️","Em momentos de pausa durante o dia"],["🏡","Em casa, durante o dia"]]},
+{t:"radio",logo:1,q:"Quão motivado você está para finalmente falar inglês?",s:"Selecione uma opção para avançar",o:[["🌟","Muito motivado, é minha prioridade"],["😊","Motivado, estou determinado a alcançar meu objetivo"],["😩","Não estou motivado..."]]},
+{t:"single",logo:1,q:()=>N()+", o que é que sabe sobre técnicas de Neurociência para Aprender inglês de forma rápida?",o:[["","Nada"],["","Pouca coisa"],["","Muito"]]},
+{t:"info",logo:1},
+{t:"single",logo:1,q:()=>N()+", se você tiver em mãos um plano de ação simples e prático para falar inglês em 8 semanas...",o:[["🔥","Aplicaria com certeza"],["🙌","Ficaria muito animado em ter acesso"],["😔","Quero muito, mas tenho medo de falhar novamente"]]},
+{t:"load",logo:1},
+{t:"diag",logo:1},
+{t:"plan",logo:1},
+{t:"deps",logo:1},
+{t:"end",logo:1}
+];
+let i=0;const app=document.getElementById('app'),head=document.getElementById('head');
+const txt=v=>typeof v==="function"?v():v;
+function header(s){const p=Math.round((i)/(S.length-1)*100);head.innerHTML=(s.logo?'<div class="logo"><img src="'+LOGO+'" alt="Modo Nativo"></div>':'')+(s.t==="end"?'':`<div class="barrow">${i>0?'<button class="back" onclick="voltar()" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>':''}<div class="bar"><b style="width:${Math.max(3,p)}%"></b></div></div>`)}
+let CUR=null,CUR_VID=null,RAF_ID=0,ACTX=null,RENDER_ID=0;
+const WAVE_CACHE={};
+function stopAud(){
+  try{if(RAF_ID){cancelAnimationFrame(RAF_ID);RAF_ID=0}}catch(e){}
+  try{if(CUR){CUR.pause();CUR.currentTime=0;CUR=null}}catch(e){}
+  try{if(CUR_VID){CUR_VID.pause();CUR_VID.currentTime=0;CUR_VID=null}}catch(e){}
+}
+function fmt(x){x=Math.max(0,Math.floor(x||0));const m=Math.floor(x/60),s=x%60;return m+':'+String(s).padStart(2,'0')}
+function placeholderBars(n){return Array.from({length:n},(_,k)=>6+((k*7)%9))}
+function decodeWaveBars(src,n){
+  if(WAVE_CACHE[src]) return Promise.resolve(WAVE_CACHE[src]);
+  return fetch(src).then(r=>{if(!r.ok)throw new Error('fetch');return r.arrayBuffer()}).then(buf=>{
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx) throw new Error('no-ac');
+    ACTX=ACTX||new Ctx();
+    return new Promise((res,rej)=>{
+      const p=ACTX.decodeAudioData(buf,res,rej);
+      if(p&&typeof p.then==='function') p.then(res,rej);
+    });
+  }).then(ab=>{
+    const ch=ab.getChannelData(0),len=ch.length,step=Math.max(1,Math.floor(len/n)),raw=[];
+    let mx=0;
+    for(let b=0;b<n;b++){
+      const start=b*step,end=b===n-1?len:Math.min(len,start+step);
+      let sum=0;
+      for(let k=start;k<end;k++){const v=Math.abs(ch[k]);if(v>sum)sum=v}
+      raw.push(sum);
+      if(sum>mx) mx=sum;
+    }
+    const bars=raw.map(v=>Math.max(5,Math.round(5+(mx>0?(v/mx):0)*23)));
+    const data={bars,duration:ab.duration||0};
+    WAVE_CACHE[src]=data;
+    return data;
+  });
+}
+function player(src,rid){
+  const a=new Audio(src);a.preload='metadata';CUR=a;
+  const btn=document.getElementById('pl-btn'),pl=document.getElementById('pl'),pr=document.getElementById('pr'),tm=document.getElementById('tm'),wv=document.getElementById('wv');
+  let knownDur=0,pendingRatio=null,dragging=false;
+  const getDur=()=>Number.isFinite(a.duration)&&a.duration>0?a.duration:knownDur;
+  function paintProgress(ratio){
+    ratio=Math.max(0,Math.min(1,ratio||0));
+    pr.style.left=(ratio*100)+'%';
+    const bars=wv.querySelectorAll('s');
+    const activeCount=ratio<=0?0:(ratio>=1?bars.length:Math.max(1,Math.ceil(ratio*bars.length)));
+    bars.forEach((b,idx)=>b.classList.toggle('on',idx<activeCount));
+  }
+  function syncFrame(){
+    if(rid!==RENDER_ID||CUR!==a) return;
+    const d=getDur();
+    if(d>0){
+      paintProgress(a.currentTime/d);
+      tm.textContent=fmt(a.currentTime);
+    }
+    if(!a.paused&&!a.ended){
+      RAF_ID=requestAnimationFrame(syncFrame);
+    }else{
+      RAF_ID=0;
+    }
+  }
+  a.onloadedmetadata=()=>{
+    if(rid!==RENDER_ID||CUR!==a) return;
+    knownDur=a.duration||knownDur;
+    if(pendingRatio!=null&&knownDur>0){
+      a.currentTime=pendingRatio*knownDur;
+      paintProgress(pendingRatio);
+      tm.textContent=fmt(a.currentTime);
+      pendingRatio=null;
+    }else if(a.paused&&a.currentTime===0){
+      tm.textContent=fmt(knownDur);
+    }
+  };
+  decodeWaveBars(src,40).then(data=>{
+    if(rid!==RENDER_ID||CUR!==a) return;
+    const bars=wv.querySelectorAll('s');
+    data.bars.forEach((h,idx)=>{if(bars[idx])bars[idx].style.height=h+'px'});
+    if(!knownDur&&data.duration>0){
+      knownDur=data.duration;
+      if(a.paused&&a.currentTime===0&&pendingRatio==null) tm.textContent=fmt(knownDur);
+    }
+  }).catch(()=>{});
+  function seekAtClientX(clientX){
+    const r=wv.getBoundingClientRect();
+    if(!r.width) return;
+    const ratio=Math.max(0,Math.min(1,(clientX-r.left)/r.width));
+    const d=getDur();
+    paintProgress(ratio);
+    if(d>0){
+      a.currentTime=ratio*d;
+      tm.textContent=fmt(a.currentTime);
+      pendingRatio=null;
+    }else{
+      pendingRatio=ratio;
+    }
+  }
+  const tog=()=>{
+    if(a.paused){
+      if(a.ended) a.currentTime=0;
+      const p=a.play();
+      pl.classList.add('pause');
+      btn.setAttribute('aria-label','Pausar áudio');
+      if(p&&typeof p.catch==='function') p.catch(()=>{pl.classList.remove('pause');btn.setAttribute('aria-label','Reproduzir áudio')});
+      RAF_ID=requestAnimationFrame(syncFrame);
+    }else{
+      a.pause();
+      pl.classList.remove('pause');
+      btn.setAttribute('aria-label','Reproduzir áudio');
+      if(RAF_ID){cancelAnimationFrame(RAF_ID);RAF_ID=0}
+    }
+  };
+  btn.onclick=tog;
+  wv.addEventListener('pointerdown',e=>{
+    dragging=true;
+    try{wv.setPointerCapture(e.pointerId)}catch(err){}
+    seekAtClientX(e.clientX);
+  });
+  wv.addEventListener('pointermove',e=>{
+    if(!dragging) return;
+    seekAtClientX(e.clientX);
+  });
+  const endDrag=e=>{
+    if(!dragging) return;
+    dragging=false;
+    try{wv.releasePointerCapture(e.pointerId)}catch(err){}
+  };
+  wv.addEventListener('pointerup',endDrag);
+  wv.addEventListener('pointercancel',endDrag);
+  a.ontimeupdate=()=>{
+    if(rid!==RENDER_ID||CUR!==a||dragging) return;
+    const d=getDur();
+    if(d>0){
+      paintProgress(a.currentTime/d);
+      tm.textContent=a.paused&&a.currentTime===0?fmt(d):fmt(a.currentTime);
+    }
+  };
+  a.onended=()=>{
+    if(rid!==RENDER_ID||CUR!==a) return;
+    if(RAF_ID){cancelAnimationFrame(RAF_ID);RAF_ID=0}
+    pl.classList.remove('pause');
+    btn.setAttribute('aria-label','Reproduzir áudio');
+    paintProgress(0);
+    tm.textContent=fmt(getDur());
+  };
+}
+function voltar(){stopAud();try{speechSynthesis.cancel()}catch(e){}let j=i-1;while(j>0&&S[j].t==="load")j--;i=Math.max(0,j);render();window.scrollTo(0,0)}
+function go(){stopAud();try{speechSynthesis&&speechSynthesis.cancel()}catch(e){}i++;render();window.scrollTo(0,0)}
+function optHTML(o,kind){return o.map((x,k)=>{const [em,t]=Array.isArray(x)?x:["",x];const r=kind==="multi"?'<span class="chk"></span>':kind==="radio"?'<span class="rad"></span>':'<span class="chev">›</span>';return `<div class="opt" data-k="${k}">${em?`<span class="em">${em}</span>`:''}<span class="tx">${t}</span>${r}</div>`}).join('')}
+function bindSingle(){app.querySelectorAll('.opt').forEach(e=>e.onclick=()=>{e.classList.add('pick');setTimeout(go,280)})}
+function bindRadio(){app.querySelectorAll('.opt').forEach(e=>e.onclick=()=>{e.classList.add('sel');setTimeout(go,350)})}
+function bindMulti(){const b=app.querySelector('.btn');app.querySelectorAll('.opt').forEach(e=>e.onclick=()=>{e.classList.toggle('sel');e.querySelector('.chk').textContent=e.classList.contains('sel')?'✓':'';b.disabled=!app.querySelector('.opt.sel')});b.onclick=go}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function wave(){return placeholderBars(40).map(h=>`<s style="height:${h}px"></s>`).join('')}
+function curve(id,pts){return pts}
+function render(){stopAud();const rid=++RENDER_ID;const s=S[i];header(s);app.className='body';
+if(s.t==="cover"){app.className='body top cover';app.innerHTML=`<h1 style="text-align:center;margin-top:26px">Teste gratuito<br>de inglês</h1><img src="${IM.mockup}" alt=""><h3>E ainda ganhe um plano de estudo personalizado</h3><p>Faça o <b><i><u>teste interativo</u></i></b> para descobrir como está seu inglês e ganhe um <b>plano de estudo personalizado...</b></p><small>Toque no botão abaixo:</small><button class="btn">Continuar</button>`;app.querySelector('.btn').onclick=go;return}
+if(s.t==="single"||s.t==="radio"){app.innerHTML=`<h2>${txt(s.q)}</h2>${s.s?`<p class="sub ${s.it?'it':''}">${s.s}</p>`:''}<div class="opts">${optHTML(s.o,s.t)}</div>`;s.t==="radio"?bindRadio():bindSingle();return}
+if(s.t==="multi"){app.innerHTML=`<h2 style="${s.w?'font-weight:600':''}">${txt(s.q)}</h2>${s.s?`<p class="sub">${s.s}</p>`:''}<div class="opts">${optHTML(s.o,"multi")}</div><button class="btn" disabled>Continuar</button>`;bindMulti();return}
+if(s.t==="img"){app.className='body top';app.innerHTML=`<h2 style="margin-top:20px">Exercício interativo de imagens</h2><p class="sub it">Selecione a opção que represente a imagem:</p><img class="pic" src="${IM[s.img]}" alt=""><div class="opts" style="margin-top:10px">${optHTML(s.o)}</div>`;bindSingle();return}
+if(s.t==="tr"){app.innerHTML=`<h2>Escolha a opção correta da tradução do texto abaixo.</h2><div class="hlw"><span class="hl">${s.hl}</span></div><div class="opts">${optHTML(s.o)}</div>`;bindSingle();return}
+if(s.t==="au"){app.innerHTML=`<h2>Vamos ver como está sua compreensão do inglês</h2><p class="sub">Toque no "play" para escutar o áudio abaixo e selecione a tradução correta:</p><div class="audio"><div class="bubble"><button type="button" class="wa-play" id="pl-btn" aria-label="Reproduzir áudio"><span class="play" id="pl"></span></button><div class="col"><div class="wave" id="wv">${wave()}<span class="pr" id="pr"></span></div><div class="tm" id="tm">0:00</div></div><span class="avw"><img class="av" src="${LOGO}" alt="Modo Nativo"><svg class="mic" viewBox="0 0 18 28" aria-hidden="true"><rect x="5" y="1" width="8" height="15" rx="4" fill="#8EC5E0"/><path d="M2 12a7 7 0 0 0 14 0" fill="none" stroke="#8EC5E0" stroke-width="2.2" stroke-linecap="round"/><rect x="8" y="19" width="2.2" height="7" rx="1" fill="#8EC5E0"/></svg></span></div></div><div class="opts">${optHTML(s.o)}</div>`;player(AUD[s.aud],rid);bindSingle();return}
+if(s.t==="vid"){app.className='body top';const icoPlay='<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';const icoPlaySm='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';const icoPauseSm='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';const icoVol='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';const icoMute='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';app.innerHTML=`<h2 style="margin-top:20px">Assista ao trecho da série abaixo...</h2><p class="sub">Toque no vídeo para assistir e depois responda a alternativa correta:</p><div class="video" id="vd"><video id="vvid" src="${VID_SERIE}" poster="${POSTER}" playsinline preload="metadata"></video><button class="pb" id="vpb" type="button" aria-label="Reproduzir vídeo">${icoPlay}</button><div class="vbar" id="vbar"><div class="vprog" id="vprog"><div class="vtrack"><div class="vfill" id="vfill"></div><div class="vthumb" id="vthumb"></div></div></div><div class="vctl"><div class="vctl-l"><button class="vbtn" id="vic" type="button" aria-label="Play ou pausa">${icoPlaySm}</button><button class="vbtn" id="vmute" type="button" aria-label="Silenciar ou ativar som">${icoVol}</button><span id="vtm">0:00 / 0:10</span></div></div></div></div><div class="opts" style="margin-top:10px">${optHTML(s.o)}</div>`;const vd=document.getElementById('vd'),v=document.getElementById('vvid'),pb=document.getElementById('vpb'),ic=document.getElementById('vic'),mt=document.getElementById('vmute'),tm=document.getElementById('vtm'),fill=document.getElementById('vfill'),thumb=document.getElementById('vthumb'),prog=document.getElementById('vprog');CUR_VID=v;const updUI=()=>{const d=v.duration||10,c=v.currentTime||0,pct=Math.max(0,Math.min(100,(c/d)*100));fill.style.width=pct+'%';thumb.style.left=pct+'%';tm.textContent=fmt(c)+' / '+fmt(d)};const toggle=()=>{if(v.paused){v.play().catch(()=>{})}else{v.pause()}};v.onclick=toggle;pb.onclick=e=>{e.stopPropagation();toggle()};ic.onclick=e=>{e.stopPropagation();toggle()};mt.onclick=e=>{e.stopPropagation();v.muted=!v.muted;mt.innerHTML=v.muted?icoMute:icoVol};v.onplay=()=>{vd.classList.add('playing');ic.innerHTML=icoPauseSm};v.onpause=()=>{vd.classList.remove('playing');ic.innerHTML=icoPlaySm};v.onended=()=>{vd.classList.remove('playing');ic.innerHTML=icoPlaySm;updUI()};v.onloadedmetadata=updUI;v.ontimeupdate=updUI;let dragging=false;const seekAt=cx=>{const r=prog.getBoundingClientRect();const pct=Math.max(0,Math.min(1,(cx-r.left)/Math.max(1,r.width)));v.currentTime=pct*(v.duration||10);updUI()};prog.addEventListener('pointerdown',e=>{e.stopPropagation();dragging=true;prog.setPointerCapture&&prog.setPointerCapture(e.pointerId);seekAt(e.clientX)});prog.addEventListener('pointermove',e=>{if(!dragging)return;e.stopPropagation();seekAt(e.clientX)});prog.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;e.stopPropagation()});prog.addEventListener('pointercancel',()=>{dragging=false});prog.onclick=e=>e.stopPropagation();document.getElementById('vbar').onclick=e=>e.stopPropagation();updUI();bindSingle();return}
+if(s.t==="name"){app.innerHTML=`<h2>Muito bom, já estamos preparando seu plano de estudo...</h2><p class="sub">Antes de prosseguirmos, me diga seu nome:</p><input class="inp" placeholder="Coloque seu nome aqui"><button class="btn">Continuar</button>`;const inp=app.querySelector('.inp');app.querySelector('.btn').onclick=()=>{nome=inp.value.trim()||"Você";go()};return}
+if(s.t==="info"){app.className='body top';app.innerHTML=`<img src="${IM.cerebro}" style="display:block;width:310px;max-width:70%;border-radius:18px;margin:16px auto 0"><h2 style="margin-top:20px">${N()}, o seu plano de estudos está sendo desenvolvido baseado nas suas respostas.</h2><p class="sub" style="margin-top:22px">Método de aprendizagem acelerada desenvolvido em Harvard comprova que pessoas que aprendem inglês com técnicas de Neurociência aceleram seu aprendizado em até 10x.</p><button class="btn">Continuar</button>`;app.querySelector('.btn').onclick=go;return}
+if(s.t==="load"){app.innerHTML=`<div class="load"><img id="ld" src="${IM.icone}" style="visibility:hidden"><div class="row"><span>Analisando seu perfil com base em suas respostas</span><span id="pc">0%</span></div><div class="tr"><b id="pb"></b></div></div>`;let p=0;const t=setInterval(()=>{p+=1;if(p>=10)document.getElementById('ld').style.visibility='visible';document.getElementById('pc').textContent=p+'%';document.getElementById('pb').style.width=p+'%';if(p>=100){clearInterval(t);setTimeout(go,400)}},45);return}
+if(s.t==="diag"){app.className='body top';app.innerHTML=`<div class="box">${N()}, Seu nível de inglês mostra um sério desbalanço em relação a sua necessidade...</div><div class="chart"><div class="lbl">Nível do seu inglês</div><svg viewBox="0 0 520 300" width="100%"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#7cc79a"/><stop offset=".45" stop-color="#f3e27a"/><stop offset="1" stop-color="#e5766a"/></linearGradient><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#9ed6b0"/><stop offset=".45" stop-color="#f7e9a0"/><stop offset="1" stop-color="#ec9a8c"/></linearGradient></defs><g stroke="#ddd" stroke-dasharray="4 4"><line x1="70" y1="10" x2="70" y2="280"/><line x1="290" y1="10" x2="290" y2="280"/><line x1="510" y1="10" x2="510" y2="280"/><line x1="70" y1="80" x2="510" y2="80"/><line x1="70" y1="150" x2="510" y2="150"/><line x1="70" y1="215" x2="510" y2="215"/></g><path d="M70 272 C 220 250, 330 190, 510 30 L510 280 L70 280Z" fill="url(#g2)"/><path d="M70 272 C 220 250, 330 190, 510 30" fill="none" stroke="url(#g1)" stroke-width="4"/><rect x="0" y="232" width="128" height="36" rx="18" fill="#ED742E"/><text x="64" y="256" fill="#fff" font-size="17" font-weight="700" text-anchor="middle" font-family="Inter">Seu inglês</text></svg><div style="display:flex;justify-content:space-between;color:#666;font-size:15px;padding-left:70px;margin-top:-6px"><span>Iniciante</span><span>Intermediário</span><span>Inglês do dia a dia</span></div></div><div class="warn"><b>⭕ Nível baixo</b>Para as suas necessidades você deveria estar entre o intermediário e o inglês do dia-a-dia...</div><div class="ctit">Indicações e primeiras avaliações sobre seu teste:</div><div class="cards"><div class="card"><div class="ic">🧠</div><h4>Ferramentas para acelerar aprendizado:</h4><p>Filmes, séries e músicas em inglês.</p></div><div class="card"><div class="ic">📆</div><h4>Tempo máximo para fluência:</h4><p>8 semanas a 6 meses no máximo.</p></div><div class="card"><div class="ic">🎯</div><h4>Nível de motivação:</h4><p>Muito alto.</p></div><div class="card"><div class="ic">🔗</div><h4 style="color:#777">Compatibilidade com a metodologia:</h4><p>Muito alta</p></div></div><button class="btn">Continuar</button>`;app.querySelector('.btn').onclick=go;return}
+if(s.t==="plan"){app.className='body top';app.innerHTML=`<h2 style="margin-top:20px">${N()}, montamos um plano de estudo para você evoluir seu inglês em 8 semanas...</h2><p class="sub">Com base nas suas respostas montamos um plano de estudo simples e prático para você aplicar agora mesmo e ver seu inglês evoluir em tempo recorde.</p><svg viewBox="0 0 520 330" width="100%" style="margin-top:10px"><defs><linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#c0392b"/><stop offset=".5" stop-color="#f1df4b"/><stop offset="1" stop-color="#7cc79a"/></linearGradient></defs><path id="pp" d="M70 300 C 200 280, 300 240, 500 60" fill="none" stroke="url(#g3)" stroke-width="4" stroke-dasharray="600" stroke-dashoffset="600"><animate attributeName="stroke-dashoffset" from="600" to="0" dur="1.6s" fill="freeze"/></path><circle cx="70" cy="300" r="7" fill="#fff" stroke="#ddd" stroke-width="3"/><circle cx="290" cy="228" r="7" fill="#fff" stroke="#ddd" stroke-width="3" opacity="0"><animate attributeName="opacity" from="0" to="1" begin=".8s" dur=".2s" fill="freeze"/></circle><circle cx="500" cy="60" r="9" fill="#fff" stroke="#ED742E" stroke-width="3" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.6s" dur=".2s" fill="freeze"/></circle><rect x="0" y="246" width="118" height="38" rx="19" fill="#FDFCF9" stroke="#eee"/><text x="59" y="271" font-size="17" font-weight="700" text-anchor="middle" font-family="Inter">Você hoje</text><rect x="330" y="0" width="190" height="36" rx="18" fill="#ED742E"/><text x="425" y="24" fill="#fff" font-size="16" font-weight="700" text-anchor="middle" font-family="Inter">Você daqui 8 semanas.</text></svg><div style="display:flex;justify-content:space-between;color:#666;font-size:13px;white-space:nowrap;padding:0 0 0 20px"><span>Zero inglês.</span><span>Falando um pouco.</span><span>Inglês do dia-a-dia</span></div><button class="btn">Continuar</button>`;app.querySelector('.btn').onclick=go;return}
+if(s.t==="deps"){app.className='body top';const d=[["Rafaela Nascimento","@rafaelanascimento.silva01","Curso completo! O plano de estudo é claro e fácil de seguir. Aprendi muito em pouco tempo. Amei, grata pelo conteúdo!"],["Daniel Mendes","@daniel_1989oficial","Escolhi 6 das atividades do curso e a transformação é absurda. Agora me sinto muito mais confiante ao falar inglês. Recomendo demais! 🙏"],["Maria Santana","@maariaslv","💑 Eu e meu marido estamos seguindo o plano de estudo do curso há 11 dias. Já notamos uma grande diferença em nossa comunicação e compreensão. Estamos realizando nossas metas juntos!"],["Julia Souza","Advogada","Segui o plano de estudo do curso por 4 semanas, dedicando-me menos de 30 minutos por dia. Agora, é surreal o quanto meu inglês melhorou. Estou impressionada com os resultados! 😆"]];app.innerHTML=`<h2 style="margin-top:20px">Veja o relato de quem já acessou o plano de estudo...</h2><p class="sub">Hoje somos mais de 20.000 de usuários ativos e recebemos depoimentos diariamente de vidas transformadas através de nosso método.</p>${d.map(x=>`<div class="dep"><div class="st">★★★★★</div><h5>${x[0]}</h5><small>${x[1]}</small><p>${x[2]}</p><span class="tag">texto da referência, trocar por depoimento real</span></div>`).join('')}<button class="btn">Continuar</button>`;app.querySelector('.btn').onclick=go;return}
+if(s.t==="end"){app.innerHTML=`<h2>Fim dos prints enviados</h2><p class="sub">A próxima tela da referência (vídeo e oferta) ainda não foi enviada. Mande os prints que eu continuo daqui.</p><button class="btn">Recomeçar</button>`;app.querySelector('.btn').onclick=()=>{i=0;nome="";render()};return}
+}
+render();
+</script></body></html>
