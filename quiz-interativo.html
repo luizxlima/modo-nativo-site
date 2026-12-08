@@ -45,12 +45,22 @@ h2{font:800 24px/1.25 Inter;text-align:center;letter-spacing:-.4px}
 .pic{width:100%;border-radius:18px;display:block;margin-top:22px}
 .hl{background:#F7D867;font-size:26px;line-height:1.3;text-align:center;display:inline;padding:0 2px}
 .hlw{text-align:center;margin-top:12px}
-.audio{background:#F3EEE6;border-radius:16px;padding:24px 16px 24px 22px;margin-top:24px}
-
-.wa-play{background:none;border:0;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;width:28px;height:32px}
-.play{display:block;width:0;height:0;border-left:19px solid #8696A0;border-top:12px solid transparent;border-bottom:12px solid transparent}
-.play.pause{border:0;width:15px;height:22px;border-left:5px solid #8696A0;border-right:5px solid #8696A0}
-.wave .pr{position:absolute;left:0;top:50%;width:13px;height:13px;margin-top:-6.5px;transform:translateX(-50%);border-radius:50%;background:#8EC5E0;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.22)}
+.pv-audio{display:flex;align-items:center;gap:14px;background:#191d25;color:#fff;border-radius:18px;padding:16px 18px;margin:22px 0 16px}
+.pv-audio>div{min-width:0}
+.pv-play{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:#ff6b00;color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}
+.pv-play.on{animation:pvPing 1.2s infinite}
+@keyframes pvPing{0%{box-shadow:0 0 0 0 rgba(255,107,0,.55)}70%{box-shadow:0 0 0 14px rgba(255,107,0,0)}100%{box-shadow:0 0 0 0 rgba(255,107,0,0)}}
+.pv-audio strong{display:block;font-size:16px;line-height:1.3}
+.pv-audio small{display:block;font-size:15px;color:#c4c8d0;line-height:1.3;margin-top:2px}
+.pv-slow{margin-left:auto;flex:none;background:none;border:1px solid #4b5563;border-radius:999px;color:#e5e7eb;font:600 15px Inter,sans-serif;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.pv-slow.on{border-color:#ff6b00;color:#fff}
+.pv-opts{display:grid;gap:10px;margin-top:16px}
+.pv-opt{width:100%;text-align:left;min-height:56px;padding:14px 16px;border-radius:14px;background:#fff;border:1.5px solid #e5e0d6;font:600 16px/1.4 Inter,sans-serif;color:#191d25;cursor:pointer;display:flex;gap:12px;align-items:center;transition:border-color .15s,background .15s}
+.pv-opt span{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #d1cbbf}
+.pv-opt.sel{border-color:#ff6b00;background:#fff4ec}
+.pv-opt.sel span{border-color:#ff6b00;background:#ff6b00;box-shadow:inset 0 0 0 4px #fff4ec}
+.pv-opt:disabled{cursor:default;opacity:1}
+@media(max-width:400px){.pv-audio{gap:10px;padding:14px 12px}.pv-play{width:48px;height:48px;font-size:19px}.pv-audio strong{font-size:14.5px}.pv-audio small{font-size:13.5px}.pv-slow{font-size:13.5px;padding:7px 10px}}
 
 .video{background:#000;border-radius:18px;aspect-ratio:16/9;margin-top:22px;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;box-shadow:0 8px 24px rgba(0,0,0,.14)}
 .video video{width:100%;height:100%;display:block;object-fit:cover;cursor:pointer}
@@ -90,17 +100,6 @@ h2{font:800 24px/1.25 Inter;text-align:center;letter-spacing:-.4px}
 .dep small{color:#666;font-size:13px}
 .dep p{color:#666;font-size:16px;line-height:1.45;margin-top:10px}
 .tag{display:inline-block;background:#ffe3a3;color:#7a4b00;font-size:11px;border-radius:6px;padding:2px 6px;margin-top:6px}
-.bubble{background:#FFFEF6;border-radius:0 14px 14px 14px;padding:12px 10px 8px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.07);position:relative}
-.bubble:before{content:"";position:absolute;left:-10px;top:0;border-top:12px solid #FFFEF6;border-left:10px solid transparent}
-.bubble .col{flex:1;min-width:0}
-.bubble .wv2{display:flex;align-items:center;gap:8px}
-.wave{width:100%;display:flex;align-items:center;gap:2px;height:34px;position:relative;cursor:pointer;touch-action:none;user-select:none}
-.wave s{flex:1;min-width:2px;background:#D8CFC0;border-radius:3px;transition:background-color .06s}
-.wave s.on{background:#8EC5E0}
-.bubble .tm{font-size:12.5px;color:#777;margin:3px 0 0 0;font-variant-numeric:tabular-nums}
-.avw{position:relative;flex:none;width:54px;height:54px;margin-left:-3px}
-.av{width:54px;height:54px;border-radius:50%;object-fit:contain;background:#fff;padding:5px;border:1px solid #eee;display:block}
-.avw .mic{position:absolute;left:-7px;bottom:-2px;width:20px;height:26px;filter:drop-shadow(0 0 2px #FFFEF6)}
 </style></head><body>
 <div class="wrap"><div id="head"></div><div id="app" class="body"></div><div class="foot">© 2026 · Modo Nativo</div></div>
 <script>
@@ -150,149 +149,50 @@ const S=[
 let i=0;const app=document.getElementById('app'),head=document.getElementById('head');
 const txt=v=>typeof v==="function"?v():v;
 function header(s){const p=Math.round((i)/(S.length-1)*100);head.innerHTML=(s.logo?'<div class="logo"><img src="'+LOGO+'" alt="Modo Nativo"></div>':'')+(s.t==="end"?'':`<div class="barrow">${i>0?'<button class="back" onclick="voltar()" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>':''}<div class="bar"><b style="width:${Math.max(3,p)}%"></b></div></div>`)}
-let CUR=null,CUR_VID=null,RAF_ID=0,ACTX=null,RENDER_ID=0;
-const WAVE_CACHE={};
+let CUR=null,CUR_VID=null;
 function stopAud(){
-  try{if(RAF_ID){cancelAnimationFrame(RAF_ID);RAF_ID=0}}catch(e){}
   try{if(CUR){CUR.pause();CUR.currentTime=0;CUR=null}}catch(e){}
   try{if(CUR_VID){CUR_VID.pause();CUR_VID.currentTime=0;CUR_VID=null}}catch(e){}
 }
 function fmt(x){x=Math.max(0,Math.floor(x||0));const m=Math.floor(x/60),s=x%60;return m+':'+String(s).padStart(2,'0')}
-function placeholderBars(n){return Array.from({length:n},(_,k)=>6+((k*7)%9))}
-function decodeWaveBars(src,n){
-  if(WAVE_CACHE[src]) return Promise.resolve(WAVE_CACHE[src]);
-  return fetch(src).then(r=>{if(!r.ok)throw new Error('fetch');return r.arrayBuffer()}).then(buf=>{
-    const Ctx=window.AudioContext||window.webkitAudioContext;
-    if(!Ctx) throw new Error('no-ac');
-    ACTX=ACTX||new Ctx();
-    return new Promise((res,rej)=>{
-      const p=ACTX.decodeAudioData(buf,res,rej);
-      if(p&&typeof p.then==='function') p.then(res,rej);
-    });
-  }).then(ab=>{
-    const ch=ab.getChannelData(0),len=ch.length,step=Math.max(1,Math.floor(len/n)),raw=[];
-    let mx=0;
-    for(let b=0;b<n;b++){
-      const start=b*step,end=b===n-1?len:Math.min(len,start+step);
-      let sum=0;
-      for(let k=start;k<end;k++){const v=Math.abs(ch[k]);if(v>sum)sum=v}
-      raw.push(sum);
-      if(sum>mx) mx=sum;
-    }
-    const bars=raw.map(v=>Math.max(5,Math.round(5+(mx>0?(v/mx):0)*23)));
-    const data={bars,duration:ab.duration||0};
-    WAVE_CACHE[src]=data;
-    return data;
-  });
-}
-function player(src,rid){
-  const a=new Audio(src);a.preload='metadata';CUR=a;
-  const btn=document.getElementById('pl-btn'),pl=document.getElementById('pl'),pr=document.getElementById('pr'),tm=document.getElementById('tm'),wv=document.getElementById('wv');
-  let knownDur=0,pendingRatio=null,dragging=false;
-  const getDur=()=>Number.isFinite(a.duration)&&a.duration>0?a.duration:knownDur;
-  function paintProgress(ratio){
-    ratio=Math.max(0,Math.min(1,ratio||0));
-    pr.style.left=(ratio*100)+'%';
-    const bars=wv.querySelectorAll('s');
-    const activeCount=ratio<=0?0:(ratio>=1?bars.length:Math.max(1,Math.ceil(ratio*bars.length)));
-    bars.forEach((b,idx)=>b.classList.toggle('on',idx<activeCount));
-  }
-  function syncFrame(){
-    if(rid!==RENDER_ID||CUR!==a) return;
-    const d=getDur();
-    if(d>0){
-      paintProgress(a.currentTime/d);
-      tm.textContent=fmt(a.currentTime);
-    }
-    if(!a.paused&&!a.ended){
-      RAF_ID=requestAnimationFrame(syncFrame);
-    }else{
-      RAF_ID=0;
-    }
-  }
-  a.onloadedmetadata=()=>{
-    if(rid!==RENDER_ID||CUR!==a) return;
-    knownDur=a.duration||knownDur;
-    if(pendingRatio!=null&&knownDur>0){
-      a.currentTime=pendingRatio*knownDur;
-      paintProgress(pendingRatio);
-      tm.textContent=fmt(a.currentTime);
-      pendingRatio=null;
-    }else if(a.paused&&a.currentTime===0){
-      tm.textContent=fmt(knownDur);
-    }
+function bindPvAudio(src){
+  const a=new Audio(src);a.preload='auto';CUR=a;
+  const pl=document.getElementById('pl'),sl=document.getElementById('sl');
+  let slowMode=false;
+  const syncBtns=playing=>{
+    pl.textContent=playing?'❚❚':'▶';
+    pl.setAttribute('aria-label',playing?'Pausar áudio':'Ouvir o áudio');
+    pl.classList.toggle('on',playing);
+    sl.classList.toggle('on',playing&&slowMode);
   };
-  decodeWaveBars(src,40).then(data=>{
-    if(rid!==RENDER_ID||CUR!==a) return;
-    const bars=wv.querySelectorAll('s');
-    data.bars.forEach((h,idx)=>{if(bars[idx])bars[idx].style.height=h+'px'});
-    if(!knownDur&&data.duration>0){
-      knownDur=data.duration;
-      if(a.paused&&a.currentTime===0&&pendingRatio==null) tm.textContent=fmt(knownDur);
-    }
-  }).catch(()=>{});
-  function seekAtClientX(clientX){
-    const r=wv.getBoundingClientRect();
-    if(!r.width) return;
-    const ratio=Math.max(0,Math.min(1,(clientX-r.left)/r.width));
-    const d=getDur();
-    paintProgress(ratio);
-    if(d>0){
-      a.currentTime=ratio*d;
-      tm.textContent=fmt(a.currentTime);
-      pendingRatio=null;
-    }else{
-      pendingRatio=ratio;
-    }
-  }
-  const tog=()=>{
-    if(a.paused){
-      if(a.ended) a.currentTime=0;
-      const p=a.play();
-      pl.classList.add('pause');
-      btn.setAttribute('aria-label','Pausar áudio');
-      if(p&&typeof p.catch==='function') p.catch(()=>{pl.classList.remove('pause');btn.setAttribute('aria-label','Reproduzir áudio')});
-      RAF_ID=requestAnimationFrame(syncFrame);
-    }else{
+  const playAt=devagar=>{
+    const sameMode=slowMode===devagar;
+    if(!a.paused&&sameMode){
       a.pause();
-      pl.classList.remove('pause');
-      btn.setAttribute('aria-label','Reproduzir áudio');
-      if(RAF_ID){cancelAnimationFrame(RAF_ID);RAF_ID=0}
+      syncBtns(false);
+      return;
     }
+    slowMode=devagar;
+    a.pause();
+    a.currentTime=0;
+    a.playbackRate=devagar?0.75:1;
+    try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
+    syncBtns(true);
+    const p=a.play();
+    if(p&&typeof p.catch==='function') p.catch(()=>syncBtns(false));
   };
-  btn.onclick=tog;
-  wv.addEventListener('pointerdown',e=>{
-    dragging=true;
-    try{wv.setPointerCapture(e.pointerId)}catch(err){}
-    seekAtClientX(e.clientX);
+  a.onended=a.onerror=()=>syncBtns(false);
+  pl.onclick=()=>playAt(false);
+  sl.onclick=()=>playAt(true);
+}
+function bindPvOpts(){
+  const btns=[...app.querySelectorAll('.pv-opt')];let travado=false;
+  btns.forEach(b=>b.onclick=()=>{
+    if(travado) return;travado=true;
+    btns.forEach(x=>{x.classList.remove('sel');x.disabled=true});
+    b.classList.add('sel');
+    setTimeout(go,350);
   });
-  wv.addEventListener('pointermove',e=>{
-    if(!dragging) return;
-    seekAtClientX(e.clientX);
-  });
-  const endDrag=e=>{
-    if(!dragging) return;
-    dragging=false;
-    try{wv.releasePointerCapture(e.pointerId)}catch(err){}
-  };
-  wv.addEventListener('pointerup',endDrag);
-  wv.addEventListener('pointercancel',endDrag);
-  a.ontimeupdate=()=>{
-    if(rid!==RENDER_ID||CUR!==a||dragging) return;
-    const d=getDur();
-    if(d>0){
-      paintProgress(a.currentTime/d);
-      tm.textContent=a.paused&&a.currentTime===0?fmt(d):fmt(a.currentTime);
-    }
-  };
-  a.onended=()=>{
-    if(rid!==RENDER_ID||CUR!==a) return;
-    if(RAF_ID){cancelAnimationFrame(RAF_ID);RAF_ID=0}
-    pl.classList.remove('pause');
-    btn.setAttribute('aria-label','Reproduzir áudio');
-    paintProgress(0);
-    tm.textContent=fmt(getDur());
-  };
 }
 function voltar(){stopAud();try{speechSynthesis.cancel()}catch(e){}let j=i-1;while(j>0&&S[j].t==="load")j--;i=Math.max(0,j);render();window.scrollTo(0,0)}
 function go(){stopAud();try{speechSynthesis&&speechSynthesis.cancel()}catch(e){}i++;render();window.scrollTo(0,0)}
@@ -301,15 +201,14 @@ function bindSingle(){app.querySelectorAll('.opt').forEach(e=>e.onclick=()=>{e.c
 function bindRadio(){app.querySelectorAll('.opt').forEach(e=>e.onclick=()=>{e.classList.add('sel');setTimeout(go,350)})}
 function bindMulti(){const b=app.querySelector('.btn');app.querySelectorAll('.opt').forEach(e=>e.onclick=()=>{e.classList.toggle('sel');e.querySelector('.chk').textContent=e.classList.contains('sel')?'✓':'';b.disabled=!app.querySelector('.opt.sel')});b.onclick=go}
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
-function wave(){return placeholderBars(40).map(h=>`<s style="height:${h}px"></s>`).join('')}
 function curve(id,pts){return pts}
-function render(){stopAud();const rid=++RENDER_ID;const s=S[i];header(s);app.className='body';
+function render(){stopAud();const s=S[i];header(s);app.className='body';
 if(s.t==="cover"){app.className='body top cover';app.innerHTML=`<h1 style="text-align:center;margin-top:26px">Teste gratuito<br>de inglês</h1><img src="${IM.mockup}" alt=""><h3>E ainda ganhe um plano de estudo personalizado</h3><p>Faça o <b><i><u>teste interativo</u></i></b> para descobrir como está seu inglês e ganhe um <b>plano de estudo personalizado...</b></p><small>Toque no botão abaixo:</small><button class="btn">Continuar</button>`;app.querySelector('.btn').onclick=go;return}
 if(s.t==="single"||s.t==="radio"){app.innerHTML=`<h2>${txt(s.q)}</h2>${s.s?`<p class="sub ${s.it?'it':''}">${s.s}</p>`:''}<div class="opts">${optHTML(s.o,s.t)}</div>`;s.t==="radio"?bindRadio():bindSingle();return}
 if(s.t==="multi"){app.innerHTML=`<h2 style="${s.w?'font-weight:600':''}">${txt(s.q)}</h2>${s.s?`<p class="sub">${s.s}</p>`:''}<div class="opts">${optHTML(s.o,"multi")}</div><button class="btn" disabled>Continuar</button>`;bindMulti();return}
 if(s.t==="img"){app.className='body top';app.innerHTML=`<h2 style="margin-top:20px">Exercício interativo de imagens</h2><p class="sub it">Selecione a opção que represente a imagem:</p><img class="pic" src="${IM[s.img]}" alt=""><div class="opts" style="margin-top:10px">${optHTML(s.o)}</div>`;bindSingle();return}
 if(s.t==="tr"){app.innerHTML=`<h2>Escolha a opção correta da tradução do texto abaixo.</h2><div class="hlw"><span class="hl">${s.hl}</span></div><div class="opts">${optHTML(s.o)}</div>`;bindSingle();return}
-if(s.t==="au"){app.innerHTML=`<h2>Vamos ver como está sua compreensão do inglês</h2><p class="sub">Toque no "play" para escutar o áudio abaixo e selecione a tradução correta:</p><div class="audio"><div class="bubble"><button type="button" class="wa-play" id="pl-btn" aria-label="Reproduzir áudio"><span class="play" id="pl"></span></button><div class="col"><div class="wave" id="wv">${wave()}<span class="pr" id="pr"></span></div><div class="tm" id="tm">0:00</div></div><span class="avw"><img class="av" src="${LOGO}" alt="Modo Nativo"><svg class="mic" viewBox="0 0 18 28" aria-hidden="true"><rect x="5" y="1" width="8" height="15" rx="4" fill="#8EC5E0"/><path d="M2 12a7 7 0 0 0 14 0" fill="none" stroke="#8EC5E0" stroke-width="2.2" stroke-linecap="round"/><rect x="8" y="19" width="2.2" height="7" rx="1" fill="#8EC5E0"/></svg></span></div></div><div class="opts">${optHTML(s.o)}</div>`;player(AUD[s.aud],rid);bindSingle();return}
+if(s.t==="au"){app.innerHTML=`<h2>Vamos ver como está sua compreensão do inglês</h2><p class="sub">Toque no "play" para escutar o áudio abaixo e selecione a tradução correta:</p><div class="pv-audio"><button type="button" class="pv-play" id="pl" aria-label="Ouvir o áudio">▶</button><div><strong>Toque para ouvir o nativo</strong><small>Pode ouvir quantas vezes quiser</small></div><button type="button" class="pv-slow" id="sl">🐢 Devagar</button></div><div class="pv-opts">${s.o.map((t,k)=>`<button type="button" class="pv-opt" data-k="${k}"><span></span>${t}</button>`).join('')}</div>`;bindPvAudio(AUD[s.aud]);bindPvOpts();return}
 if(s.t==="vid"){app.className='body top';const icoPlay='<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';const icoPlaySm='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';const icoPauseSm='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';const icoVol='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';const icoMute='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';app.innerHTML=`<h2 style="margin-top:20px">Assista ao trecho da série abaixo...</h2><p class="sub">Toque no vídeo para assistir e depois responda a alternativa correta:</p><div class="video" id="vd"><video id="vvid" src="${VID_SERIE}" poster="${POSTER}" playsinline preload="metadata"></video><button class="pb" id="vpb" type="button" aria-label="Reproduzir vídeo">${icoPlay}</button><div class="vbar" id="vbar"><div class="vprog" id="vprog"><div class="vtrack"><div class="vfill" id="vfill"></div><div class="vthumb" id="vthumb"></div></div></div><div class="vctl"><div class="vctl-l"><button class="vbtn" id="vic" type="button" aria-label="Play ou pausa">${icoPlaySm}</button><button class="vbtn" id="vmute" type="button" aria-label="Silenciar ou ativar som">${icoVol}</button><span id="vtm">0:00 / 0:10</span></div></div></div></div><div class="opts" style="margin-top:10px">${optHTML(s.o)}</div>`;const vd=document.getElementById('vd'),v=document.getElementById('vvid'),pb=document.getElementById('vpb'),ic=document.getElementById('vic'),mt=document.getElementById('vmute'),tm=document.getElementById('vtm'),fill=document.getElementById('vfill'),thumb=document.getElementById('vthumb'),prog=document.getElementById('vprog');CUR_VID=v;const updUI=()=>{const d=v.duration||10,c=v.currentTime||0,pct=Math.max(0,Math.min(100,(c/d)*100));fill.style.width=pct+'%';thumb.style.left=pct+'%';tm.textContent=fmt(c)+' / '+fmt(d)};const toggle=()=>{if(v.paused){v.play().catch(()=>{})}else{v.pause()}};v.onclick=toggle;pb.onclick=e=>{e.stopPropagation();toggle()};ic.onclick=e=>{e.stopPropagation();toggle()};mt.onclick=e=>{e.stopPropagation();v.muted=!v.muted;mt.innerHTML=v.muted?icoMute:icoVol};v.onplay=()=>{vd.classList.add('playing');ic.innerHTML=icoPauseSm};v.onpause=()=>{vd.classList.remove('playing');ic.innerHTML=icoPlaySm};v.onended=()=>{vd.classList.remove('playing');ic.innerHTML=icoPlaySm;updUI()};v.onloadedmetadata=updUI;v.ontimeupdate=updUI;let dragging=false;const seekAt=cx=>{const r=prog.getBoundingClientRect();const pct=Math.max(0,Math.min(1,(cx-r.left)/Math.max(1,r.width)));v.currentTime=pct*(v.duration||10);updUI()};prog.addEventListener('pointerdown',e=>{e.stopPropagation();dragging=true;prog.setPointerCapture&&prog.setPointerCapture(e.pointerId);seekAt(e.clientX)});prog.addEventListener('pointermove',e=>{if(!dragging)return;e.stopPropagation();seekAt(e.clientX)});prog.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;e.stopPropagation()});prog.addEventListener('pointercancel',()=>{dragging=false});prog.onclick=e=>e.stopPropagation();document.getElementById('vbar').onclick=e=>e.stopPropagation();updUI();bindSingle();return}
 if(s.t==="name"){app.innerHTML=`<h2>Muito bom, já estamos preparando seu plano de estudo...</h2><p class="sub">Antes de prosseguirmos, me diga seu nome:</p><input class="inp" placeholder="Coloque seu nome aqui"><button class="btn">Continuar</button>`;const inp=app.querySelector('.inp');app.querySelector('.btn').onclick=()=>{nome=inp.value.trim()||"Você";go()};return}
 if(s.t==="info"){app.className='body top';app.innerHTML=`<img src="${IM.cerebro}" style="display:block;width:310px;max-width:70%;border-radius:18px;margin:16px auto 0"><h2 style="margin-top:20px">${N()}, o seu plano de estudos está sendo desenvolvido baseado nas suas respostas.</h2><p class="sub" style="margin-top:22px">Método de aprendizagem acelerada desenvolvido em Harvard comprova que pessoas que aprendem inglês com técnicas de Neurociência aceleram seu aprendizado em até 10x.</p><button class="btn">Continuar</button>`;app.querySelector('.btn').onclick=go;return}
