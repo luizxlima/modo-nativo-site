@@ -41,7 +41,7 @@ h2{font:800 24px/1.25 Inter;text-align:center;letter-spacing:-.4px}
 .cover h3{font:700 30px/1.25 Poppins;text-align:center;margin-top:24px}
 .cover p{font:400 22px/1.35 Poppins;text-align:center;margin-top:14px}
 .cover small{display:block;text-align:center;font-size:16px;margin-top:18px}
-.cover img{display:block;width:100%;max-width:500px;margin:26px auto 0;}
+.cover img{display:block;width:100%;max-width:100%;height:auto;margin:26px auto 0;background:none;border:0;border-radius:0;box-shadow:none}
 .pic{width:100%;border-radius:18px;display:block;margin-top:22px}
 .hl{background:#F7D867;font-size:26px;line-height:1.3;text-align:center;display:inline;padding:0 2px}
 .hlw{text-align:center;margin-top:12px}
@@ -95,7 +95,7 @@ const LOGO="/assets/quiz-interativo/img/logo-modo-nativo.webp";
 const AUD={"a1": "/assets/quiz-interativo/audio/audio-1.mp3", "a2": "/assets/quiz-interativo/audio/audio-2.mp3", "a3": "/assets/quiz-interativo/audio/audio-3.mp3", "serie": "/assets/quiz-interativo/audio/audio-serie.mp3"};
 const VID_SERIE="/assets/quiz-interativo/video/serie-secret-keeper.mp4";
 const POSTER="/assets/quiz-interativo/video/serie-secret-keeper-capa.jpg";
-const IM={"mockup": "/assets/quiz-interativo/img/mockup.jpg", "ex1": "/assets/quiz-interativo/img/ex1.jpg", "ex2": "/assets/quiz-interativo/img/ex2.jpg", "ex3": "/assets/quiz-interativo/img/ex3.jpg", "cerebro": "/assets/quiz-interativo/img/cerebro.jpg", "icone": "/assets/quiz-interativo/img/icone.jpg"};
+const IM={"ex1": "/assets/quiz-interativo/img/ex1.jpg", "ex2": "/assets/quiz-interativo/img/ex2.jpg", "ex3": "/assets/quiz-interativo/img/ex3.jpg", "cerebro": "/assets/quiz-interativo/img/cerebro.jpg", "icone": "/assets/quiz-interativo/img/icone.jpg"};
 let nome="";
 const N=()=>nome||"Você";
 const S=[
@@ -199,7 +199,7 @@ function bindMulti(){const b=app.querySelector('.btn');app.querySelectorAll('.op
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 function curve(id,pts){return pts}
 function render(){stopAud();const s=S[i];header(s);app.className='body';
-if(s.t==="cover"){app.className='body top cover';app.innerHTML=`<h1 style="text-align:center;margin-top:26px">Teste gratuito<br>de inglês</h1><img src="${IM.mockup}" alt=""><h3>E ainda ganhe um plano de estudo personalizado</h3><p>Faça o <b><i><u>teste interativo</u></i></b> para descobrir como está seu inglês e ganhe um <b>plano de estudo personalizado...</b></p><small>Toque no botão abaixo:</small><button class="btn">Continuar</button>`;app.querySelector('.btn').onclick=go;return}
+if(s.t==="cover"){app.className='body top cover';app.innerHTML=`<h1 style="text-align:center;margin-top:26px">Teste gratuito<br>de inglês</h1><img src="assets/quiz-interativo/capa-dispositivos.webp" alt="Plataforma Modo Nativo em computador, notebook, tablet e celular" width="1200" height="675" fetchpriority="high"><h3>E ainda ganhe um plano de estudo personalizado</h3><p>Faça o <b><i><u>teste interativo</u></i></b> para descobrir como está seu inglês e ganhe um <b>plano de estudo personalizado...</b></p><small>Toque no botão abaixo:</small><button class="btn">Continuar</button>`;app.querySelector('.btn').onclick=go;return}
 if(s.t==="single"||s.t==="radio"){app.innerHTML=`<h2>${txt(s.q)}</h2>${s.s?`<p class="sub ${s.it?'it':''}">${s.s}</p>`:''}<div class="opts">${optHTML(s.o,s.t)}</div>`;s.t==="radio"?bindRadio():bindSingle();return}
 if(s.t==="multi"){app.innerHTML=`<h2 style="${s.w?'font-weight:600':''}">${txt(s.q)}</h2>${s.s?`<p class="sub">${s.s}</p>`:''}<div class="opts">${optHTML(s.o,"multi")}</div><button class="btn" disabled>Continuar</button>`;bindMulti();return}
 if(s.t==="img"){app.className='body top';app.innerHTML=`<h2 style="margin-top:20px">Exercício interativo de imagens</h2><p class="sub it">Selecione a opção que represente a imagem:</p><img class="pic" src="${IM[s.img]}" alt=""><div class="opts" style="margin-top:10px">${optHTML(s.o)}</div>`;bindSingle();return}
