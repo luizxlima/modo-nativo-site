@@ -9,8 +9,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:clip}
-body{background:#FAF8F3;font-family:Inter,system-ui,sans-serif;color:#0b0b0b;min-height:100vh}
-.wrap{max-width:540px;margin:0 auto;padding:18px 18px 70px;min-height:100vh;display:flex;flex-direction:column}
+body{background:#FAF8F3;font-family:Inter,system-ui,sans-serif;color:#0b0b0b;min-height:100dvh}
+.wrap{max-width:540px;margin:0 auto;padding:18px 18px 70px;min-height:100dvh;display:flex;flex-direction:column}
 .logo{height:110px;display:flex;align-items:center;justify-content:center}
 .logo img{height:88px;width:auto;display:block}
 .logo i{font-style:normal;background:#d6334d;color:#fff;font-size:10px;padding:3px 5px;border-radius:4px;margin-left:2px;vertical-align:top}
@@ -37,11 +37,13 @@ h2{font:800 24px/1.25 Inter;text-align:center;letter-spacing:-.4px}
 .btn{display:block;width:100%;background:#ED742E;color:#fff;border:0;border-radius:16px;padding:22px;font:500 19px Inter;margin-top:30px;cursor:pointer}
 .btn:disabled{opacity:.55;cursor:default}
 .foot{padding:18px 0;text-align:center;font-size:12px;color:#666}
-.cover h1{font:700 44px/1.05 Poppins;letter-spacing:-1px}
+.cover h1{font:700 44px/1.05 Poppins;letter-spacing:-1px;text-align:center;margin-top:26px}
 .cover h3{font:700 30px/1.25 Poppins;text-align:center;margin-top:24px}
 .cover p{font:400 22px/1.35 Poppins;text-align:center;margin-top:14px}
 .cover small{display:block;text-align:center;font-size:16px;margin-top:18px}
 .cover img{display:block;width:100%;max-width:100%;height:auto;margin:26px auto 0;background:none;border:0;border-radius:0;box-shadow:none}
+@media(max-width:480px){.wrap.is-cover{padding:12px 18px 16px}.wrap.is-cover .barrow{margin-top:0;padding-left:0}.wrap.is-cover .body.cover{padding:16px 0 0}.wrap.is-cover .cover h1{font-size:34px;line-height:1.05;margin-top:0}.wrap.is-cover .cover img{width:100%;max-height:34vh;max-height:34dvh;object-fit:contain;margin:12px auto 0}.wrap.is-cover .cover h3{font-size:24px;line-height:1.15;margin-top:14px}.wrap.is-cover .cover p{font-size:16px;line-height:1.35;margin-top:12px}.wrap.is-cover .cover small{display:none}.wrap.is-cover .cover .btn{width:100%;height:56px;padding:0 20px;margin-top:16px;display:flex;align-items:center;justify-content:center}.wrap.is-cover .foot{padding:10px 0 4px}}
+@media(max-width:480px) and (max-height:699px){.wrap.is-cover .cover .btn{position:sticky;bottom:12px;z-index:10;box-shadow:0 8px 22px rgba(237,116,46,.28)}}
 .pic{width:100%;border-radius:18px;display:block;margin-top:22px}
 .hl{background:#F7D867;font-size:26px;line-height:1.3;text-align:center;display:inline;padding:0 2px}
 .hlw{text-align:center;margin-top:12px}
@@ -345,8 +347,8 @@ function bindRadio(){app.querySelectorAll('.opt').forEach(e=>e.onclick=()=>{e.cl
 function bindMulti(){const b=app.querySelector('.btn');app.querySelectorAll('.opt').forEach(e=>e.onclick=()=>{e.classList.toggle('sel');e.querySelector('.chk').textContent=e.classList.contains('sel')?'✓':'';b.disabled=!app.querySelector('.opt.sel')});b.onclick=()=>{if(S[i]&&S[i].key)respostas[S[i].key]=[...app.querySelectorAll('.opt.sel .tx')].map(x=>x.textContent.trim());go()}}
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 function curve(id,pts){return pts}
-function render(){stopAud();const s=S[i];document.querySelector('.wrap').classList.toggle('is-end',s.t==="end");header(s);app.className='body';
-if(s.t==="cover"){app.className='body top cover';app.innerHTML=`<h1 style="text-align:center;margin-top:26px">Teste gratuito<br>de inglês</h1><img src="assets/quiz-interativo/capa-dispositivos.webp" alt="Plataforma Modo Nativo em computador, notebook, tablet e celular" width="1200" height="675" fetchpriority="high"><h3>E ainda ganhe um plano de estudo personalizado</h3><p>Faça o <b><i><u>teste interativo</u></i></b> para descobrir como está seu inglês e ganhe um <b>plano de estudo personalizado...</b></p><small>Toque no botão abaixo:</small><button class="btn">Continuar</button>`;app.querySelector('.btn').onclick=go;return}
+function render(){stopAud();const s=S[i];const wr=document.querySelector('.wrap');wr.classList.toggle('is-end',s.t==="end");wr.classList.toggle('is-cover',s.t==="cover");header(s);app.className='body';
+if(s.t==="cover"){app.className='body top cover';app.innerHTML=`<h1>Teste gratuito<br>de inglês</h1><img src="assets/quiz-interativo/capa-dispositivos.webp" alt="Plataforma Modo Nativo em computador, notebook, tablet e celular" width="1200" height="675" fetchpriority="high"><h3>E ainda ganhe um plano de estudo personalizado</h3><p>Faça o <b><i><u>teste interativo</u></i></b> para descobrir como está seu inglês e ganhe um <b>plano de estudo personalizado...</b></p><small>Toque no botão abaixo:</small><button class="btn">Continuar</button>`;app.querySelector('.btn').onclick=go;return}
 if(s.t==="single"||s.t==="radio"){app.innerHTML=`<h2>${txt(s.q)}</h2>${s.s?`<p class="sub ${s.it?'it':''}">${s.s}</p>`:''}<div class="opts">${optHTML(s.o,s.t)}</div>`;s.t==="radio"?bindRadio():bindSingle();return}
 if(s.t==="multi"){app.innerHTML=`<h2 style="${s.w?'font-weight:600':''}">${txt(s.q)}</h2>${s.s?`<p class="sub">${s.s}</p>`:''}<div class="opts">${optHTML(s.o,"multi")}</div><button class="btn" disabled>Continuar</button>`;bindMulti();return}
 if(s.t==="img"){app.className='body top';app.innerHTML=`<h2 style="margin-top:20px">Exercício interativo de imagens</h2><p class="sub it">Selecione a opção que represente a imagem:</p><img class="pic" src="${IM[s.img]}" alt=""><div class="opts" style="margin-top:10px">${optHTML(s.o)}</div>`;bindSingle();return}
