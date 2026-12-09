@@ -960,17 +960,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     };
     fire('lead',payload);
     dispararEventoWebhook("mn_diagnostico_webhook_lead_sent", payload);
-    try {
-      if (sessionStorage.getItem("mn_diagnostico_complete_registration") !== "1") {
-        sessionStorage.setItem("mn_diagnostico_complete_registration", "1");
-        if (typeof window.fbq === "function") {
-          fbq('track', 'CompleteRegistration', {
-            content_name: 'Avaliacao Modo Nativo',
-            status: 'inscricao-prova'
-          });
-        }
-      }
-    } catch (pixelErr) {}
     next(); return false;
   }
 

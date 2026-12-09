@@ -562,7 +562,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             <div class="mt-6 max-w-lg mx-auto">
               <a
-                id="btn-garantir-bolsa-topo"
+                id="ck"
                 href="#"
                 class="cta-checkout-plano w-full px-6 sm:px-10 py-4 min-h-[56px] inline-flex items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer"
               >
@@ -654,7 +654,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </p>
 
                 <a
-                  id="btn-comecar-plano-1"
+                  id="ck2"
                   href="#"
                   class="cta-checkout-plano w-full px-5 sm:px-8 py-4 min-h-[56px] mt-6 inline-flex items-center justify-center text-[15px] sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer"
                 >
@@ -1042,7 +1042,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 </p>
 
                 <a
-                  id="btn-comecar-plano-2"
+                  id="ck3"
                   href="#"
                   class="cta-checkout-plano w-full sm:w-auto px-8 sm:px-10 py-4 min-h-[56px] mt-6 inline-flex items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer"
                 >
@@ -2311,9 +2311,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             pagina: "/prova-bolsa",
             id_sessao: idSessao
           });
-          if (typeof window.fbq === "function") {
-            window.fbq("track", "Lead", { content_name: "prova-bolsa" }, { eventID: idSessao });
-          }
         }
 
         abrirTelaVideo();
@@ -2903,15 +2900,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     }
 
+    var icEnviado = false;
     document.querySelectorAll(".cta-checkout-plano").forEach(function (el) {
       el.addEventListener("click", function () {
         atualizarBotoesCheckout();
-        dispararDataLayer({
-          event: "initiate_checkout",
-          origem: "prova-bolsa",
-          value: 29.90,
-          currency: "BRL"
-        });
+        var jaEnviouIc = icEnviado;
+        try {
+          if (sessionStorage.getItem("mn_provabolsa_ic_enviado") === "1") {
+            jaEnviouIc = true;
+          }
+        } catch (e) {}
+        if (!jaEnviouIc) {
+          icEnviado = true;
+          try {
+            sessionStorage.setItem("mn_provabolsa_ic_enviado", "1");
+          } catch (e) {}
+          dispararDataLayer({
+            event: "initiate_checkout",
+            origem: "prova-bolsa",
+            value: 29.90,
+            currency: "BRL"
+          });
+        }
       });
     });
   })();

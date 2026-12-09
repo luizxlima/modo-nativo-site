@@ -1820,12 +1820,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         try {
           if (sessionStorage.getItem("mn_prova_complete_registration") !== "1") {
             sessionStorage.setItem("mn_prova_complete_registration", "1");
-            if (typeof window.fbq === "function") {
-              fbq('track', 'CompleteRegistration', {
-                content_name: 'Prova Modo Nativo',
-                status: 'inscricao-prova'
-              });
-            }
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ event: "lead", origem: "prova", pagina: "/prova", id_sessao: idSessao });
           }
         } catch (pixelErr) {}
 

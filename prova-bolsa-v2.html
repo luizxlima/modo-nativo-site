@@ -876,7 +876,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <!-- f) BOTÃO DE CHECKOUT -->
               <div class="mt-8 text-center">
                 <a
-                  id="btn-checkout-v2-1"
+                  id="ck"
                   href="#"
                   class="cta-checkout-plano w-full px-6 sm:px-10 py-4 min-h-[56px] inline-flex items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer"
                 >
@@ -972,7 +972,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             <div class="mt-8 max-w-lg mx-auto text-center">
               <a
-                id="btn-checkout-v2-2"
+                id="ck2"
                 href="#"
                 class="cta-checkout-plano w-full px-6 sm:px-10 py-4 min-h-[56px] inline-flex items-center justify-center text-base sm:text-lg font-black text-[#080809] bg-[#00d254] hover:bg-[#00b849] rounded-full shadow-[0_0_30px_rgba(0,210,84,0.4)] hover:shadow-[0_0_40px_rgba(0,210,84,0.6)] transform hover:-translate-y-0.5 transition-all text-center tracking-tight cursor-pointer"
               >
@@ -2238,9 +2238,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             pagina: "/prova-bolsa-v2",
             id_sessao: idSessao
           });
-          if (typeof window.fbq === "function") {
-            window.fbq("track", "Lead", { content_name: ORIGEM_PAGINA }, { eventID: idSessao });
-          }
         }
 
         abrirTelaAnalise();
@@ -2375,11 +2372,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         origem: ORIGEM_PAGINA,
         pagina: "/prova-bolsa-v2"
       });
-      if (typeof window.fbq === "function") {
-        try {
-          window.fbq("trackCustom", nomeEvento, { content_name: ORIGEM_PAGINA });
-        } catch (e) {}
-      }
     }
 
     function registrarVideoPlay() {
@@ -2705,23 +2697,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     }
 
+    var icEnviadoV2 = false;
     document.querySelectorAll(".cta-checkout-plano").forEach(function (el) {
       el.addEventListener("click", function () {
         atualizarBotoesCheckout();
-        dispararDataLayer({
-          event: "initiate_checkout",
-          origem: ORIGEM_PAGINA,
-          value: 29.90,
-          currency: "BRL"
-        });
-        if (typeof window.fbq === "function") {
+        var jaEnviouIc = icEnviadoV2;
+        try {
+          if (sessionStorage.getItem("mn_provabolsa_v2_ic_enviado") === "1") {
+            jaEnviouIc = true;
+          }
+        } catch (e) {}
+        if (!jaEnviouIc) {
+          icEnviadoV2 = true;
           try {
-            window.fbq("track", "InitiateCheckout", {
-              content_name: ORIGEM_PAGINA,
-              value: 29.90,
-              currency: "BRL"
-            });
+            sessionStorage.setItem("mn_provabolsa_v2_ic_enviado", "1");
           } catch (e) {}
+          dispararDataLayer({
+            event: "initiate_checkout",
+            origem: ORIGEM_PAGINA,
+            value: 29.90,
+            currency: "BRL"
+          });
         }
       });
     });
