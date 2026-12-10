@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-M2Q6K5BN');</script>
+<!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bolsa aprovada | Plataforma | Modo Nativo</title>
+  <meta name="theme-color" content="#111212">
+  <meta name="description" content="Sua bolsa de 100% no curso Do Zero à Conversação foi aprovada. Pague a taxa única de matrícula e comece hoje.">
+  <link rel="icon" href="/favicon.ico">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+  <style>
+    /* Mesmo fundo e efeitos da home modonativo.me */
+    :root {
+      --bg:          #111212;
+      --bg-2:        #161715;
+      --panel:       linear-gradient(135deg, #22221f, #171817);
+      --line:        #ffffff12;
+      --muted:       #a4a5a6;
+      --orange:      #ff762b;
+      --white:       #f5f5f1;
+      --green:       #4ade80;
+      --font-title:  'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body:   'Inter', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body); font-size: 1rem; line-height: 1.6;
+      background: var(--bg); color: var(--white);
+      min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: var(--font-title); letter-spacing: -0.03em; }
+    strong { font-weight: 700; color: #fff; }
+    a { color: inherit; }
+
+    /* Barra de progresso no topo */
+    .progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--orange); z-index: 100; box-shadow: 0 0 12px var(--orange); }
+
+    .section { padding: 96px 0; position: relative; overflow: hidden; }
+    .container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
+
+    .eyebrow {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 1rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #b1b2b0; margin-bottom: 18px;
+    }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px #ff762b66; }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; text-align: center;
+      line-height: 1.15; margin-bottom: 16px; color: var(--white);
+    }
+    .section-title span { color: var(--orange); }
+    .section-lead { text-align: center; color: var(--muted); font-size: 1.05rem; margin: 0 auto 44px; max-width: 640px; }
+
+    /* Botão: todos iguais, com o brilho da home */
+    .btn-cta {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      width: 100%; max-width: 420px; margin: 0 auto; padding: 18px 26px;
+      background: linear-gradient(110deg, #ff9144, #ff611f); border: 1px solid #ff9a67; border-radius: 10px;
+      color: #18100c; text-decoration: none; text-align: center;
+      font-family: var(--font-title); font-size: 1.1rem; font-weight: 800; letter-spacing: 0.3px; text-transform: uppercase;
+      box-shadow: 0 5px 30px #ff762b26; transition: transform .25s, box-shadow .25s; cursor: pointer;
+    }
+    .btn-cta::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(110deg, transparent 20%, #ffffff60, transparent 80%);
+      transform: translateX(-160%) skewX(-20deg); animation: shine 6s infinite;
+    }
+    .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 40px #ff762b55; }
+    .btn-cta i { font-size: 1.4rem; }
+    @keyframes shine { 0%, 65% { transform: translateX(-160%) skewX(-20deg); } 85%, 100% { transform: translateX(160%) skewX(-20deg); } }
+
+    /* Topo */
+    .hero { padding: 36px 0 72px; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero-content { text-align: center; max-width: 860px; margin: 0 auto; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; text-decoration: none; color: var(--white); }
+    .brand img { width: 44px; height: auto; }
+    .brand span { font-family: var(--font-title); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .hero h1 { font-size: clamp(2.1rem, 4.5vw, 3.6rem); font-weight: 700; line-height: 1.1; margin-bottom: 8px; color: var(--white); }
+    .hero h1 span { color: var(--orange); }
+
+    .hero-visual { position: relative; isolation: isolate; width: min(440px, 100%, calc((100dvh - 120px) * 0.5625)); margin: 26px auto 26px; }
+    .hero-glow { position: absolute; inset: -90px; z-index: -2; background: radial-gradient(ellipse, #ff70242b, transparent 65%); animation: breathe 8s ease-in-out infinite; }
+    .orbit { position: absolute; z-index: -1; left: 50%; top: 50%; border: 1px solid #ff782517; border-radius: 50%; width: 520px; height: 520px; transform: translate(-50%, -50%); }
+    .orbit-two { width: 640px; height: 640px; border-style: dashed; border-color: #ff782522; animation: spin 100s linear infinite; }
+    @keyframes breathe { 50% { opacity: .55; transform: scale(.9); } }
+    @keyframes spin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    /* Player de VSL (skill vsl-player): vertical, cabe na altura da tela, até 440px */
+    .vsl-wrap { width: 100%; }
+    .vsl-wrap .vslp { border: 1px solid #ffffff1f; }
+    /* botão de som escuro: o começo do vídeo é claro e o botão branco some */
+    .vsl-wrap .vslp__sound { background: rgba(17,18,18,.6); border-color: #ff762b99; }
+    .hero-text { font-size: 1.05rem; color: var(--muted); margin: 20px auto 22px; line-height: 1.6; max-width: 620px; }
+    .hero-text .destaque { color: var(--orange); font-weight: 800; }
+    .preco-tag { color: #18100c; background: var(--orange); padding: 2px 8px; border-radius: 6px; font-weight: 800; white-space: nowrap; }
+
+    .bonus-box { max-width: 620px; margin: 0 auto; padding: 18px 22px; text-align: center; border-radius: 14px; border: 1px solid #ff78258c; background: linear-gradient(135deg, #27251f, #191b18); box-shadow: 0 20px 60px #0004; }
+    .bonus-box p { font-size: 1.05rem; line-height: 1.55; color: #ddd; }
+    .bonus-box strong { color: var(--orange); }
+
+    /* Faixa que corre (ticker da home) */
+    .ticker { overflow: hidden; border-bottom: 1px solid var(--line); padding: 20px 0; background: #151615; }
+    .ticker-track { width: max-content; display: flex; animation: marquee 40s linear infinite; }
+    .ticker-group { display: flex; align-items: center; gap: 44px; padding-right: 44px; }
+    .ticker span { font-size: 1rem; letter-spacing: 0.2em; color: #8c8c88; white-space: nowrap; text-transform: uppercase; }
+    .ticker b { color: var(--orange); font-size: 1.4rem; font-weight: 400; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* Benefícios */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .feature-item {
+      display: flex; align-items: center; gap: 14px; padding: 18px 22px;
+      border: 1px solid var(--line); border-radius: 10px;
+      background: linear-gradient(120deg, #ffffff06, transparent);
+      transition: border-color .3s, transform .3s;
+    }
+    .feature-item:hover { border-color: #ff78255f; transform: translateY(-2px); }
+    .feature-item i {
+      flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--orange); background: #ff762b1f; border: 1px solid #ff78254f;
+    }
+    .feature-item span { font-weight: 500; font-size: 1rem; color: #e6e6e1; }
+
+    /* Oferta */
+    .offer-section { background: radial-gradient(ellipse at 65% 35%, #ff782510, transparent 55%), var(--bg-2); border-block: 1px solid var(--line); }
+    .pricing-card {
+      position: relative; max-width: 600px; margin: 0 auto; padding: 46px 40px 36px; text-align: center;
+      border: 1px solid #ff78258c; border-radius: 16px;
+      background: linear-gradient(135deg, #27251f, #191b18); box-shadow: 0 20px 100px #0005;
+    }
+    .offer-badge {
+      position: absolute; top: -15px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+      background: var(--orange); color: #221207; padding: 5px 16px; border-radius: 6px;
+      font-family: var(--font-title); font-size: 1rem; font-weight: 800; letter-spacing: 0.06em;
+    }
+    .preco-de { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #ffffff1c; text-align: left; color: var(--muted); }
+    .preco-de s { color: #8a8a86; white-space: nowrap; }
+    .preco-de .zero { color: var(--green); font-weight: 800; white-space: nowrap; }
+    .price-title { font-size: 1.5rem; font-weight: 800; margin: 26px 0 4px; color: var(--white); }
+    .price-value { font-family: var(--font-title); font-size: 4.6rem; font-weight: 700; letter-spacing: -0.05em; color: var(--orange); line-height: 1.1; }
+    .price-value .moeda { font-size: 1.5rem; letter-spacing: 0; margin-right: 6px; vertical-align: top; position: relative; top: 14px; }
+    .price-value .cent { font-size: 2rem; letter-spacing: -0.02em; }
+    .price-note { font-size: 1rem; color: var(--muted); margin: 4px 0 24px; }
+    .secure-checkout { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 18px 0 4px; color: #c2c2b8; font-size: 1rem; }
+    .secure-checkout i { color: var(--green); font-size: 1.15rem; }
+    .checklist-compact { list-style: none; text-align: left; margin: 24px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
+    .checklist-compact li { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: 1rem; color: #cfcfca; }
+    .checklist-compact li i { color: var(--orange); font-size: 1.3rem; margin-top: 1px; }
+
+    /* Depoimentos: fundo pontilhado da home */
+    .reviews-section {
+      background: radial-gradient(ellipse at 50% 85%, #ff762b0c, transparent 65%), radial-gradient(#ff762b13 .8px, transparent .8px);
+      background-size: auto, 25px 25px;
+    }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .testimonial-card {
+      display: flex; flex-direction: column; gap: 16px; padding: 28px;
+      background: linear-gradient(135deg, #20201fee, #171817f5); border: 1px solid #ffffff13; border-radius: 20px;
+      transition: border-color .2s;
+    }
+    .testimonial-card:hover { border-color: #ff762b60; }
+    .stars { color: #FFB400; font-size: 1.2rem; letter-spacing: 2px; }
+    .testimonial-card p { font-size: 1rem; line-height: 1.8; color: #ddd; flex: 1; }
+    .autor { display: flex; align-items: center; gap: 12px; }
+    .autor img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid #ff78254f; }
+    .autor strong { display: block; font-size: 1rem; }
+    .autor span { font-size: 1rem; color: var(--muted); }
+
+    /* Garantia: brilho de baixo como o fim da home */
+    .final-section { background: radial-gradient(ellipse at 50% 100%, #ff782514, transparent 70%); border-top: 1px solid var(--line); }
+    .guarantee-wrap {
+      display: flex; align-items: center; gap: 32px; max-width: 820px; margin: 0 auto; padding: 40px;
+      border: 1px solid var(--line); border-radius: 16px; background: var(--panel); box-shadow: 0 20px 80px #0004;
+    }
+    .guarantee-icon {
+      flex: none; display: flex; align-items: center; justify-content: center;
+      width: 84px; height: 98px; border: 1px solid #ff78254f; border-radius: 20px 20px 40px 40px;
+      font-size: 3rem; color: var(--orange); background: #ff762b0d;
+    }
+    .guarantee-text h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 10px; color: var(--white); }
+    .guarantee-text p { color: var(--muted); font-size: 1rem; margin-bottom: 22px; }
+    .guarantee-text .btn-cta { margin: 0; }
+
+    /* Rodapé igual ao da home */
+    .mn-footer { width: 100%; background: #141414; border-top: 1px solid rgba(255,255,255,0.06); padding: 48px 20px; }
+    .mn-footer-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; }
+    .mn-footer-brand { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+    .mn-footer-brand img { height: 40px; width: auto; display: block; margin: 0; }
+    .mn-footer-brand span { font-family: var(--font-title); font-weight: 700; font-size: 1.15rem; line-height: 1.2; color: #fff; }
+    .mn-footer-copy { margin: 0; font-size: 1rem; line-height: 1.5; color: #a1a1aa; }
+    .mn-footer-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; font-size: 1rem; line-height: 1.5; color: #71717a; }
+    .mn-footer-links a { color: #a1a1aa; text-decoration: none; transition: color 0.2s ease; }
+    .mn-footer-links a:hover { color: #fff; }
+    .mn-footer-dot { font-size: 1rem; color: #71717a; user-select: none; }
+
+    /* Entrada suave ao rolar */
+    .js .reveal { opacity: 0; transform: translateY(25px); transition: opacity .8s, transform .8s; }
+    .js .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Luz que segue o mouse (página e cards) */
+    .site-cursor-light {
+      position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: 0; transition: opacity .2s;
+      background: radial-gradient(300px circle at var(--cursor-x, 50%) var(--cursor-y, 50%), #ff762b14, transparent 80%), radial-gradient(circle, #ff994b40 1px, transparent 1.8px);
+      background-size: auto, 25px 25px;
+      -webkit-mask-image: radial-gradient(300px circle at var(--cursor-x, 50%) var(--cursor-y, 50%), #000, transparent 85%);
+      mask-image: radial-gradient(300px circle at var(--cursor-x, 50%) var(--cursor-y, 50%), #000, transparent 85%);
+    }
+    .site-cursor-light.active { opacity: 1; }
+    .cursor-card { position: relative; isolation: isolate; }
+    .cursor-card::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+      background: radial-gradient(230px circle at var(--light-x, 50%) var(--light-y, 50%), #ff762b48, transparent 78%), radial-gradient(circle, #ff994b99 1px, transparent 1.8px);
+      background-size: auto, 25px 25px;
+      -webkit-mask-image: radial-gradient(230px circle at var(--light-x, 50%) var(--light-y, 50%), #000, transparent 80%);
+      mask-image: radial-gradient(230px circle at var(--light-x, 50%) var(--light-y, 50%), #000, transparent 80%);
+      opacity: 0; transition: opacity .2s;
+    }
+    .cursor-card::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; padding: 1px;
+      background: radial-gradient(180px circle at var(--light-x, 50%) var(--light-y, 50%), #ffc79a, #ff762b70 40%, transparent 75%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude;
+      opacity: 0; transition: opacity .2s;
+    }
+    .cursor-card.cursor-lit::before, .cursor-card.cursor-lit::after { opacity: 1; }
+    .pricing-card.cursor-card { position: relative; }
+    @media (hover: none) { .site-cursor-light { display: none; } }
+
+    @media (max-width: 768px) {
+      .section { padding: 64px 0; }
+      .hero { padding: 18px 0 48px; }
+      .brand { margin-bottom: 14px; }
+      .brand img { width: 36px; }
+      .hero h1 { font-size: 1.85rem; }
+      .hero-visual { margin: 14px auto 18px; }
+      .orbit { width: 380px; height: 380px; }
+      .orbit-two { width: 470px; height: 470px; }
+      .hero-text { font-size: 1rem; margin: 14px auto 18px; }
+      .btn-cta { padding: 16px 12px; font-size: 1rem; letter-spacing: 0; gap: 6px; }
+      .pricing-card { padding: 42px 14px 28px; }
+      .price-value { font-size: 3.8rem; }
+      .guarantee-wrap { flex-direction: column; text-align: center; padding: 30px 20px; }
+      .guarantee-text .btn-cta { margin: 0 auto; }
+      .mn-footer { padding: 36px 16px; }
+    }
+    @media (max-width: 420px) { .btn-cta i { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M2Q6K5BN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <div class="progress" id="progress"></div>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <a class="brand" href="/" aria-label="Modo Nativo">
+        <img src="/assets/logo-transparente.webp" alt="Modo Nativo" width="44" height="42">
+        <span>Do Zero à Conversação</span>
+      </a>
+
+      <h1>Parabéns! Você ganhou a <span>Bolsa de Estudos</span></h1>
+
+      <div class="hero-visual">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <!-- VSL: vídeo em HLS em /assets/plataforma/hls/ (gerado com scripts/to-hls.sh da skill vsl-player) -->
+        <div class="vsl-wrap" id="vsl"></div>
+      </div>
+
+      <a href="#" class="btn-cta js-checkout">
+        Garantir minha bolsa agora <i class='bx bx-right-arrow-alt'></i>
+      </a>
+
+      <p class="hero-text">
+        Sua bolsa de 100% no curso <strong>Do Zero à Conversação</strong> está garantida. Pague agora a <span class="destaque">TAXA ÚNICA DE MATRÍCULA</span> de <span class="preco-tag">R$ 29,90</span> e comece suas aulas hoje mesmo.
+      </p>
+
+      <div class="bonus-box">
+        <p>🎁 <strong>Bônus da sua bolsa:</strong> além dos 12 meses de acesso, você ganha <strong>mais 6 meses grátis</strong>. São <strong>18 meses de acesso</strong> para treinar e destravar o seu inglês!</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-group"><span>Do A1 ao C2</span><b>✳</b><span>805 aulas práticas</span><b>✳</b><span>18 meses de acesso</span><b>✳</b><span>Shadowing</span><b>✳</b><span>Tutor Nativo 24h</span><b>✳</b><span>Certificado em cada nível</span><b>✳</b></div>
+      <div class="ticker-group"><span>Do A1 ao C2</span><b>✳</b><span>805 aulas práticas</span><b>✳</b><span>18 meses de acesso</span><b>✳</b><span>Shadowing</span><b>✳</b><span>Tutor Nativo 24h</span><b>✳</b><span>Certificado em cada nível</span><b>✳</b></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="reveal">
+        <div class="eyebrow"><i></i>Benefícios</div>
+        <h2 class="section-title">Agora é a hora de <span>realmente falar inglês!</span></h2>
+        <p class="section-lead">Tudo o que a sua bolsa libera, do primeiro dia até o C2.</p>
+      </div>
+
+      <div class="features-grid reveal">
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Bolsa aprovada</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Certificado de curso livre em cada nível</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Do zero à conversação</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Curso completo com 6 níveis, do A1 ao C2</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>805 aulas práticas em lições de 15 minutos</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Técnica de Shadowing em todas as lições</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Correção da pronúncia por IA na hora</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Tutor Nativo para tirar dúvidas 24h por dia</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Material didático com 500 frases essenciais</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Painel de Prompts para treinar com IA</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>CV Bilíngue para usar no LinkedIn</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Modo Guiado para estudar sem se perder</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Suporte humanizado</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>Estude pelo celular, tablet ou computador</span></div>
+        <div class="feature-item"><i class='bx bx-check'></i> <span>18 meses de acesso (12 + 6 de bônus)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section offer-section">
+    <div class="container">
+      <div class="pricing-card reveal">
+        <span class="offer-badge">BOLSA DE 100%</span>
+        <div class="preco-de"><span>Curso Do Zero à Conversação</span><s>R$ 297,00</s></div>
+        <div class="preco-de"><span>Sua bolsa de 100%</span><span class="zero">R$ 0,00</span></div>
+
+        <h2 class="price-title">TAXA ÚNICA DE MATRÍCULA</h2>
+        <div class="price-value"><span class="moeda">R$</span>29<span class="cent">,90</span></div>
+        <p class="price-note">Pagamento único. Sem mensalidades.</p>
+
+        <a href="#" class="btn-cta js-checkout">
+          Garantir minha bolsa agora <i class='bx bx-right-arrow-alt'></i>
+        </a>
+
+        <div class="secure-checkout">
+          <i class='bx bxs-lock-alt'></i> Compra segura. Acesso imediato após o pagamento.
+        </div>
+
+        <ul class="checklist-compact">
+          <li><i class='bx bxs-check-circle'></i> Curso Do Zero à Conversação: 805 aulas do A1 ao C2</li>
+          <li><i class='bx bxs-check-circle'></i> 18 meses de acesso (12 meses + 6 de bônus)</li>
+          <li><i class='bx bxs-check-circle'></i> Shadowing e correção da pronúncia por IA</li>
+          <li><i class='bx bxs-check-circle'></i> Tutor Nativo 24h por dia</li>
+          <li><i class='bx bxs-check-circle'></i> Certificado de curso livre em cada nível concluído</li>
+          <li><i class='bx bxs-check-circle'></i> 6 bônus inclusos e garantia de 7 dias</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reviews-section">
+    <div class="container">
+      <div class="reveal">
+        <div class="eyebrow"><i></i>Depoimentos</div>
+        <h2 class="section-title">Alunos reais, <span>seja você o próximo:</span></h2>
+        <p class="section-lead">O que dizem os alunos do Modo Nativo.</p>
+      </div>
+
+      <div class="testimonials-grid reveal">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Caracaaa! Não tenho palavras para agradecer vocês! Recebi o curso completo, do A1 ao C2, com todos os bônus prometidos. O conteúdo é muito bom! Obrigada de coração! 🥹"</p>
+          <div class="autor"><img src="/assets/quiz-interativo/depo-natalia.webp" alt="Natalia Souza" loading="lazy"><div><strong>Natalia Souza</strong><span>Aluna Modo Nativo</span></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Recebi o curso completo com os materiais. Estou adorando essa técnica de aprender inglês com repetição! Já pratiquei tanto que agora consigo reconhecer nas séries e nos filmes o que aprendi nas aulas. Estou muito feliz! 🧡🙌 Thanks!!"</p>
+          <div class="autor"><img src="/assets/quiz-interativo/depo-marta.webp" alt="Marta Ribeiro" loading="lazy"><div><strong>Marta Ribeiro</strong><span>Aluna Modo Nativo</span></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Fiz a matrícula e recebi todo o material. Depois de 6 meses estudando, consegui meus certificados dos níveis Beginner e Elementary e coloquei no LinkedIn. Uma das empresas para as quais eu tinha me candidatado me contratou, e o curso fez diferença nessa conquista. Gratidão! 🙏"</p>
+          <div class="autor"><img src="/assets/quiz-interativo/depo-leonardo.webp" alt="Leonardo Santos" loading="lazy"><div><strong>Leonardo Santos</strong><span>Aluno Modo Nativo</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final-section">
+    <div class="container">
+      <div class="guarantee-wrap reveal">
+        <span class="guarantee-icon"><i class='bx bx-shield-quarter'></i></span>
+        <div class="guarantee-text">
+          <h3>Risco zero com 7 dias de garantia</h3>
+          <p>Ao se matricular, você tem acesso imediato à plataforma do Modo Nativo. Se em 7 dias você achar que não é para você, devolvemos 100% da taxa de matrícula, sem complicação.</p>
+          <a href="#" class="btn-cta js-checkout">
+            Garantir minha bolsa agora <i class='bx bx-check-shield'></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mn-footer">
+    <div class="mn-footer-inner">
+      <div class="mn-footer-brand"><img src="/assets/logo-transparente.webp" alt="Modo Nativo" width="240" height="227" loading="lazy" decoding="async"><span>Modo Nativo</span></div>
+      <p class="mn-footer-copy">Modo Nativo© é uma marca da empresa Modo Nativo Educação Digital, CNPJ 70.057.911/0001-30</p>
+      <div class="mn-footer-links"><a href="/termos">Termos de Uso</a><span class="mn-footer-dot" aria-hidden="true">•</span><a href="/privacidade">Política de Privacidade</a><span class="mn-footer-dot" aria-hidden="true">•</span><a href="/consideracoes">Considerações Importantes</a></div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+  <script src="/assets/plataforma/vsl-player.js"></script>
+  <script>
+    (function () {
+      // Oferta: R$ 29,90 = vfg2dzu1 | R$ 67 = 3ebxizbw (se trocar, trocar também os R$ 29,90 do texto)
+      var CHECKOUT_URL = 'https://pay.hotmart.com/B108426193W?off=vfg2dzu1&checkoutMode=10';
+      var VALOR = 29.90;
+      var ORIGEM = 'plataforma';
+
+      // Guarda UTMs e IDs de clique da URL (vale para a sessão toda)
+      var urlParams = new URLSearchParams(window.location.search);
+      var trackingKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'xcod', 'sck', 'src', 'gclid', 'fbclid'];
+      try {
+        trackingKeys.forEach(function (k) {
+          var v = urlParams.get(k);
+          if (v) sessionStorage.setItem('track_' + k, v);
+        });
+      } catch (e) {}
+      function getParam(k) {
+        var v = urlParams.get(k);
+        if (v) return v;
+        try { return sessionStorage.getItem('track_' + k) || ''; } catch (e) { return ''; }
+      }
+
+      // Monta o link do checkout com rastreio e dados do lead (se vierem na URL do e-mail)
+      function montarCheckout() {
+        var u = new URL(CHECKOUT_URL);
+        urlParams.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+        trackingKeys.forEach(function (k) {
+          var v = getParam(k);
+          if (v && !u.searchParams.has(k)) u.searchParams.set(k, v);
+        });
+        return u.toString();
+      }
+
+      var checkoutTracked = false;
+      document.querySelectorAll('.js-checkout').forEach(function (a) {
+        a.href = montarCheckout();
+        a.addEventListener('click', function () {
+          if (checkoutTracked) return;
+          checkoutTracked = true;
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'InitiateCheckout', origem: ORIGEM, value: VALOR, currency: 'BRL' });
+        });
+      });
+
+      // VSL: autoplay mudo, botão de som reinicia o vídeo, sem controles, sem avançar, barra sem tempo
+      function trackVsl(nome) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: nome, content_name: 'vsl-plataforma' });
+      }
+      if (window.VslPlayer) {
+        VslPlayer.create(document.getElementById('vsl'), {
+          src: '/assets/plataforma/hls/index.m3u8',
+          poster: '/assets/plataforma/hls/poster.jpg',
+          aspectRatio: '9 / 16',
+          accentColor: '#ff762b',
+          accentFromColor: '#ff9144',
+          glowColor: '#7a2e00',
+          onStart: function () { trackVsl('vsl_video_start'); },
+          onProgress: function (p) { trackVsl('vsl_progress_' + p); },
+          onReveal: function () { trackVsl('vsl_cta_reveal'); },
+          onEnded: function () { trackVsl('vsl_video_ended'); }
+        });
+      }
+      document.querySelectorAll('.js-checkout').forEach(function (a) {
+        a.addEventListener('click', function () { trackVsl('vsl_cta_click'); });
+      });
+
+      // Efeitos da home: entrada ao rolar, barra de progresso e luz que segue o mouse
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      var progress = document.getElementById('progress');
+      function onScroll() {
+        var d = document.documentElement;
+        progress.style.width = (d.scrollTop / (d.scrollHeight - d.clientHeight) * 100 || 0) + '%';
+      }
+      addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      var light = document.createElement('div');
+      light.className = 'site-cursor-light';
+      light.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(light);
+      document.querySelectorAll('.feature-item, .pricing-card, .testimonial-card, .guarantee-wrap, .bonus-box').forEach(function (c) { c.classList.add('cursor-card'); });
+
+      var px = 0, py = 0, frame = 0, activeCard = null, pointerOn = false;
+      function paint() {
+        frame = 0;
+        if (!pointerOn) return;
+        light.style.setProperty('--cursor-x', px + 'px');
+        light.style.setProperty('--cursor-y', py + 'px');
+        var t = document.elementFromPoint(px, py);
+        var card = t && t.closest ? t.closest('.cursor-card') : null;
+        if (card !== activeCard) {
+          if (activeCard) activeCard.classList.remove('cursor-lit');
+          activeCard = card;
+          if (card) card.classList.add('cursor-lit');
+        }
+        if (card) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--light-x', (px - r.left) + 'px');
+          card.style.setProperty('--light-y', (py - r.top) + 'px');
+        }
+      }
+      function queue() { if (!frame) frame = requestAnimationFrame(paint); }
+      document.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        px = e.clientX; py = e.clientY; pointerOn = true;
+        light.classList.add('active');
+        queue();
+      }, { passive: true });
+      addEventListener('scroll', queue, { passive: true });
+      function hideLight() {
+        pointerOn = false;
+        light.classList.remove('active');
+        if (activeCard) activeCard.classList.remove('cursor-lit');
+        activeCard = null;
+      }
+      document.documentElement.addEventListener('pointerleave', hideLight);
+      addEventListener('blur', hideLight);
+    })();
+  </script>
+</body>
+</html>
