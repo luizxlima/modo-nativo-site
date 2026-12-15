@@ -585,7 +585,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (nameInput) nameInput.addEventListener('input', () => erro('err-nome', '', nameInput));
     if (emailInput) emailInput.addEventListener('input', () => erro('err-email', '', emailInput));
 
-    form.addEventListener('submit', async (event) => {
+    form.addEventListener('submit', (event) => {
       event.preventDefault();
       message.textContent = '';
       ['err-nome', 'err-email', 'err-phone'].forEach(id => {
@@ -665,59 +665,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         fbclid: getTrackingParam("fbclid")
       };
 
-      sendButton.disabled = true;
-      sendButton.textContent = 'ENVIANDO...';
-
       try {
-        if (FORM_ENDPOINT) {
-          try {
-            await fetch(FORM_ENDPOINT, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload),
-              keepalive: true
-            });
-          } catch (fetchErr) {
+        sessionStorage.setItem("mn_lead", JSON.stringify({
+          nome: payload.nome,
+          email: payload.email,
+          phone: payload.phone
+        }));
+      } catch (e) {}
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: 'lead' }, payload));
+
+      if (FORM_ENDPOINT) {
+        const bodyStr = JSON.stringify(payload);
+        try {
+          fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: bodyStr,
+            keepalive: true
+          }).catch(function () {
             try {
-              await fetch(FORM_ENDPOINT, {
+              const enviadoBeacon = (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function')
+                ? navigator.sendBeacon(FORM_ENDPOINT, new Blob([bodyStr], { type: 'text/plain;charset=UTF-8' }))
+                : false;
+              if (!enviadoBeacon) {
+                fetch(FORM_ENDPOINT, {
+                  method: 'POST',
+                  mode: 'no-cors',
+                  headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                  body: bodyStr,
+                  keepalive: true
+                }).catch(function () {});
+              }
+            } catch (errFallback) {}
+          });
+        } catch (fetchErr) {
+          try {
+            const enviadoBeacon = (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function')
+              ? navigator.sendBeacon(FORM_ENDPOINT, new Blob([bodyStr], { type: 'text/plain;charset=UTF-8' }))
+              : false;
+            if (!enviadoBeacon) {
+              fetch(FORM_ENDPOINT, {
                 method: 'POST',
                 mode: 'no-cors',
                 headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-                body: JSON.stringify(payload),
+                body: bodyStr,
                 keepalive: true
-              });
-            } catch (noCorsErr) {
-              console.error("Erro no envio do webhook:", noCorsErr);
+              }).catch(function () {});
             }
-          }
+          } catch (noCorsErr) {}
         }
+      }
 
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push(Object.assign({ event: 'lead' }, payload));
-
-        try {
-          sessionStorage.setItem("mn_lead", JSON.stringify({
-            nome: payload.nome,
-            email: payload.email,
-            phone: payload.phone
-          }));
-        } catch (e) {}
-
-        if (SUCCESS_URL) {
-          window.location.href = SUCCESS_URL;
-        } else if (typeof window.mnIniciarProva === 'function') {
-          window.mnIniciarProva(payload);
-        } else {
-          form.reset();
-          if (iti && typeof iti.setCountry === 'function') iti.setCountry('br');
-          aplicarRegrasPais();
-          message.textContent = 'Inscrição recebida! Sua prova de seleção vai abrir agora.';
-        }
-      } catch (error) {
-        message.textContent = 'Não foi possível enviar agora. Tente novamente em instantes.';
-      } finally {
-        sendButton.disabled = false;
-        sendButton.textContent = 'FAZER MINHA INSCRIÇÃO';
+      if (SUCCESS_URL) {
+        window.location.href = SUCCESS_URL;
+      } else if (typeof window.mnIniciarProva === 'function') {
+        window.mnIniciarProva(payload);
+      } else {
+        form.reset();
+        if (iti && typeof iti.setCountry === 'function') iti.setCountry('br');
+        aplicarRegrasPais();
+        message.textContent = 'Inscrição recebida! Sua prova de seleção vai abrir agora.';
       }
     });
 
